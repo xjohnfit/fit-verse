@@ -9,6 +9,7 @@ FitVerse is a fitness social app: one Express + MongoDB API (`backend/`) serving
 `design/` holds brand sources, screen designs and marketing images. No app loads anything from it: runtime images stay in `mobile/assets/` and `frontend/public/`. Its `README.md` has the layout and the kebab-case naming rule: marketing goes in `design/marketing/<channel>/<yyyy-mm>-<campaign>/`. Social campaign images live in Google Drive (`My Drive/FitVerse/Marketing/<campaign>/`, synced by the Drive desktop app), and the campaign folder in git keeps only a `README.md` with the Drive link and a `prompts.md` with the prompts that generated the images. `.gitignore` blocks images under `design/marketing/social/`. The repo is public, so anything committed in `design/` is public too.
 
 - Live: web at <https://fitverse.codewithxjohn.com>, API at <https://api.fitverse.codewithxjohn.com>, iOS through TestFlight (EAS).
+- [`docs/roadmap.md`](docs/roadmap.md) holds the plan, the work order and the reasons. This repo is public, so never describe an open security hole in it, or in an issue or PR.
 - The code was generated in 2025 with an older AI tool and predates the owner's current conventions (see [Legacy patterns](#legacy-patterns)).
 - Some sections of `README.md` are still out of date: the root-level "Full Stack Development" commands, parts of the project tree, and some security notes. Trust the code and this file.
 
