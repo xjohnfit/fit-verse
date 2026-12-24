@@ -193,7 +193,7 @@ One error handler replaces the try/catch blocks in each controller, and `express
 
 1. A brand page: the logo, colors as variables with light and dark modes, and type styles. Check first that the Figma plan in use allows variable modes.
 2. A component library and the key screens for both apps.
-3. The logo exported as SVG, and every icon file for web and mobile rendered from it.
+3. The logo exported as SVG into a new `design/brand/` (the masters only, with a short README, as in Applyze), and every icon file for web and mobile rendered from it. The old `design/` folder was removed in December 2026, because neither app used its files.
 
 ## Phase 9: Web restructure and redesign
 
@@ -280,7 +280,7 @@ The goal is the newest stable version that the rest of the toolchain supports. M
 
 Tasks too small for a step, done whenever they fit.
 
-- **C.1 Move the marketing files to Google Drive.** `design/marketing/` still holds a campaign's README and prompts. Move them to its Drive folder, then remove the folder and its `.gitignore` rule, and update `design/README.md` and `CLAUDE.md`.
+None open right now. The next one is C.2.
 
 ## Later
 

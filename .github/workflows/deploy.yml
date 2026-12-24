@@ -6,6 +6,7 @@ on:
     paths-ignore:
       - 'kubernetes/**'
       - 'design/**'
+      - 'docs/**'
       - 'README.md'
       - '.gitignore'
   pull_request:
