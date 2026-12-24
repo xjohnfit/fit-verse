@@ -6,7 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 FitVerse is a fitness social app: one Express + MongoDB API (`backend/`) serving a React web app (`frontend/`) and an Expo / React Native app (`mobile/`). These are three independent npm projects with no root `package.json` or workspaces, so install and run everything inside each folder.
 
-`design/` holds brand sources, screen designs and marketing images. No app loads anything from it: runtime images stay in `mobile/assets/` and `frontend/public/`. Its `README.md` has the layout and the kebab-case naming rule: marketing goes in `design/marketing/<channel>/<yyyy-mm>-<campaign>/`. Social campaign images live in Google Drive (`My Drive/FitVerse/Marketing/<campaign>/`, synced by the Drive desktop app), and the campaign folder in git keeps only a `README.md` with the Drive link and a `prompts.md` with the prompts that generated the images. `.gitignore` blocks images under `design/marketing/social/`. The repo is public, so anything committed in `design/` is public too.
+There's no `design/` folder until the Volt rebrand:
+
+- **Images the apps load** live in `mobile/assets/` and `frontend/public/`. The logo files are the same in both, so change them together. The mobile app icon is `mobile/assets/fit-verse-logo.png` (set in `mobile/app.json`). A store-ready icon must be a full-bleed 1024×1024 square with no transparency or rounded corners, because iOS applies its own mask.
+- **Screen designs** will live in Figma (no file yet). Phase 8 of the roadmap brings back `design/brand/`, for the new logo's SVG masters only.
+- **Marketing files** live only in Google Drive, never in this repo: `My Drive/FitVerse/Marketing/<yyyy-mm>/` ([folder](https://drive.google.com/drive/folders/1Th3RHzIylWM3huj1X9k1bJAZywCfyUgx)), with a `README.md` there.
+- Image files use kebab-case names. The repo is public, so any image committed here is public too.
 
 - Live: web at <https://fitverse.codewithxjohn.com>, API at <https://api.fitverse.codewithxjohn.com>, iOS through TestFlight (EAS).
 - [`docs/roadmap.md`](docs/roadmap.md) holds the plan, the work order and the reasons. This repo is public, so never describe an open security hole in it, or in an issue or PR.
@@ -118,7 +123,7 @@ The RTK Query slices exist twice (`frontend/src/slices/` and `mobile/slices/`), 
   4. `kubectl apply` the `kubernetes/` manifests.
   5. Point the deployments at the `main-<short sha>` images and wait for the rollout.
 
-  Only changes limited to `kubernetes/**`, `design/**`, `README.md` or `.gitignore` skip the workflow, so mobile-only commits still redeploy the web app and API.
+  Only changes limited to `kubernetes/**`, `design/**`, `docs/**`, `README.md` or `.gitignore` skip the workflow, so mobile-only commits still redeploy the web app and API.
 - **Cluster:** a Traefik ingress with cert-manager (Let's Encrypt).
   - Backend: 2 replicas on port 5000. Its env comes from the deployment manifest and the secret, never from `.env` files.
   - Frontend: nginx on port 8080 behind a port-80 service.
