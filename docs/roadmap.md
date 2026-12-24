@@ -54,7 +54,7 @@ FitVerse was built in 2025 and works, but it has few tests, a lot of repeated co
 | 0.2 | Repo settings: squash merge only, delete the branch on merge, labels, one milestone per phase with no due date |
 | 0.3 | The private project board: Backlog, Ready, In progress, In review, Done, with Priority, Size and Estimate |
 | 0.4 | Pull request template, and issue forms for a feature and a bug |
-| 0.5 | Split CI from deploy: `ci.yml` runs on every PR and push (typecheck, backend tests, Trivy), and `deploy.yml` runs only by hand and calls CI first. Pin `trivy-action`, which now follows `@master`. |
+| 0.5 | Split CI from deploy: `ci.yml` runs on every PR and push (typecheck, backend tests, Trivy), and `deploy.yml` runs only by hand and calls CI first. Pin every third-party action to a commit SHA (`trivy-action` now follows `@master`). Every production deploy gets a GitHub release with a version tag. |
 | 0.6 | Protect `main`: PR required, CI must pass. This comes after 0.5, because the check has to exist. |
 | 0.7 | Backend test harness: an `app` that can be imported without starting the server, then vitest, supertest and mongodb-memory-server. The health test moves over. |
 | 0.8 | Trim the docs: shorten `README.md`, move the details in `CLAUDE.md` to `docs/claude/`, and fix or remove `CONTRIBUTING.md` |
@@ -115,6 +115,7 @@ Each step is one PR with tests, deployed right after it merges.
 - `/api/health` returns JSON, with 503 when the database is down
 - a graceful shutdown, so a deploy doesn't drop requests in flight
 - Sentry
+- container hardening: images without npm, and pods that drop all capabilities
 - the remaining access-control steps, on the private board
 
 ## Phase 4: Field-name migration
@@ -206,6 +207,7 @@ In this order:
 6. Volt tokens and self-hosted fonts, then a sweep that replaces about 1,660 hard-coded gray classes with tokens, one feature at a time.
 7. Chat fixes: list every conversation, not only people you follow, and connect the socket in one place.
 8. Buttons that disable while their request is running.
+9. An accessibility pass: `eslint-plugin-jsx-a11y`, keyboard use, and a test that every text and background pair meets WCAG AA contrast.
 
 **Redux and RTK Query stay.** Moving to React Router framework mode would replace RTK Query on the web, but mobile would still need it, and most of the app is behind login, where server rendering helps little. It gets another look once this phase ships.
 
@@ -224,6 +226,8 @@ In this order:
 - password reset by email (Resend)
 - short-lived access tokens with hashed, revocable refresh tokens, in both apps
 - end-to-end tests with Playwright
+- the privacy policy, terms and EULA checked against what the apps really do with data
+- analytics (GA4) on the web, loaded only in production
 - App Store listing and release
 - a last security pass before real users are invited
 
