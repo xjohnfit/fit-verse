@@ -39,7 +39,7 @@ Design files and images (the Volt rebrand is in progress):
 | Lint      | broken: ESLint isn't installed and has no config                                     | `npm run lint`                           | `npm run lint` (expo lint)               |
 | Tests     | `npm test` (Vitest + supertest)                                                      | none (`npm test` is a stub)              | `npm test` (Jest)                        |
 
-- There's no Prettier config. Match the surrounding file (mostly 4-space indent and single quotes).
+- **Formatting:** `mobile/` has Prettier (`npm run format`, `npm run format:check`), but its files aren't reformatted yet: that's the second PR of #78, so don't run `format` in another PR before then. `backend/` and `frontend/` have no Prettier config, so match the surrounding file (mostly 4-space indent and single quotes).
 
 ## Rules most tasks need
 
