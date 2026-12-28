@@ -4,11 +4,12 @@ import User, { type IUser } from '../../models/userModel';
 
 export const TEST_PASSWORD = 'Password123!';
 
-// Creates a user, logs in through the real route, and returns the cookie
-export async function createLoggedInUser(overrides: Partial<IUser> = {}) {
+// Creates a user in the database, without logging in
+export async function createUser(overrides: Partial<IUser> = {}) {
     // Unique values, so one test can create several users
     const username = `user-${crypto.randomUUID()}`;
-    const user = await User.create({
+
+    return User.create({
         name: 'Test User',
         username,
         email: `${username}@example.com`,
@@ -16,6 +17,11 @@ export async function createLoggedInUser(overrides: Partial<IUser> = {}) {
         gender: 'other',
         ...overrides,
     });
+}
+
+// Creates a user, logs in through the real route, and returns the cookie
+export async function createLoggedInUser(overrides: Partial<IUser> = {}) {
+    const user = await createUser(overrides);
 
     // Log in like a real client
     const res = await request(app)

@@ -2,7 +2,7 @@ import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import app from '../app';
 import User from '../models/userModel';
-import { createLoggedInUser, TEST_PASSWORD } from './helpers/createLoggedInUser';
+import { createLoggedInUser, createUser, TEST_PASSWORD } from './helpers/createLoggedInUser';
 
 const newUser = {
     name: 'Ana Lima',
@@ -35,7 +35,7 @@ describe('POST /api/auth/register', () => {
 // Log in
 describe('POST /api/auth/login', () => {
     it('logs in with the right password', async () => {
-        const { user } = await createLoggedInUser();
+        const user = await createUser();
 
         const res = await request(app)
             .post('/api/auth/login')
@@ -48,7 +48,7 @@ describe('POST /api/auth/login', () => {
     });
 
     it('refuses a wrong password and sets no cookie', async () => {
-        const { user } = await createLoggedInUser();
+        const user = await createUser();
 
         const res = await request(app)
             .post('/api/auth/login')
