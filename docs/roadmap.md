@@ -95,7 +95,7 @@ A first scan on 2026-12-24 found repeated 12-line blocks covering about 2% of th
 
 Each step is one PR with tests, deployed right after it merges.
 
-1. **Package updates** (steps 1.1a to 1.1d) within the current major versions, in all three apps. Move `jest` out of the backend's production dependencies. Then make Trivy fail CI on critical and high findings that have a fix, with a written exception for any that need a later major upgrade. Add Dependabot.
+1. **Package updates** (steps 1.1a to 1.1d) within the current major versions, in all three apps. Then make Trivy fail CI on critical and high findings that have a fix, with a written exception for any that need a later major upgrade. Add Dependabot.
 2. **Access-control work on existing endpoints** (steps 1.2 to 1.6, on the private board).
 3. **One API replica** (step 1.7). Each pod keeps its own list of connected sockets, so with 2 replicas a live message can miss someone connected to the other pod. One replica fixes that until there's a reason to add a Redis adapter.
 
@@ -273,7 +273,7 @@ The goal is the newest stable version that the rest of the toolchain supports. M
 | When | What |
 | --- | --- |
 | Phase 1 | Minor and patch updates in all three apps |
-| Start of Phase 2 (backend) | Node 26 LTS in Docker and CI, Mongoose 9, dotenv 18, expo-server-sdk 8, faker 10. `jest`, `ts-node`, `nodemon` and `concurrently` are removed instead, and `express-async-handler` goes in Phase 6. |
+| Phase 2 (backend) | Node 26 LTS in Docker and CI, Mongoose 9, dotenv 18, expo-server-sdk 8, faker 10. `ts-node`, `nodemon` and `concurrently` are removed instead, `jest` is already gone after step 0.7, and `express-async-handler` goes in Phase 6. |
 | Phase 9 (web, after its tests) | Vite 8, React Router 8, ESLint 10, recharts 3, motion 15, lucide-react 1, Node 26 |
 | Phase 10 (mobile, after its tests) | Expo SDK 54 to the latest, one SDK at a time (58 on 2026-12-24) |
 
