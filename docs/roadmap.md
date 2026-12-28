@@ -33,7 +33,7 @@ FitVerse was built in 2025 and works, but it has few tests, a lot of repeated co
 | 7 | [Performance](#phase-7-performance) | Indexes, faster queries, pagination | Planned |
 | 8 | [Volt brand in Figma](#phase-8-volt-brand-in-figma) | New logo, colors, type and every mobile screen, then web | In progress |
 | 9 | [Web restructure and redesign](#phase-9-web-restructure-and-redesign) | Tests, latest packages, feature folders, the Volt look | Planned |
-| 10 | [Mobile restructure and redesign](#phase-10-mobile-restructure-and-redesign) | The same for mobile, plus the Expo upgrade | Planned |
+| 10 | [Mobile restructure and redesign](#phase-10-mobile-restructure-and-redesign) | The same for mobile, plus the Expo upgrade | In progress |
 | 11 | [Launch readiness](#phase-11-launch-readiness) | Password reset, refresh tokens, end-to-end tests, App Store release | Planned |
 
 **Work order:** 8 (mobile screens) → 10, the redesign → 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 (web screens) → 9 → 10, the rest → 11. Phase 1 can run alongside the redesign, because it's mostly backend work.

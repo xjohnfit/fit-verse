@@ -86,6 +86,8 @@ const MessageInput: React.FC<MessageInputProps> = ({
                     {/* Send Button */}
                     <TouchableOpacity
                         onPress={onSend}
+                        accessibilityRole="button"
+accessibilityLabel="Send message"
                         disabled={isDisabled}
                         style={[
                             styles.sendButton,
@@ -105,4 +107,3 @@ const MessageInput: React.FC<MessageInputProps> = ({
 };
 
 export default MessageInput;
-

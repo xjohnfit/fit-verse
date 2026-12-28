@@ -101,7 +101,7 @@ Development runs use your local API, and release builds use the live one.
 | `frontend/` | `npm run build` (typecheck and production build), `npm run lint` |
 | `mobile/` | `npx tsc --noEmit`, `npm run lint` |
 
-Both lint commands still report known problems, so compare against `main`. The web and mobile apps have no tests yet.
+Both lint commands still report known problems, so compare against `main`. The mobile tests run with `npm test` in `mobile/`. The web app has no tests yet.
 
 ## Environment variables
 
@@ -286,7 +286,7 @@ New messages also arrive live through Socket.IO, as `new-message` events.
 
 ## Deployment
 
-- **CI** ([`ci.yml`](.github/workflows/ci.yml)) runs on every pull request and every push to `main`. It builds and tests the API, builds the web app, typechecks the mobile app, and scans the repo with Trivy.
+- **CI** ([`ci.yml`](.github/workflows/ci.yml)) runs on every pull request and every push to `main`. It builds and tests the API, builds the web app, typechecks and tests the mobile app, and scans the repo with Trivy.
 - **Deploy** ([`deploy.yml`](.github/workflows/deploy.yml)) is started by hand from `main`, so merging never deploys:
   1. It runs CI again on that commit.
   2. It builds both Docker images, scans them and pushes them to Docker Hub.
