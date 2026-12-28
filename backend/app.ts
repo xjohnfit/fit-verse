@@ -1,0 +1,139 @@
+// Dependencies imports
+import express, { type Application } from 'express';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+
+// Config imports
+import './config/cloudinary';
+
+// Middleware imports
+import { notFound, errorHandler } from './middlewares/errorMiddleware';
+
+// Routes imports
+import authRoutes from './routes/authRoutes';
+import userRoutes from './routes/userRoutes';
+import messageRoutes from './routes/messageRoutes';
+import postsRoutes from './routes/postRoutes';
+import notificationRoutes from './routes/notificationRoutes';
+import healthRoutes from './routes/healthRoutes';
+import fatSecretRoutes from './routes/fatSecretRoutes';
+import nutritionRoutes from './routes/NutritionRoutes';
+import exerciseRoutes from './routes/exercisesRoutes';
+import customCategoryRoutes from './routes/customCategoryRoutes';
+import workoutRoutes from './routes/workoutRoutes';
+import workoutTemplateRoutes from './routes/workoutTemplateRoutes';
+import workoutTemplateFolderRoutes from './routes/workoutTemplateFolderRoutes';
+import reportRoutes from './routes/reportRoutes';
+import blockRoutes from './routes/blockRoutes';
+import supportRoutes from './routes/supportRoutes';
+
+// API Landing Screen
+import apiLandingScreen from './apiLandingScreen';
+
+const app: Application = express();
+
+// Define allowed origins for CORS
+const allowedOrigins = [
+    process.env.FRONTEND_URL || 'http://localhost:5173',
+    'https://fitverse.codewithxjohn.com',
+].filter(Boolean);
+
+// CORS configuration
+const corsOptions = {
+    origin: (
+        origin: string | undefined,
+        callback: (err: Error | null, allow?: boolean) => void,
+    ) => {
+        // Allow requests with no origin (like mobile apps, Postman, etc.)
+        if (!origin) {
+            return callback(null, true);
+        }
+
+        // In development, allow all localhost and local network IPs
+        if (process.env.NODE_ENV !== 'production') {
+            const isLocalhost =
+                origin.includes('localhost') || origin.includes('127.0.0.1');
+            const isLocalNetwork =
+                /^http:\/\/192\.168\.\d{1,3}\.\d{1,3}/.test(origin) ||
+                /^http:\/\/10\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(origin) ||
+                /^http:\/\/172\.(1[6-9]|2[0-9]|3[0-1])\.\d{1,3}\.\d{1,3}/.test(
+                    origin,
+                );
+
+            if (isLocalhost || isLocalNetwork) {
+                return callback(null, true);
+            }
+        }
+
+        // Check against allowed origins
+        if (allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true,
+    exposedHeaders: ['Set-Cookie'],
+    maxAge: 86400, // 24 hours
+};
+
+// Middlewares
+app.use(cors(corsOptions));
+
+// Body parser: JSON only. No client sends form data, and ignoring
+// form-encoded bodies means a form posted from another website arrives
+// with an empty body. The 50mb limit is for base64 images.
+app.use(
+    express.json({
+        limit: '50mb',
+    }),
+);
+
+// Express 5 leaves req.body undefined when no parser matched the request
+// (for example, a form posted from another site). Default it to an empty
+// object, so handlers validate it and answer 400 instead of crashing.
+app.use((req, _res, next) => {
+    req.body ??= {};
+    next();
+});
+
+// Error handler for JSON parsing errors
+app.use((err: any, req: any, res: any, next: any) => {
+    if (err instanceof SyntaxError && 'body' in err) {
+        console.error('JSON Parse Error:', err);
+        return res.status(400).json({
+            message: 'Invalid JSON format in request body',
+            error: 'PARSING_ERROR',
+        });
+    }
+    next(err);
+});
+
+app.use(cookieParser());
+
+// Routes
+
+app.get('/', apiLandingScreen);
+
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/messages', messageRoutes);
+app.use('/api/posts', postsRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/health', healthRoutes);
+app.use('/api/fatsecret', fatSecretRoutes);
+app.use('/api/nutrition', nutritionRoutes);
+app.use('/api/exercises', exerciseRoutes);
+app.use('/api/custom-categories', customCategoryRoutes);
+app.use('/api/workouts', workoutRoutes);
+app.use('/api/workout-templates', workoutTemplateRoutes);
+app.use('/api/workout-template-folders', workoutTemplateFolderRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/users', blockRoutes);
+app.use('/api/support', supportRoutes);
+
+// Error middlewares (should be placed AFTER all routes)
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;

@@ -509,7 +509,9 @@ expo-server-sdk 4.0.0 | Expo push notifications
 // Development
 nodemon 3.1.10        | Auto-restart dev server
 concurrently 9.2.1    | Run multiple scripts
-jest 30.2.0           | Testing framework
+vitest 4.1.12         | Testing framework
+supertest 7.3.2       | API route tests
+mongodb-memory-server-core 12.1.0 | In-memory MongoDB for tests
 ```
 
 ### External Services
@@ -583,6 +585,7 @@ fit-verse/
 │   ├── 📂 config/
 │   │   ├── cloudinary.ts                    # Cloudinary SDK configuration
 │   │   ├── dbConnection.ts                  # MongoDB connection
+│   │   ├── loadEnv.ts                       # Loads the .env file
 │   │   └── socket.io.ts                     # Socket.IO server setup
 │   │
 │   ├── 📂 controllers/
@@ -643,7 +646,10 @@ fit-verse/
 │   │   └── weightConversion.ts              # Unit conversion
 │   │
 │   ├── 📂 __tests__/
-│   │   └── health.test.ts                   # Jest tests
+│   │   ├── 📂 helpers/                      # createLoggedInUser
+│   │   ├── 📂 setup/                        # In-memory MongoDB and mocks
+│   │   ├── auth.test.ts                     # Register, login, logout, protected route
+│   │   └── health.test.ts                   # Health check
 │   │
 │   ├── .dockerignore                        # Docker ignore rules
 │   ├── .env.development                     # Dev environment vars
@@ -652,10 +658,11 @@ fit-verse/
 │   ├── apiLandingScreen.ts                  # API landing page
 │   ├── Dockerfile                           # Multi-stage build
 │   ├── Dockerfile.dev                       # Dev image with hot reload (Compose)
-│   ├── index.ts                             # Express server entry
-│   ├── jest.config.js                       # Jest configuration
+│   ├── app.ts                               # Express app (middlewares, routes)
+│   ├── index.ts                             # Connects to MongoDB, starts the server
 │   ├── package.json                         # Dependencies
-│   └── tsconfig.json                        # TypeScript config
+│   ├── tsconfig.json                        # TypeScript config
+│   └── vitest.config.mts                    # Test configuration
 │
 ├── 📂 frontend/                             # React SPA Service
 │   ├── 📂 public/

@@ -14,7 +14,7 @@
         "outDir": "./dist",
         "rootDir": "./",
         "baseUrl": "./",
-        "types": ["node", "jest"],
+        "types": ["node"],
         "allowJs": true,
         "sourceMap": true,
         "removeComments": true,

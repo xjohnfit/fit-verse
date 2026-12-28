@@ -1,13 +1,7 @@
 import { Server } from 'socket.io';
-import http from 'http';
-import express, { type Application } from 'express';
 
-const app: Application = express();
-
-const server = http.createServer(app);
-
-// Socket.IO CORS will be configured after origins are defined in index.ts
-const io = new Server(server, {
+// Not attached to an HTTP server yet: index.ts does that when the API starts
+const io = new Server({
     cors: {
         origin: [
             process.env.FRONTEND_URL || 'http://localhost:5173',
@@ -55,4 +49,4 @@ export const getReceiverSocketId = (userId: string): string | undefined => {
     return userSocketMap.get(userId);
 };
 
-export { io, app, server };
+export { io };
