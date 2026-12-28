@@ -24,7 +24,7 @@
 ## Checklist
 
 - [ ] An API change is mirrored in both web and mobile
-- [ ] Docs updated (`README.md`, `CLAUDE.md`, and `docs/roadmap.md` only if the plan changed or a phase started or shipped)
+- [ ] Docs updated (`README.md`, `CLAUDE.md`, `docs/claude/`, and `docs/roadmap.md` only if the plan changed or a phase started or shipped)
 - [ ] No secrets, personal data or real external calls in tests
 
 Closes #
