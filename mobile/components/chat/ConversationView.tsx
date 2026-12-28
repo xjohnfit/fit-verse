@@ -26,7 +26,7 @@ interface User {
 
 interface Message {
     _id: string;
-    senderId: string | { _id: string; name: string; username: string; photo?: string; };
+    senderId: string | { _id: string; name: string; username: string; photo?: string };
     receiverId: string;
     text: string;
     image?: string;
@@ -94,14 +94,11 @@ const ConversationView: React.FC<ConversationViewProps> = ({
 
     // Scroll to bottom when keyboard shows
     useEffect(() => {
-        const keyboardDidShowListener = Keyboard.addListener(
-            'keyboardDidShow',
-            () => {
-                setTimeout(() => {
-                    flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
-                }, 100);
-            }
-        );
+        const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
+            setTimeout(() => {
+                flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
+            }, 100);
+        });
 
         return () => {
             keyboardDidShowListener.remove();
@@ -172,11 +169,17 @@ const ConversationView: React.FC<ConversationViewProps> = ({
                             />
                         }
                         onScroll={(event) => {
-                            const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
-                            const distanceFromBottom = contentSize.height - layoutMeasurement.height - contentOffset.y;
+                            const { layoutMeasurement, contentOffset, contentSize } =
+                                event.nativeEvent;
+                            const distanceFromBottom =
+                                contentSize.height - layoutMeasurement.height - contentOffset.y;
 
                             // Load more when scrolling near the top (which is bottom in inverted list)
-                            if (distanceFromBottom > contentSize.height - 200 && !isLoadingMore && hasMoreMessages) {
+                            if (
+                                distanceFromBottom > contentSize.height - 200 &&
+                                !isLoadingMore &&
+                                hasMoreMessages
+                            ) {
                                 onLoadMore();
                             }
                         }}
@@ -198,9 +201,10 @@ const ConversationView: React.FC<ConversationViewProps> = ({
                             ) : null
                         }
                         renderItem={({ item }) => {
-                            const messageSenderId = typeof item.senderId === 'string'
-                                ? item.senderId
-                                : item.senderId._id;
+                            const messageSenderId =
+                                typeof item.senderId === 'string'
+                                    ? item.senderId
+                                    : item.senderId._id;
                             return (
                                 <MessageBubble
                                     message={item}
@@ -226,4 +230,3 @@ const ConversationView: React.FC<ConversationViewProps> = ({
 };
 
 export default ConversationView;
-

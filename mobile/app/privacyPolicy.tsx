@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-    View,
-    Text,
-    ScrollView,
-    TouchableOpacity,
-    useColorScheme,
-    Linking,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, useColorScheme, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import SafeScreen from '@/components/layout/SafeScreen';
@@ -119,8 +112,8 @@ const PrivacyPolicy = () => {
                                     ]}
                                 >
                                     This Privacy Policy explains how FitVerse collects, uses, and
-                                    protects your personal information. We are committed to transparency and
-                                    protecting your data privacy.
+                                    protects your personal information. We are committed to
+                                    transparency and protecting your data privacy.
                                 </Text>
                             </View>
                         </View>
@@ -165,11 +158,9 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            • Username and display name{'\n'}
-                            • Email address{'\n'}
-                            • Password (hashed){'\n'}
-                            • Profile information (bio, location, gender, date of birth){'\n'}
-                            • Profile photo (stored via Cloudinary)
+                            • Username and display name{'\n'}• Email address{'\n'}• Password
+                            (hashed){'\n'}• Profile information (bio, location, gender, date of
+                            birth){'\n'}• Profile photo (stored via Cloudinary)
                         </Text>
 
                         <Text
@@ -190,12 +181,10 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            • Workout logs and exercise history{'\n'}
-                            • Workout templates and custom exercises{'\n'}
-                            • Nutrition entries and daily intake logs{'\n'}
-                            • Custom meal categories{'\n'}
-                            • Nutritional goals and preferences{'\n'}
-                            • Posts, comments, and social interactions
+                            • Workout logs and exercise history{'\n'}• Workout templates and custom
+                            exercises{'\n'}• Nutrition entries and daily intake logs{'\n'}• Custom
+                            meal categories{'\n'}• Nutritional goals and preferences{'\n'}• Posts,
+                            comments, and social interactions
                         </Text>
 
                         <Text
@@ -216,9 +205,8 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            • Login activity and session data{'\n'}
-                            • Feature usage and interaction patterns{'\n'}
-                            • Device information and app version
+                            • Login activity and session data{'\n'}• Feature usage and interaction
+                            patterns{'\n'}• Device information and app version
                         </Text>
                     </View>
 
@@ -251,15 +239,13 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            We use your information to:{'\n\n'}
-                            • Provide and maintain the Platform&apos;s functionality{'\n'}
-                            • Authenticate your account and manage sessions{'\n'}
-                            • Display your profile and fitness data{'\n'}
-                            • Enable social features (following, posts, notifications){'\n'}
-                            • Track your nutrition and fitness progress{'\n'}
-                            • Improve and optimize the Platform{'\n'}
-                            • Communicate important updates or security notices{'\n'}
-                            • Prevent fraud and ensure Platform security
+                            We use your information to:{'\n\n'}• Provide and maintain the
+                            Platform&apos;s functionality{'\n'}• Authenticate your account and
+                            manage sessions{'\n'}• Display your profile and fitness data{'\n'}•
+                            Enable social features (following, posts, notifications){'\n'}• Track
+                            your nutrition and fitness progress{'\n'}• Improve and optimize the
+                            Platform{'\n'}• Communicate important updates or security notices{'\n'}•
+                            Prevent fraud and ensure Platform security
                         </Text>
 
                         <Text
@@ -280,9 +266,9 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            • Sell your personal information to third parties{'\n'}
-                            • Share your data for advertising purposes{'\n'}
-                            • Use your fitness data for any purpose other than providing services
+                            • Sell your personal information to third parties{'\n'}• Share your data
+                            for advertising purposes{'\n'}• Use your fitness data for any purpose
+                            other than providing services
                         </Text>
                     </View>
 
@@ -326,10 +312,9 @@ const PrivacyPolicy = () => {
                             ]}
                         >
                             Your data is stored in databases with appropriate security measures:
-                            {'\n\n'}
-                            • Passwords are hashed, never stored as plain text{'\n'}
-                            • Secure database connections with authentication{'\n'}
-                            • Regular security updates and patches
+                            {'\n\n'}• Passwords are hashed, never stored as plain text{'\n'}• Secure
+                            database connections with authentication{'\n'}• Regular security updates
+                            and patches
                         </Text>
 
                         <Text
@@ -350,8 +335,8 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            Profile photos and post images are stored using Cloudinary&apos;s secure cloud
-                            storage infrastructure with appropriate access controls.
+                            Profile photos and post images are stored using Cloudinary&apos;s secure
+                            cloud storage infrastructure with appropriate access controls.
                         </Text>
 
                         <Text
@@ -426,11 +411,15 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            Used to provide nutritional information for food items. Your search queries are
-                            sent to FatSecret to retrieve nutritional data.
+                            Used to provide nutritional information for food items. Your search
+                            queries are sent to FatSecret to retrieve nutritional data.
                         </Text>
-                        <TouchableOpacity onPress={() => openLink('https://www.fatsecret.com/privacy')}>
-                            <Text style={privacyPolicyStyles.linkText}>View FatSecret&apos;s Privacy Policy →</Text>
+                        <TouchableOpacity
+                            onPress={() => openLink('https://www.fatsecret.com/privacy')}
+                        >
+                            <Text style={privacyPolicyStyles.linkText}>
+                                View FatSecret&apos;s Privacy Policy →
+                            </Text>
                         </TouchableOpacity>
 
                         <Text
@@ -451,11 +440,15 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            Used for image hosting and optimization. Your uploaded images are stored on
-                            Cloudinary&apos;s servers.
+                            Used for image hosting and optimization. Your uploaded images are stored
+                            on Cloudinary&apos;s servers.
                         </Text>
-                        <TouchableOpacity onPress={() => openLink('https://cloudinary.com/privacy')}>
-                            <Text style={privacyPolicyStyles.linkText}>View Cloudinary&apos;s Privacy Policy →</Text>
+                        <TouchableOpacity
+                            onPress={() => openLink('https://cloudinary.com/privacy')}
+                        >
+                            <Text style={privacyPolicyStyles.linkText}>
+                                View Cloudinary&apos;s Privacy Policy →
+                            </Text>
                         </TouchableOpacity>
                     </View>
 
@@ -488,12 +481,11 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            You have the right to:{'\n\n'}
-                            • Access: View your personal data stored on the Platform{'\n'}
-                            • Update: Modify your profile information and settings{'\n'}
-                            • Delete: Request deletion of your account and associated data{'\n'}
-                            • Export: Download your data in a portable format{'\n'}
-                            • Object: Opt-out of certain data processing activities
+                            You have the right to:{'\n\n'}• Access: View your personal data stored
+                            on the Platform{'\n'}• Update: Modify your profile information and
+                            settings{'\n'}• Delete: Request deletion of your account and associated
+                            data{'\n'}• Export: Download your data in a portable format{'\n'}•
+                            Object: Opt-out of certain data processing activities
                         </Text>
                     </View>
 
@@ -526,11 +518,11 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            We retain your personal information for as long as your account is active or as
-                            needed to provide Platform services.{'\n\n'}
-                            When you delete your account, we will permanently remove your personal data within
-                            30 days, except where retention is required for legal compliance or legitimate
-                            business purposes.
+                            We retain your personal information for as long as your account is
+                            active or as needed to provide Platform services.{'\n\n'}
+                            When you delete your account, we will permanently remove your personal
+                            data within 30 days, except where retention is required for legal
+                            compliance or legitimate business purposes.
                         </Text>
                     </View>
 
@@ -563,9 +555,10 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            The Platform is not intended for users under the age of 13. We do not knowingly
-                            collect personal information from children under 13. If you believe we have
-                            inadvertently collected such information, please contact us immediately.
+                            The Platform is not intended for users under the age of 13. We do not
+                            knowingly collect personal information from children under 13. If you
+                            believe we have inadvertently collected such information, please contact
+                            us immediately.
                         </Text>
                     </View>
 
@@ -598,10 +591,11 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            We may update this Privacy Policy from time to time. We will notify you of any
-                            changes by updating the &quot;Last Updated&quot; date and posting the new policy.{'\n\n'}
-                            Continued use of the Platform after changes constitutes acceptance of the updated
-                            policy.
+                            We may update this Privacy Policy from time to time. We will notify you
+                            of any changes by updating the &quot;Last Updated&quot; date and posting
+                            the new policy.{'\n\n'}
+                            Continued use of the Platform after changes constitutes acceptance of
+                            the updated policy.
                         </Text>
                     </View>
 
@@ -634,14 +628,12 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            If you have questions about this Privacy Policy or how we handle your data, please
-                            contact us:
+                            If you have questions about this Privacy Policy or how we handle your
+                            data, please contact us:
                         </Text>
 
                         <TouchableOpacity
-                            onPress={() =>
-                                openLink('https://github.com/xjohnfit/fit-verse/issues')
-                            }
+                            onPress={() => openLink('https://github.com/xjohnfit/fit-verse/issues')}
                             style={privacyPolicyStyles.contactButton}
                         >
                             <Ionicons
@@ -689,4 +681,3 @@ const PrivacyPolicy = () => {
 };
 
 export default PrivacyPolicy;
-

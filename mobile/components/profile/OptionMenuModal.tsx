@@ -70,7 +70,7 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                     onPress: () => submitReport('other'),
                 },
             ],
-            { cancelable: true }
+            { cancelable: true },
         );
     };
 
@@ -83,7 +83,7 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
 
             Alert.alert(
                 'Success',
-                response.message || 'Thank you for your report. We will review it within 24 hours.'
+                response.message || 'Thank you for your report. We will review it within 24 hours.',
             );
 
             if (onReport) {
@@ -92,7 +92,7 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
         } catch (error: any) {
             Alert.alert(
                 'Error',
-                error?.data?.message || 'Failed to submit report. Please try again.'
+                error?.data?.message || 'Failed to submit report. Please try again.',
             );
         }
     };
@@ -116,7 +116,7 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
 
                             Alert.alert(
                                 'Success',
-                                response.message || `${userName} has been blocked.`
+                                response.message || `${userName} has been blocked.`,
                             );
 
                             if (onBlock) {
@@ -125,22 +125,17 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                         } catch (error: any) {
                             Alert.alert(
                                 'Error',
-                                error?.data?.message || 'Failed to block user. Please try again.'
+                                error?.data?.message || 'Failed to block user. Please try again.',
                             );
                         }
                     },
                 },
-            ]
+            ],
         );
     };
 
     return (
-        <Modal
-            visible={visible}
-            transparent={true}
-            animationType="fade"
-            onRequestClose={onClose}
-        >
+        <Modal visible={visible} transparent={true} animationType="fade" onRequestClose={onClose}>
             <TouchableOpacity
                 style={OptionMenuModalStyles.modalOverlay}
                 activeOpacity={1}
@@ -149,7 +144,9 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                 <View
                     style={[
                         OptionMenuModalStyles.modalContent,
-                        isDark ? OptionMenuModalStyles.modalContentDark : OptionMenuModalStyles.modalContentLight,
+                        isDark
+                            ? OptionMenuModalStyles.modalContentDark
+                            : OptionMenuModalStyles.modalContentLight,
                     ]}
                     onStartShouldSetResponder={() => true}
                 >
@@ -161,7 +158,9 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                         <View
                             style={[
                                 OptionMenuModalStyles.iconContainer,
-                                isDark ? OptionMenuModalStyles.reportIconContainerDark : OptionMenuModalStyles.reportIconContainerLight,
+                                isDark
+                                    ? OptionMenuModalStyles.reportIconContainerDark
+                                    : OptionMenuModalStyles.reportIconContainerLight,
                             ]}
                         >
                             <Ionicons name="flag-outline" size={20} color="#EF4444" />
@@ -170,7 +169,9 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                             <Text
                                 style={[
                                     OptionMenuModalStyles.optionTitle,
-                                    isDark ? OptionMenuModalStyles.optionTitleDark : OptionMenuModalStyles.optionTitleLight,
+                                    isDark
+                                        ? OptionMenuModalStyles.optionTitleDark
+                                        : OptionMenuModalStyles.optionTitleLight,
                                 ]}
                             >
                                 Report User
@@ -178,7 +179,9 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                             <Text
                                 style={[
                                     OptionMenuModalStyles.optionSubtitle,
-                                    isDark ? OptionMenuModalStyles.optionSubtitleDark : OptionMenuModalStyles.optionSubtitleLight,
+                                    isDark
+                                        ? OptionMenuModalStyles.optionSubtitleDark
+                                        : OptionMenuModalStyles.optionSubtitleLight,
                                 ]}
                             >
                                 Report inappropriate content or behavior
@@ -195,7 +198,9 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                     <View
                         style={[
                             OptionMenuModalStyles.divider,
-                            isDark ? OptionMenuModalStyles.dividerDark : OptionMenuModalStyles.dividerLight,
+                            isDark
+                                ? OptionMenuModalStyles.dividerDark
+                                : OptionMenuModalStyles.dividerLight,
                         ]}
                     />
 
@@ -207,7 +212,9 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                         <View
                             style={[
                                 OptionMenuModalStyles.iconContainer,
-                                isDark ? OptionMenuModalStyles.blockIconContainerDark : OptionMenuModalStyles.blockIconContainerLight,
+                                isDark
+                                    ? OptionMenuModalStyles.blockIconContainerDark
+                                    : OptionMenuModalStyles.blockIconContainerLight,
                             ]}
                         >
                             <Ionicons name="ban-outline" size={20} color="#DC2626" />
@@ -216,7 +223,9 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                             <Text
                                 style={[
                                     OptionMenuModalStyles.optionTitle,
-                                    isDark ? OptionMenuModalStyles.optionTitleDark : OptionMenuModalStyles.optionTitleLight,
+                                    isDark
+                                        ? OptionMenuModalStyles.optionTitleDark
+                                        : OptionMenuModalStyles.optionTitleLight,
                                 ]}
                             >
                                 Block User
@@ -224,7 +233,9 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                             <Text
                                 style={[
                                     OptionMenuModalStyles.optionSubtitle,
-                                    isDark ? OptionMenuModalStyles.optionSubtitleDark : OptionMenuModalStyles.optionSubtitleLight,
+                                    isDark
+                                        ? OptionMenuModalStyles.optionSubtitleDark
+                                        : OptionMenuModalStyles.optionSubtitleLight,
                                 ]}
                             >
                                 Stop seeing posts and interactions
@@ -241,14 +252,18 @@ export const OptionMenuModal: React.FC<OptionMenuModalProps> = ({
                     <TouchableOpacity
                         style={[
                             OptionMenuModalStyles.cancelButton,
-                            isDark ? OptionMenuModalStyles.cancelButtonDark : OptionMenuModalStyles.cancelButtonLight,
+                            isDark
+                                ? OptionMenuModalStyles.cancelButtonDark
+                                : OptionMenuModalStyles.cancelButtonLight,
                         ]}
                         onPress={onClose}
                     >
                         <Text
                             style={[
                                 OptionMenuModalStyles.cancelButtonText,
-                                isDark ? OptionMenuModalStyles.cancelButtonTextDark : OptionMenuModalStyles.cancelButtonTextLight,
+                                isDark
+                                    ? OptionMenuModalStyles.cancelButtonTextDark
+                                    : OptionMenuModalStyles.cancelButtonTextLight,
                             ]}
                         >
                             Cancel

@@ -84,9 +84,7 @@ const UserListView: React.FC<UserListViewProps> = ({
                         </View>
                         <View style={styles.headerTextContainer}>
                             <Text style={styles.headerTitle}>Messages</Text>
-                            <Text style={styles.headerSubtitle}>
-                                Chat with your connections
-                            </Text>
+                            <Text style={styles.headerSubtitle}>Chat with your connections</Text>
                         </View>
                     </View>
 
@@ -139,4 +137,3 @@ const UserListView: React.FC<UserListViewProps> = ({
 };
 
 export default UserListView;
-

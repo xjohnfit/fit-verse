@@ -47,16 +47,14 @@ export default function LoginScreen() {
             // Navigate to main app
             router.replace('/(tabs)/dashboard' as any);
         } catch (err: any) {
-            const errorMessage = err?.data?.message || err?.message || 'Login failed. Please try again.';
+            const errorMessage =
+                err?.data?.message || err?.message || 'Login failed. Please try again.';
             alert(errorMessage);
         }
     };
 
     return (
-        <LinearGradient
-            colors={["#1e3a8a", "#3b82f6", "#60a5fa"]}
-            style={{ flex: 1 }}
-        >
+        <LinearGradient colors={['#1e3a8a', '#3b82f6', '#60a5fa']} style={{ flex: 1 }}>
             <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
             <View style={{ height: insets.top }} />
             <KeyboardAvoidingView
@@ -74,9 +72,7 @@ export default function LoginScreen() {
                     <View style={styles.container}>
                         {/* Header */}
                         <View style={styles.headerContainer}>
-                            <Text style={styles.headerTitle}>
-                                Welcome Back
-                            </Text>
+                            <Text style={styles.headerTitle}>Welcome Back</Text>
                             <Text style={styles.headerSubtitle}>
                                 Sign in to continue your fitness journey
                             </Text>
@@ -86,9 +82,7 @@ export default function LoginScreen() {
                         <View style={styles.formContainer}>
                             {/* Email Field */}
                             <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>
-                                    Email Address
-                                </Text>
+                                <Text style={styles.fieldLabel}>Email Address</Text>
                                 <TextInput
                                     value={email}
                                     onChangeText={setEmail}
@@ -107,9 +101,7 @@ export default function LoginScreen() {
 
                             {/* Password Field */}
                             <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>
-                                    Password
-                                </Text>
+                                <Text style={styles.fieldLabel}>Password</Text>
                                 <View style={styles.passwordContainer}>
                                     <TextInput
                                         value={password}
@@ -128,7 +120,11 @@ export default function LoginScreen() {
                                         onPress={() => setShowPassword(!showPassword)}
                                         style={styles.passwordToggle}
                                     >
-                                        {showPassword ? <Ionicons name="eye" size={24} color="white" /> : <Ionicons name="eye-off" size={24} color="white" />}
+                                        {showPassword ? (
+                                            <Ionicons name="eye" size={24} color="white" />
+                                        ) : (
+                                            <Ionicons name="eye-off" size={24} color="white" />
+                                        )}
                                     </TouchableOpacity>
                                 </View>
                             </View>
@@ -140,21 +136,22 @@ export default function LoginScreen() {
                                     style={styles.rememberMeContainer}
                                 >
                                     <View
-                                        style={[styles.checkbox, rememberMe ? styles.checkboxChecked : styles.checkboxUnchecked]}
+                                        style={[
+                                            styles.checkbox,
+                                            rememberMe
+                                                ? styles.checkboxChecked
+                                                : styles.checkboxUnchecked,
+                                        ]}
                                     >
                                         {rememberMe && (
                                             <Ionicons name="checkmark" size={14} color="#3b82f6" />
                                         )}
                                     </View>
-                                    <Text style={styles.rememberText}>
-                                        Remember me
-                                    </Text>
+                                    <Text style={styles.rememberText}>Remember me</Text>
                                 </TouchableOpacity>
 
                                 <TouchableOpacity style={styles.forgotButton}>
-                                    <Text style={styles.forgotText}>
-                                        Forgot password?
-                                    </Text>
+                                    <Text style={styles.forgotText}>Forgot password?</Text>
                                 </TouchableOpacity>
                             </View>
 
@@ -162,14 +159,17 @@ export default function LoginScreen() {
                             <TouchableOpacity
                                 onPress={handleSubmit}
                                 disabled={isLoading}
-                                style={[styles.submitButton, isLoading ? styles.submitButtonDisabled : styles.submitButtonActive]}
+                                style={[
+                                    styles.submitButton,
+                                    isLoading
+                                        ? styles.submitButtonDisabled
+                                        : styles.submitButtonActive,
+                                ]}
                             >
                                 {isLoading ? (
                                     <ActivityIndicator color="#2563eb" />
                                 ) : (
-                                    <Text style={styles.submitButtonText}>
-                                        Sign In
-                                    </Text>
+                                    <Text style={styles.submitButtonText}>Sign In</Text>
                                 )}
                             </TouchableOpacity>
                         </View>
@@ -199,13 +199,9 @@ export default function LoginScreen() {
 
                         {/* Register Link */}
                         <View style={styles.registerLinkContainer}>
-                            <Text style={styles.registerText}>
-                                Don&apos;t have an account?{' '}
-                            </Text>
+                            <Text style={styles.registerText}>Don&apos;t have an account? </Text>
                             <TouchableOpacity onPress={() => router.push('/register')}>
-                                <Text style={styles.registerLink}>
-                                    Sign Up
-                                </Text>
+                                <Text style={styles.registerLink}>Sign Up</Text>
                             </TouchableOpacity>
                         </View>
                     </View>

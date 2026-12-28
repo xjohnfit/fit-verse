@@ -20,7 +20,7 @@ export function mockApi(routes: Record<string, Reply>) {
 
         // A route the test didn't list is an error
         const reply = routes[route];
-                if (!reply) {
+        if (!reply) {
             unexpectedCalls.push(route);
             throw new Error(`No mock reply for ${route}`);
         }

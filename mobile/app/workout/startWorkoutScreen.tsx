@@ -32,7 +32,7 @@ import createStyles from '@/styles/workout/startWorkoutStyles';
 // Foreground notification behavior is configured once, app-wide, in app/_layout.tsx.
 // Don't call Notifications.setNotificationHandler here: it replaces the global handler.
 
-type Exercise = Omit<ApiExercise, 'instructions'> & { instructions: string | string[]; };
+type Exercise = Omit<ApiExercise, 'instructions'> & { instructions: string | string[] };
 
 const StartWorkoutScreen = () => {
     const insets = useSafeAreaInsets();
@@ -215,7 +215,10 @@ const StartWorkoutScreen = () => {
 
                 if (finalStatus !== 'granted') {
                     console.warn('Notification permissions not granted');
-                    Alert.alert('Notifications Required', 'Please enable notifications in your device settings to receive rest timer alerts.');
+                    Alert.alert(
+                        'Notifications Required',
+                        'Please enable notifications in your device settings to receive rest timer alerts.',
+                    );
                     return;
                 }
 
@@ -234,18 +237,22 @@ const StartWorkoutScreen = () => {
 
                 // Configure iOS notification categories
                 if (Platform.OS === 'ios') {
-                    await Notifications.setNotificationCategoryAsync('workout-timer', [
-                        {
-                            identifier: 'TIMER_COMPLETE',
-                            buttonTitle: 'OK',
-                            options: {
-                                opensAppToForeground: true,
+                    await Notifications.setNotificationCategoryAsync(
+                        'workout-timer',
+                        [
+                            {
+                                identifier: 'TIMER_COMPLETE',
+                                buttonTitle: 'OK',
+                                options: {
+                                    opensAppToForeground: true,
+                                },
                             },
+                        ],
+                        {
+                            allowInCarPlay: true,
+                            allowAnnouncement: true,
                         },
-                    ], {
-                        allowInCarPlay: true,
-                        allowAnnouncement: true,
-                    });
+                    );
                     console.log('iOS notification category configured');
                 }
             } catch (error) {
@@ -279,17 +286,21 @@ const StartWorkoutScreen = () => {
                                     return {
                                         ...ex,
                                         sets: ex.sets.map((set) =>
-                                            set.id === activeRestTimer.setId ? { ...set, restTimeRemaining: 0 } : set
+                                            set.id === activeRestTimer.setId
+                                                ? { ...set, restTimeRemaining: 0 }
+                                                : set,
                                         ),
                                     };
-                                })
+                                }),
                             );
                         }
                     }
 
                     // Cancel any pending rest timer notifications
                     if (restTimerNotificationId.current) {
-                        Notifications.cancelScheduledNotificationAsync(restTimerNotificationId.current)
+                        Notifications.cancelScheduledNotificationAsync(
+                            restTimerNotificationId.current,
+                        )
                             .then(() => {
                                 restTimerNotificationId.current = null;
                             })
@@ -304,7 +315,10 @@ const StartWorkoutScreen = () => {
                         const elapsed = Date.now() - activeRestTimer.startTime;
                         const restDuration = defaultRestTimer;
                         const remaining = restDuration - elapsed;
-                        console.log('Rest timer active, remaining seconds:', Math.ceil(remaining / 1000));
+                        console.log(
+                            'Rest timer active, remaining seconds:',
+                            Math.ceil(remaining / 1000),
+                        );
 
                         if (remaining > 0) {
                             const secondsToWait = Math.max(1, Math.ceil(remaining / 1000));
@@ -319,7 +333,8 @@ const StartWorkoutScreen = () => {
                                 trigger: {
                                     type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
                                     seconds: secondsToWait,
-                                    channelId: Platform.OS === 'android' ? 'workout-timer' : undefined,
+                                    channelId:
+                                        Platform.OS === 'android' ? 'workout-timer' : undefined,
                                 },
                             })
                                 .then((notificationId) => {
@@ -356,8 +371,9 @@ const StartWorkoutScreen = () => {
         if (!activeRestTimer) {
             // Cancel any pending notifications when timer is cleared
             if (restTimerNotificationId.current) {
-                Notifications.cancelScheduledNotificationAsync(restTimerNotificationId.current)
-                    .catch(err => console.error('Error canceling notification:', err));
+                Notifications.cancelScheduledNotificationAsync(
+                    restTimerNotificationId.current,
+                ).catch((err) => console.error('Error canceling notification:', err));
                 restTimerNotificationId.current = null;
             }
             // Clear saved rest timer from storage
@@ -381,10 +397,12 @@ const StartWorkoutScreen = () => {
                     return {
                         ...ex,
                         sets: ex.sets.map((set) =>
-                            set.id === activeRestTimer.setId ? { ...set, restTimeRemaining: 0 } : set
+                            set.id === activeRestTimer.setId
+                                ? { ...set, restTimeRemaining: 0 }
+                                : set,
                         ),
                     };
-                })
+                }),
             );
             return;
         }
@@ -404,10 +422,12 @@ const StartWorkoutScreen = () => {
                             return {
                                 ...ex,
                                 sets: ex.sets.map((set) =>
-                                    set.id === activeRestTimer.setId ? { ...set, restTimeRemaining: 0 } : set
+                                    set.id === activeRestTimer.setId
+                                        ? { ...set, restTimeRemaining: 0 }
+                                        : set,
                                 ),
                             };
-                        })
+                        }),
                     );
 
                     if (restTimerIntervalRef.current) {
@@ -421,10 +441,12 @@ const StartWorkoutScreen = () => {
                             return {
                                 ...ex,
                                 sets: ex.sets.map((set) =>
-                                    set.id === activeRestTimer.setId ? { ...set, restTimeRemaining: remaining } : set
+                                    set.id === activeRestTimer.setId
+                                        ? { ...set, restTimeRemaining: remaining }
+                                        : set,
                                 ),
                             };
-                        })
+                        }),
                     );
                 }
             } catch (error) {
@@ -449,7 +471,10 @@ const StartWorkoutScreen = () => {
         const saveRestTimer = async () => {
             if (activeRestTimer) {
                 try {
-                    await AsyncStorage.setItem('workout_active_rest_timer', JSON.stringify(activeRestTimer));
+                    await AsyncStorage.setItem(
+                        'workout_active_rest_timer',
+                        JSON.stringify(activeRestTimer),
+                    );
                 } catch (error) {
                     console.error('Failed to save rest timer', error);
                 }
@@ -542,8 +567,9 @@ const StartWorkoutScreen = () => {
         if (!workoutsData) return null;
 
         // Sort workouts by date (most recent first)
-        const sortedWorkouts = [...workoutsData].sort((a: any, b: any) =>
-            new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime()
+        const sortedWorkouts = [...workoutsData].sort(
+            (a: any, b: any) =>
+                new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime(),
         );
 
         // Find the most recent workout that contains this exercise
@@ -576,7 +602,9 @@ const StartWorkoutScreen = () => {
             id: exercise.id,
             name: exercise.name,
             description: exercise.description,
-            instructions: Array.isArray(exercise.instructions) ? exercise.instructions : [exercise.instructions],
+            instructions: Array.isArray(exercise.instructions)
+                ? exercise.instructions
+                : [exercise.instructions],
             image: exercise.image,
             category: exercise.category,
             sets: [
@@ -637,7 +665,7 @@ const StartWorkoutScreen = () => {
                         },
                     ],
                 };
-            })
+            }),
         );
     };
 
@@ -656,7 +684,7 @@ const StartWorkoutScreen = () => {
                 return {
                     ...ex,
                     sets: ex.sets.map((set) =>
-                        set.id === setId ? { ...set, completed: !set.completed } : set
+                        set.id === setId ? { ...set, completed: !set.completed } : set,
                     ),
                 };
             });
@@ -676,12 +704,12 @@ const StartWorkoutScreen = () => {
             const updatedCurrentExercise = {
                 ...currentExercise,
                 sets: currentExercise.sets.map((set) =>
-                    set.id === setId ? { ...set, completed: true } : set
+                    set.id === setId ? { ...set, completed: true } : set,
                 ),
             };
 
             const nextIncompleteSetInExercise = updatedCurrentExercise.sets.find(
-                (s, idx) => idx > setIndex && !s.completed
+                (s, idx) => idx > setIndex && !s.completed,
             );
 
             if (nextIncompleteSetInExercise) {
@@ -693,7 +721,9 @@ const StartWorkoutScreen = () => {
                 console.log('Starting rest timer:', newTimer);
                 setActiveRestTimer(newTimer);
                 // Save to AsyncStorage for persistence
-                AsyncStorage.setItem('workout_active_rest_timer', JSON.stringify(newTimer)).catch(console.error);
+                AsyncStorage.setItem('workout_active_rest_timer', JSON.stringify(newTimer)).catch(
+                    console.error,
+                );
             } else {
                 for (let i = currentExerciseIndex + 1; i < selectedExercises.length; i++) {
                     const nextExercise = selectedExercises[i];
@@ -707,7 +737,10 @@ const StartWorkoutScreen = () => {
                         console.log('Starting rest timer for next exercise:', newTimer);
                         setActiveRestTimer(newTimer);
                         // Save to AsyncStorage for persistence
-                        AsyncStorage.setItem('workout_active_rest_timer', JSON.stringify(newTimer)).catch(console.error);
+                        AsyncStorage.setItem(
+                            'workout_active_rest_timer',
+                            JSON.stringify(newTimer),
+                        ).catch(console.error);
                         break;
                     }
                 }
@@ -732,38 +765,41 @@ const StartWorkoutScreen = () => {
                         id: `${exerciseId}-set-${index + 1}`,
                     })),
                 };
-            })
+            }),
         );
     };
 
-    const handleUpdateSet = (exerciseId: string, setId: string, field: 'weight' | 'reps', value: number) => {
+    const handleUpdateSet = (
+        exerciseId: string,
+        setId: string,
+        field: 'weight' | 'reps',
+        value: number,
+    ) => {
         setSelectedExercises((prev) =>
             prev.map((ex) => {
                 if (ex.id !== exerciseId) return ex;
                 return {
                     ...ex,
-                    sets: ex.sets.map((set) => (set.id === setId ? { ...set, [field]: value } : set)),
+                    sets: ex.sets.map((set) =>
+                        set.id === setId ? { ...set, [field]: value } : set,
+                    ),
                 };
-            })
+            }),
         );
     };
 
     const handleFinishWorkout = () => {
-        Alert.alert(
-            'Finish Workout',
-            'Are you sure you want to finish and save this workout?',
-            [
-                {
-                    text: 'Keep Working Out',
-                    style: 'cancel',
-                },
-                {
-                    text: 'Finish',
-                    style: 'default',
-                    onPress: confirmFinishWorkout,
-                },
-            ]
-        );
+        Alert.alert('Finish Workout', 'Are you sure you want to finish and save this workout?', [
+            {
+                text: 'Keep Working Out',
+                style: 'cancel',
+            },
+            {
+                text: 'Finish',
+                style: 'default',
+                onPress: confirmFinishWorkout,
+            },
+        ]);
     };
 
     const confirmFinishWorkout = async () => {
@@ -787,7 +823,9 @@ const StartWorkoutScreen = () => {
         // Cancel all pending notifications for this workout
         await Notifications.cancelAllScheduledNotificationsAsync();
 
-        const hasCompletedSet = selectedExercises.some((exercise) => exercise.sets.some((set) => set.completed));
+        const hasCompletedSet = selectedExercises.some((exercise) =>
+            exercise.sets.some((set) => set.completed),
+        );
 
         if (selectedExercises.length === 0 || !hasCompletedSet) {
             await clearWorkoutData();
@@ -797,7 +835,8 @@ const StartWorkoutScreen = () => {
 
         try {
             const savedTemplateName = await AsyncStorage.getItem('workout_template_name');
-            const finalTemplateName = templateData?.data?.name || savedTemplateName || 'Template Workout';
+            const finalTemplateName =
+                templateData?.data?.name || savedTemplateName || 'Template Workout';
 
             const workoutData = {
                 workoutType: templateId ? 'template' : 'freestyle',
@@ -863,94 +902,111 @@ const StartWorkoutScreen = () => {
     };
 
     const handleCancelWorkout = () => {
-        Alert.alert('Cancel Workout', 'Are you sure you want to cancel this workout? All progress will be lost.', [
-            {
-                text: 'Keep Working Out',
-                style: 'cancel',
-            },
-            {
-                text: 'Yes, Cancel',
-                style: 'destructive',
-                onPress: async () => {
-                    try {
-                        isFinishingRef.current = true;
-                        setIsTimerRunning(false);
-
-                        // Clear all timers and notifications
-                        if (workoutTimerIntervalRef.current) {
-                            clearInterval(workoutTimerIntervalRef.current);
-                            workoutTimerIntervalRef.current = null;
-                        }
-                        if (restTimerIntervalRef.current) {
-                            clearInterval(restTimerIntervalRef.current);
-                            restTimerIntervalRef.current = null;
-                        }
-                        if (restTimerNotificationId.current) {
-                            await Notifications.cancelScheduledNotificationAsync(restTimerNotificationId.current);
-                            restTimerNotificationId.current = null;
-                        }
-
-                        // Cancel all pending notifications for this workout
-                        await Notifications.cancelAllScheduledNotificationsAsync();
-
-                        // Clear all workout data and reset state
-                        await clearWorkoutData();
-
-                        // Reset all state variables to initial values
-                        setWorkoutTime(0);
-                        setIsTimerRunning(true);
-                        setSelectedExercises([]);
-                        setTemplateId(null);
-                        setActiveRestTimer(null);
-
-                        // Small delay to ensure cleanup completes before navigation
-                        await new Promise(resolve => setTimeout(resolve, 100));
-
-                        // Navigate back to workout screen
-                        router.replace('/workout');
-                    } catch (error) {
-                        console.error('Error canceling workout:', error);
-                        router.replace('/workout');
-                    }
+        Alert.alert(
+            'Cancel Workout',
+            'Are you sure you want to cancel this workout? All progress will be lost.',
+            [
+                {
+                    text: 'Keep Working Out',
+                    style: 'cancel',
                 },
-            },
-        ]);
+                {
+                    text: 'Yes, Cancel',
+                    style: 'destructive',
+                    onPress: async () => {
+                        try {
+                            isFinishingRef.current = true;
+                            setIsTimerRunning(false);
+
+                            // Clear all timers and notifications
+                            if (workoutTimerIntervalRef.current) {
+                                clearInterval(workoutTimerIntervalRef.current);
+                                workoutTimerIntervalRef.current = null;
+                            }
+                            if (restTimerIntervalRef.current) {
+                                clearInterval(restTimerIntervalRef.current);
+                                restTimerIntervalRef.current = null;
+                            }
+                            if (restTimerNotificationId.current) {
+                                await Notifications.cancelScheduledNotificationAsync(
+                                    restTimerNotificationId.current,
+                                );
+                                restTimerNotificationId.current = null;
+                            }
+
+                            // Cancel all pending notifications for this workout
+                            await Notifications.cancelAllScheduledNotificationsAsync();
+
+                            // Clear all workout data and reset state
+                            await clearWorkoutData();
+
+                            // Reset all state variables to initial values
+                            setWorkoutTime(0);
+                            setIsTimerRunning(true);
+                            setSelectedExercises([]);
+                            setTemplateId(null);
+                            setActiveRestTimer(null);
+
+                            // Small delay to ensure cleanup completes before navigation
+                            await new Promise((resolve) => setTimeout(resolve, 100));
+
+                            // Navigate back to workout screen
+                            router.replace('/workout');
+                        } catch (error) {
+                            console.error('Error canceling workout:', error);
+                            router.replace('/workout');
+                        }
+                    },
+                },
+            ],
+        );
     };
 
     // Load template exercises when templateData is available
     useEffect(() => {
-        if (templateData && templateData.data && templateId && templateLoadedRef.current !== templateId) {
+        if (
+            templateData &&
+            templateData.data &&
+            templateId &&
+            templateLoadedRef.current !== templateId
+        ) {
             console.log('Loading exercises from template:', templateData.data.name);
             templateLoadedRef.current = templateId;
 
             const template = templateData.data;
-            const workoutExercises: WorkoutExercise[] = template.exercises.map((templateExercise: any) => {
-                // Find the exercise details from exercisesData
-                const exerciseDetails = exercisesData?.find((ex) => ex.id === templateExercise.exerciseId);
+            const workoutExercises: WorkoutExercise[] = template.exercises.map(
+                (templateExercise: any) => {
+                    // Find the exercise details from exercisesData
+                    const exerciseDetails = exercisesData?.find(
+                        (ex) => ex.id === templateExercise.exerciseId,
+                    );
 
-                // Get last performance to pre-fill weights
-                const getLastWeight = (setNum: number) => {
-                    const lastPerf = getLastPerformance(templateExercise.exerciseId, setNum);
-                    return lastPerf?.weight || 0;
-                };
+                    // Get last performance to pre-fill weights
+                    const getLastWeight = (setNum: number) => {
+                        const lastPerf = getLastPerformance(templateExercise.exerciseId, setNum);
+                        return lastPerf?.weight || 0;
+                    };
 
-                return {
-                    id: templateExercise.exerciseId,
-                    name: exerciseDetails?.name || templateExercise.exerciseName,
-                    description: exerciseDetails?.description || '',
-                    instructions: Array.isArray(exerciseDetails?.instructions) ? exerciseDetails.instructions : [],
-                    image: exerciseDetails?.image || '',
-                    category: exerciseDetails?.category || '',
-                    sets: templateExercise.sets.map((templateSet: any, index: number) => ({
-                        id: `${templateExercise.exerciseId}-set-${templateSet.setNumber}`,
-                        setNumber: templateSet.setNumber,
-                        completed: false,
-                        restTimeRemaining: userInfo?.restTimer || 120,
-                        weight: getLastWeight(templateSet.setNumber),
-                        reps: templateSet.targetReps || 0,
-                    })),
-                };
-            });
+                    return {
+                        id: templateExercise.exerciseId,
+                        name: exerciseDetails?.name || templateExercise.exerciseName,
+                        description: exerciseDetails?.description || '',
+                        instructions: Array.isArray(exerciseDetails?.instructions)
+                            ? exerciseDetails.instructions
+                            : [],
+                        image: exerciseDetails?.image || '',
+                        category: exerciseDetails?.category || '',
+                        sets: templateExercise.sets.map((templateSet: any, index: number) => ({
+                            id: `${templateExercise.exerciseId}-set-${templateSet.setNumber}`,
+                            setNumber: templateSet.setNumber,
+                            completed: false,
+                            restTimeRemaining: userInfo?.restTimer || 120,
+                            weight: getLastWeight(templateSet.setNumber),
+                            reps: templateSet.targetReps || 0,
+                        })),
+                    };
+                },
+            );
 
             setSelectedExercises(workoutExercises);
             setIsLoading(false);
@@ -960,7 +1016,9 @@ const StartWorkoutScreen = () => {
     // Save exercises to AsyncStorage whenever they change
     useEffect(() => {
         if (selectedExercises.length > 0 && !isLoading) {
-            AsyncStorage.setItem('workout_exercises', JSON.stringify(selectedExercises)).catch(console.error);
+            AsyncStorage.setItem('workout_exercises', JSON.stringify(selectedExercises)).catch(
+                console.error,
+            );
         }
     }, [selectedExercises, isLoading]);
 
@@ -988,7 +1046,10 @@ const StartWorkoutScreen = () => {
     return (
         <View style={styles.container}>
             {/* Timer Header */}
-            <LinearGradient colors={['#3b82f6', '#2563eb']} style={[styles.timerHeader, { paddingTop: insets.top + 12 }]}>
+            <LinearGradient
+                colors={['#3b82f6', '#2563eb']}
+                style={[styles.timerHeader, { paddingTop: insets.top + 12 }]}
+            >
                 <View style={styles.timerContainer}>
                     <View style={styles.timerLeft}>
                         <View style={styles.timerIconContainer}>
@@ -1005,19 +1066,29 @@ const StartWorkoutScreen = () => {
                         activeOpacity={0.7}
                     >
                         <Ionicons name={isTimerRunning ? 'pause' : 'play'} size={20} color="#fff" />
-                        <Text style={styles.pauseButtonText}>{isTimerRunning ? 'Pause' : 'Resume'}</Text>
+                        <Text style={styles.pauseButtonText}>
+                            {isTimerRunning ? 'Pause' : 'Resume'}
+                        </Text>
                     </TouchableOpacity>
                 </View>
 
                 {/* Header Actions */}
                 <View style={styles.headerActions}>
-                    <TouchableOpacity style={styles.backButton} onPress={() => router.back()} activeOpacity={0.7}>
+                    <TouchableOpacity
+                        style={styles.backButton}
+                        onPress={() => router.back()}
+                        activeOpacity={0.7}
+                    >
                         <Ionicons name="arrow-back" size={20} color="#fff" />
                         <Text style={styles.backButtonText}>Back</Text>
                     </TouchableOpacity>
 
                     <View style={styles.headerRight}>
-                        <TouchableOpacity style={styles.cancelButton} onPress={handleCancelWorkout} activeOpacity={0.7}>
+                        <TouchableOpacity
+                            style={styles.cancelButton}
+                            onPress={handleCancelWorkout}
+                            activeOpacity={0.7}
+                        >
                             <Ionicons name="close" size={20} color="#ef4444" />
                             <Text style={styles.cancelButtonText}>Cancel</Text>
                         </TouchableOpacity>
@@ -1038,10 +1109,12 @@ const StartWorkoutScreen = () => {
                 {/* Title */}
                 <View style={styles.titleContainer}>
                     <Text style={styles.title}>
-                        {templateData?.data?.name || (templateId ? 'Loading...' : 'Freestyle Workout')}
+                        {templateData?.data?.name ||
+                            (templateId ? 'Loading...' : 'Freestyle Workout')}
                     </Text>
                     <Text style={styles.subtitle}>
-                        {selectedExercises.length} exercise{selectedExercises.length !== 1 ? 's' : ''} added
+                        {selectedExercises.length} exercise
+                        {selectedExercises.length !== 1 ? 's' : ''} added
                     </Text>
                 </View>
                 {/* Add Exercise Button */}
@@ -1063,10 +1136,15 @@ const StartWorkoutScreen = () => {
                         <View style={styles.exerciseHeader}>
                             <View style={styles.exerciseHeaderLeft}>
                                 <View style={styles.exerciseNumber}>
-                                    <Text style={styles.exerciseNumberText}>{exerciseIndex + 1}</Text>
+                                    <Text style={styles.exerciseNumberText}>
+                                        {exerciseIndex + 1}
+                                    </Text>
                                 </View>
                                 {exercise.image && (
-                                    <Image source={{ uri: exercise.image }} style={styles.exerciseImage} />
+                                    <Image
+                                        source={{ uri: exercise.image }}
+                                        style={styles.exerciseImage}
+                                    />
                                 )}
                                 <View style={styles.exerciseInfo}>
                                     <Text style={styles.exerciseName} numberOfLines={1}>
@@ -1075,7 +1153,10 @@ const StartWorkoutScreen = () => {
                                     <Text style={styles.exerciseCategory}>{exercise.category}</Text>
                                 </View>
                             </View>
-                            <TouchableOpacity onPress={() => handleRemoveExercise(exercise.id)} activeOpacity={0.7}>
+                            <TouchableOpacity
+                                onPress={() => handleRemoveExercise(exercise.id)}
+                                activeOpacity={0.7}
+                            >
                                 <Ionicons name="close-circle" size={24} color="#ef4444" />
                             </TouchableOpacity>
                         </View>
@@ -1092,38 +1173,53 @@ const StartWorkoutScreen = () => {
                                     ]}
                                 >
                                     {/* Rest Progress Bar */}
-                                    {activeRestTimer?.setId === set.id && set.restTimeRemaining !== undefined && (
-                                        <View
-                                            style={[
-                                                styles.restProgressBar,
-                                                { width: `${(set.restTimeRemaining / defaultRestTimer) * 100}%` },
-                                            ]}
-                                        />
-                                    )}
+                                    {activeRestTimer?.setId === set.id &&
+                                        set.restTimeRemaining !== undefined && (
+                                            <View
+                                                style={[
+                                                    styles.restProgressBar,
+                                                    {
+                                                        width: `${(set.restTimeRemaining / defaultRestTimer) * 100}%`,
+                                                    },
+                                                ]}
+                                            />
+                                        )}
 
                                     <View style={styles.setRowContent}>
                                         <TouchableOpacity
-                                            style={[styles.checkButton, set.completed && styles.checkButtonCompleted]}
+                                            style={[
+                                                styles.checkButton,
+                                                set.completed && styles.checkButtonCompleted,
+                                            ]}
                                             onPress={() => handleCompleteSet(exercise.id, set.id)}
                                             activeOpacity={0.7}
                                         >
                                             {set.completed ? (
                                                 <Ionicons name="checkmark" size={18} color="#fff" />
                                             ) : (
-                                                <Text style={styles.setNumberInCheckbox}>{set.setNumber}</Text>
+                                                <Text style={styles.setNumberInCheckbox}>
+                                                    {set.setNumber}
+                                                </Text>
                                             )}
                                         </TouchableOpacity>
 
                                         {(() => {
-                                            const lastPerf = getLastPerformance(exercise.id, set.setNumber);
+                                            const lastPerf = getLastPerformance(
+                                                exercise.id,
+                                                set.setNumber,
+                                            );
                                             return lastPerf ? (
                                                 <View style={styles.lastPerformanceContainer}>
-                                                    <Text style={styles.lastPerformanceLabel}>Last</Text>
+                                                    <Text style={styles.lastPerformanceLabel}>
+                                                        Last
+                                                    </Text>
                                                     <Text style={styles.lastPerformanceText}>
                                                         {lastPerf.weight} × {lastPerf.reps}
                                                     </Text>
                                                 </View>
-                                            ) : <View style={styles.lastPerformancePlaceholder} />;
+                                            ) : (
+                                                <View style={styles.lastPerformancePlaceholder} />
+                                            );
                                         })()}
 
                                         <View style={styles.inputGroup}>
@@ -1131,11 +1227,18 @@ const StartWorkoutScreen = () => {
                                                 style={[styles.input, styles.inputWeight]}
                                                 value={set.weight?.toString() || ''}
                                                 onChangeText={(text) =>
-                                                    handleUpdateSet(exercise.id, set.id, 'weight', parseFloat(text) || 0)
+                                                    handleUpdateSet(
+                                                        exercise.id,
+                                                        set.id,
+                                                        'weight',
+                                                        parseFloat(text) || 0,
+                                                    )
                                                 }
                                                 keyboardType="numeric"
                                                 placeholder="0"
-                                                placeholderTextColor={isDark ? '#64748b' : '#9ca3af'}
+                                                placeholderTextColor={
+                                                    isDark ? '#64748b' : '#9ca3af'
+                                                }
                                                 editable={!set.completed}
                                                 selectTextOnFocus
                                             />
@@ -1147,11 +1250,18 @@ const StartWorkoutScreen = () => {
                                                 style={[styles.input, styles.inputReps]}
                                                 value={set.reps?.toString() || ''}
                                                 onChangeText={(text) =>
-                                                    handleUpdateSet(exercise.id, set.id, 'reps', parseInt(text) || 0)
+                                                    handleUpdateSet(
+                                                        exercise.id,
+                                                        set.id,
+                                                        'reps',
+                                                        parseInt(text) || 0,
+                                                    )
                                                 }
                                                 keyboardType="numeric"
                                                 placeholder="0"
-                                                placeholderTextColor={isDark ? '#64748b' : '#9ca3af'}
+                                                placeholderTextColor={
+                                                    isDark ? '#64748b' : '#9ca3af'
+                                                }
                                                 editable={!set.completed}
                                                 selectTextOnFocus
                                             />
@@ -1163,9 +1273,15 @@ const StartWorkoutScreen = () => {
                                                 onPress={() => handleRemoveSet(exercise.id, set.id)}
                                                 activeOpacity={0.7}
                                             >
-                                                <Ionicons name="close-circle" size={20} color="#ef4444" />
+                                                <Ionicons
+                                                    name="close-circle"
+                                                    size={20}
+                                                    color="#ef4444"
+                                                />
                                             </TouchableOpacity>
-                                        ) : <View style={styles.deleteIconPlaceholder} />}
+                                        ) : (
+                                            <View style={styles.deleteIconPlaceholder} />
+                                        )}
                                     </View>
                                 </View>
                             ))}
@@ -1186,9 +1302,15 @@ const StartWorkoutScreen = () => {
                 {/* Empty State */}
                 {selectedExercises.length === 0 && !showExerciseSearch && (
                     <View style={styles.emptyState}>
-                        <Ionicons name="barbell-outline" size={64} color={isDark ? '#475569' : '#9ca3af'} />
+                        <Ionicons
+                            name="barbell-outline"
+                            size={64}
+                            color={isDark ? '#475569' : '#9ca3af'}
+                        />
                         <Text style={styles.emptyStateTitle}>No Exercises Yet</Text>
-                        <Text style={styles.emptyStateText}>Click &quot;Add Exercise&quot; to start building your workout</Text>
+                        <Text style={styles.emptyStateText}>
+                            Click &quot;Add Exercise&quot; to start building your workout
+                        </Text>
                     </View>
                 )}
             </ScrollView>

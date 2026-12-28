@@ -2,9 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export interface Message {
     _id: string;
-    senderId:
-        | string
-        | { _id: string; name: string; username: string; photo?: string };
+    senderId: string | { _id: string; name: string; username: string; photo?: string };
     receiverId: string;
     text: string;
     image?: string;
@@ -93,10 +91,7 @@ export const getCachedMessages = async (
         // Filter messages from last 24 hours
         const oneDayAgo = Date.now() - CACHE_DURATION;
         const recentMessages = parsed.messages.filter(
-            (msg) =>
-                msg &&
-                msg.createdAt &&
-                new Date(msg.createdAt).getTime() > oneDayAgo,
+            (msg) => msg && msg.createdAt && new Date(msg.createdAt).getTime() > oneDayAgo,
         );
 
         return recentMessages;
@@ -115,22 +110,13 @@ export const appendMessageToCache = async (
     newMessage: Message,
 ): Promise<void> => {
     try {
-        const cachedMessages = await getCachedMessages(
-            currentUserId,
-            otherUserId,
-        );
+        const cachedMessages = await getCachedMessages(currentUserId, otherUserId);
         if (cachedMessages && Array.isArray(cachedMessages)) {
             // Check if message already exists
-            const messageExists = cachedMessages.some(
-                (msg) => msg._id === newMessage._id,
-            );
+            const messageExists = cachedMessages.some((msg) => msg._id === newMessage._id);
             if (!messageExists) {
                 const updatedMessages = [...cachedMessages, newMessage];
-                await cacheMessages(
-                    currentUserId,
-                    otherUserId,
-                    updatedMessages,
-                );
+                await cacheMessages(currentUserId, otherUserId, updatedMessages);
             }
         } else {
             // No cache exists, create new cache with this message
@@ -147,9 +133,7 @@ export const appendMessageToCache = async (
 export const clearAllMessageCaches = async (): Promise<void> => {
     try {
         const allKeys = await AsyncStorage.getAllKeys();
-        const messageCacheKeys = allKeys.filter((key) =>
-            key.startsWith(MESSAGE_CACHE_PREFIX),
-        );
+        const messageCacheKeys = allKeys.filter((key) => key.startsWith(MESSAGE_CACHE_PREFIX));
         await AsyncStorage.multiRemove(messageCacheKeys);
     } catch (error) {
         console.error('Error clearing message caches:', error);

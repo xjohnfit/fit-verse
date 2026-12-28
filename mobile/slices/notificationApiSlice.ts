@@ -47,5 +47,8 @@ export const notificationApiSlice = apiSlice.injectEndpoints({
     }),
 });
 
-export const { useGetNotificationsQuery, useDeleteNotificationsMutation, useUpdatePushTokenMutation } =
-    notificationApiSlice;
+export const {
+    useGetNotificationsQuery,
+    useDeleteNotificationsMutation,
+    useUpdatePushTokenMutation,
+} = notificationApiSlice;

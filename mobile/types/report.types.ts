@@ -1,19 +1,9 @@
 export type ReportReason =
-    | 'harassment'
-    | 'hate_speech'
-    | 'spam'
-    | 'inappropriate_content'
-    | 'violence'
-    | 'other';
+    'harassment' | 'hate_speech' | 'spam' | 'inappropriate_content' | 'violence' | 'other';
 
 export type ReportStatus = 'pending' | 'reviewed' | 'resolved' | 'dismissed';
 
-export type ReportAction =
-    | 'warning'
-    | 'suspend'
-    | 'ban'
-    | 'content_removed'
-    | 'no_action';
+export type ReportAction = 'warning' | 'suspend' | 'ban' | 'content_removed' | 'no_action';
 
 export interface Report {
     _id: string;

@@ -19,10 +19,7 @@ interface UpdatePasswordModalProps {
     onClose: () => void;
 }
 
-const UpdatePasswordModal: React.FC<UpdatePasswordModalProps> = ({
-    visible,
-    onClose,
-}) => {
+const UpdatePasswordModal: React.FC<UpdatePasswordModalProps> = ({ visible, onClose }) => {
     const colorScheme = useColorScheme();
     const isDark = colorScheme === 'dark';
 
@@ -69,7 +66,7 @@ const UpdatePasswordModal: React.FC<UpdatePasswordModalProps> = ({
         if (newPassword !== confirmPassword) {
             Toast.show({
                 type: 'error',
-                text1: 'Passwords Don\'t Match',
+                text1: "Passwords Don't Match",
                 text2: 'New password and confirmation must match',
             });
             return false;
@@ -122,11 +119,7 @@ const UpdatePasswordModal: React.FC<UpdatePasswordModalProps> = ({
             onRequestClose={handleClose}
         >
             <View style={styles.modalOverlay}>
-                <TouchableOpacity
-                    activeOpacity={1}
-                    onPress={handleClose}
-                    style={styles.backdrop}
-                />
+                <TouchableOpacity activeOpacity={1} onPress={handleClose} style={styles.backdrop} />
                 <TouchableOpacity
                     activeOpacity={1}
                     onPress={(e) => e.stopPropagation()}
@@ -143,10 +136,17 @@ const UpdatePasswordModal: React.FC<UpdatePasswordModalProps> = ({
                                 />
                             </View>
                             <View style={styles.headerTextContainer}>
-                                <Text style={[styles.headerTitle, isDark && styles.headerTitleDark]}>
+                                <Text
+                                    style={[styles.headerTitle, isDark && styles.headerTitleDark]}
+                                >
                                     Update Password
                                 </Text>
-                                <Text style={[styles.headerSubtitle, isDark && styles.headerSubtitleDark]}>
+                                <Text
+                                    style={[
+                                        styles.headerSubtitle,
+                                        isDark && styles.headerSubtitleDark,
+                                    ]}
+                                >
                                     Change your account password
                                 </Text>
                             </View>
@@ -180,7 +180,12 @@ const UpdatePasswordModal: React.FC<UpdatePasswordModalProps> = ({
                                 style={styles.securityNoticeIcon}
                             />
                             <View style={styles.securityNoticeTextContainer}>
-                                <Text style={[styles.securityNoticeText, isDark && styles.securityNoticeTextDark]}>
+                                <Text
+                                    style={[
+                                        styles.securityNoticeText,
+                                        isDark && styles.securityNoticeTextDark,
+                                    ]}
+                                >
                                     For your security, make sure your new password is at least 8
                                     characters long and different from your current password.
                                 </Text>
@@ -292,7 +297,10 @@ const UpdatePasswordModal: React.FC<UpdatePasswordModalProps> = ({
                             disabled={isLoading}
                             style={[
                                 styles.updateButton,
-                                isLoading && (isDark ? styles.updateButtonDisabledDark : styles.updateButtonDisabled)
+                                isLoading &&
+                                    (isDark
+                                        ? styles.updateButtonDisabledDark
+                                        : styles.updateButtonDisabled),
                             ]}
                             activeOpacity={0.8}
                         >
@@ -304,7 +312,10 @@ const UpdatePasswordModal: React.FC<UpdatePasswordModalProps> = ({
                             <Text
                                 style={[
                                     styles.updateButtonText,
-                                    isLoading && (isDark ? styles.updateButtonTextDisabledDark : styles.updateButtonTextDisabled)
+                                    isLoading &&
+                                        (isDark
+                                            ? styles.updateButtonTextDisabledDark
+                                            : styles.updateButtonTextDisabled),
                                 ]}
                             >
                                 {isLoading ? 'Updating...' : 'Update Password'}
@@ -318,4 +329,3 @@ const UpdatePasswordModal: React.FC<UpdatePasswordModalProps> = ({
 };
 
 export default UpdatePasswordModal;
-

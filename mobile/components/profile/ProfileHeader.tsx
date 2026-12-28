@@ -24,7 +24,7 @@ const formatGoalLabel = (goalValue: string): string => {
     const goalMap: Record<string, string> = {
         'lose-weight': 'Lose Weight',
         'build-muscle': 'Build Muscle',
-        'maintain': 'Maintain Health',
+        maintain: 'Maintain Health',
     };
     return goalMap[goalValue] || goalValue;
 };
@@ -57,7 +57,9 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
     const [showOptionsMenu, setShowOptionsMenu] = useState(false);
 
     const handleMessageClick = () => {
-        router.push(`/(tabs)/chat?userId=${user._id}&username=${user.username}&name=${encodeURIComponent(user.name)}&photo=${encodeURIComponent(user.photo || '')}`);
+        router.push(
+            `/(tabs)/chat?userId=${user._id}&username=${user.username}&name=${encodeURIComponent(user.name)}&photo=${encodeURIComponent(user.photo || '')}`,
+        );
     };
 
     const handleReportUser = () => {
@@ -88,7 +90,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                     paddingHorizontal: 16,
                     borderTopLeftRadius: 47,
                     borderTopRightRadius: 47,
-                }}>
+                }}
+            >
                 {/* Name and Username centered */}
                 <View style={ProfileHeaderStyles.nameContainer}>
                     <View style={ProfileHeaderStyles.topRow}>
@@ -98,11 +101,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                                 onPress={onBackPress}
                                 style={ProfileHeaderStyles.backButton}
                             >
-                                <Ionicons
-                                    name='arrow-back'
-                                    color='#fff'
-                                    size={24}
-                                />
+                                <Ionicons name="arrow-back" color="#fff" size={24} />
                             </TouchableOpacity>
                         ) : (
                             <View style={ProfileHeaderStyles.spacer} />
@@ -111,7 +110,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                             <Text
                                 style={ProfileHeaderStyles.name}
                                 numberOfLines={1}
-                                ellipsizeMode='tail'>
+                                ellipsizeMode="tail"
+                            >
                                 {user.name}
                             </Text>
                         </View>
@@ -121,20 +121,14 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                                 style={ProfileHeaderStyles.moreButton}
                                 onPress={() => setShowOptionsMenu(true)}
                             >
-                                <Ionicons
-                                    name='ellipsis-horizontal'
-                                    color='#fff'
-                                    size={20}
-                                />
+                                <Ionicons name="ellipsis-horizontal" color="#fff" size={20} />
                             </TouchableOpacity>
                         ) : (
                             <NotificationBell color="#fff" />
                         )}
                     </View>
 
-                    <Text
-                        style={ProfileHeaderStyles.username}
-                        numberOfLines={1}>
+                    <Text style={ProfileHeaderStyles.username} numberOfLines={1}>
                         @{user.username}
                     </Text>
                 </View>
@@ -143,11 +137,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 <View style={ProfileHeaderStyles.chipsContainer}>
                     {/* Age */}
                     <View style={ProfileHeaderStyles.chip}>
-                        <Ionicons
-                            name='gift'
-                            color='#fff'
-                            size={14}
-                        />
+                        <Ionicons name="gift" color="#fff" size={14} />
                         <Text style={ProfileHeaderStyles.chipText}>
                             {calculateAge(user.dob)} years
                         </Text>
@@ -155,23 +145,13 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
                     {/* Gender */}
                     <View style={ProfileHeaderStyles.chip}>
-                        <Ionicons
-                            name='person'
-                            color='#fff'
-                            size={14}
-                        />
-                        <Text style={ProfileHeaderStyles.chipTextCapitalize}>
-                            {user.gender}
-                        </Text>
+                        <Ionicons name="person" color="#fff" size={14} />
+                        <Text style={ProfileHeaderStyles.chipTextCapitalize}>{user.gender}</Text>
                     </View>
 
                     {/* Joined Date */}
                     <View style={ProfileHeaderStyles.chipLast}>
-                        <Ionicons
-                            name='calendar'
-                            color='#fff'
-                            size={14}
-                        />
+                        <Ionicons name="calendar" color="#fff" size={14} />
                         <Text style={ProfileHeaderStyles.chipText}>
                             Joined {formatDateToMMDDYYYY(user.createdAt)}
                         </Text>
@@ -183,25 +163,15 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                     {/* Height */}
                     {user.height && (
                         <View style={ProfileHeaderStyles.chip}>
-                            <Ionicons
-                                name='resize'
-                                color='#fff'
-                                size={14}
-                            />
-                            <Text style={ProfileHeaderStyles.chipText}>
-                                {user.height} cm
-                            </Text>
+                            <Ionicons name="resize" color="#fff" size={14} />
+                            <Text style={ProfileHeaderStyles.chipText}>{user.height} cm</Text>
                         </View>
                     )}
 
                     {/* Weight */}
                     {user.weight && (
                         <View style={ProfileHeaderStyles.chipLast}>
-                            <Ionicons
-                                name='barbell'
-                                color='#fff'
-                                size={14}
-                            />
+                            <Ionicons name="barbell" color="#fff" size={14} />
                             <Text style={ProfileHeaderStyles.chipText}>
                                 {user.weight} {user.weightUnit || 'kg'}
                             </Text>
@@ -213,14 +183,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 {user.goal && (
                     <View style={ProfileHeaderStyles.goalChip}>
                         <View style={ProfileHeaderStyles.goalContent}>
-                            <Ionicons
-                                name='flag'
-                                color='#fff'
-                                size={14}
-                            />
-                            <Text style={ProfileHeaderStyles.goalLabel}>
-                                Goal:
-                            </Text>
+                            <Ionicons name="flag" color="#fff" size={14} />
+                            <Text style={ProfileHeaderStyles.goalLabel}>Goal:</Text>
                             <Text style={ProfileHeaderStyles.goalValue} numberOfLines={1}>
                                 {formatGoalLabel(user.goal)}
                             </Text>
@@ -232,23 +196,17 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 <View style={ProfileHeaderStyles.statsContainer}>
                     <TouchableOpacity
                         onPress={onShowFollowers}
-                        style={ProfileHeaderStyles.statButton}>
-                        <Text style={ProfileHeaderStyles.statValue}>
-                            {user.followers.length}
-                        </Text>
-                        <Text style={ProfileHeaderStyles.statLabel}>
-                            Followers
-                        </Text>
+                        style={ProfileHeaderStyles.statButton}
+                    >
+                        <Text style={ProfileHeaderStyles.statValue}>{user.followers.length}</Text>
+                        <Text style={ProfileHeaderStyles.statLabel}>Followers</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                         onPress={onShowFollowing}
-                        style={ProfileHeaderStyles.statButtonLast}>
-                        <Text style={ProfileHeaderStyles.statValue}>
-                            {user.following.length}
-                        </Text>
-                        <Text style={ProfileHeaderStyles.statLabel}>
-                            Following
-                        </Text>
+                        style={ProfileHeaderStyles.statButtonLast}
+                    >
+                        <Text style={ProfileHeaderStyles.statValue}>{user.following.length}</Text>
+                        <Text style={ProfileHeaderStyles.statLabel}>Following</Text>
                     </TouchableOpacity>
                 </View>
             </LinearGradient>
@@ -257,21 +215,35 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             <View style={ProfileHeaderStyles.profilePictureSection}>
                 <View style={ProfileHeaderStyles.profilePictureContainer}>
                     {/* Profile Picture */}
-                    <View style={isDark ? ProfileHeaderStyles.profilePictureWrapperDark : ProfileHeaderStyles.profilePictureWrapper}>
-                        <View style={isDark ? ProfileHeaderStyles.profilePictureDark : ProfileHeaderStyles.profilePicture}>
+                    <View
+                        style={
+                            isDark
+                                ? ProfileHeaderStyles.profilePictureWrapperDark
+                                : ProfileHeaderStyles.profilePictureWrapper
+                        }
+                    >
+                        <View
+                            style={
+                                isDark
+                                    ? ProfileHeaderStyles.profilePictureDark
+                                    : ProfileHeaderStyles.profilePicture
+                            }
+                        >
                             {user.photo ? (
                                 <Image
                                     source={{ uri: user.photo }}
                                     style={ProfileHeaderStyles.profileImage}
-                                    resizeMode='cover'
+                                    resizeMode="cover"
                                 />
                             ) : (
-                                <View style={isDark ? ProfileHeaderStyles.profileImagePlaceholderDark : ProfileHeaderStyles.profileImagePlaceholder}>
-                                    <Ionicons
-                                        name='person'
-                                        size={64}
-                                        color='#9ca3af'
-                                    />
+                                <View
+                                    style={
+                                        isDark
+                                            ? ProfileHeaderStyles.profileImagePlaceholderDark
+                                            : ProfileHeaderStyles.profileImagePlaceholder
+                                    }
+                                >
+                                    <Ionicons name="person" size={64} color="#9ca3af" />
                                 </View>
                             )}
                         </View>
@@ -284,46 +256,44 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                                 onPress={onFollowToggle}
                                 disabled={isFollowLoading}
                                 style={
-                                    isFollowing ? ProfileHeaderStyles.followButtonFollowing : ProfileHeaderStyles.followButton
-                                }>
+                                    isFollowing
+                                        ? ProfileHeaderStyles.followButtonFollowing
+                                        : ProfileHeaderStyles.followButton
+                                }
+                            >
                                 {isFollowLoading ? (
                                     <ActivityIndicator
                                         color={isFollowing ? '#2563eb' : '#fff'}
-                                        size='small'
+                                        size="small"
                                     />
                                 ) : (
                                     <View style={ProfileHeaderStyles.buttonContent}>
                                         {isFollowing ? (
                                             <Ionicons
-                                                name='checkmark-circle'
-                                                color='#2563eb'
+                                                name="checkmark-circle"
+                                                color="#2563eb"
                                                 size={18}
                                             />
                                         ) : (
-                                            <Ionicons
-                                                name='people'
-                                                color='#fff'
-                                                size={18}
-                                            />
+                                            <Ionicons name="people" color="#fff" size={18} />
                                         )}
                                         <Text
-                                            style={[ProfileHeaderStyles.followButtonText, { color: isFollowing ? '#1e40af' : '#fff' }]}>
-                                            {isFollowing
-                                                ? 'Following'
-                                                : 'Follow'}
+                                            style={[
+                                                ProfileHeaderStyles.followButtonText,
+                                                { color: isFollowing ? '#1e40af' : '#fff' },
+                                            ]}
+                                        >
+                                            {isFollowing ? 'Following' : 'Follow'}
                                         </Text>
                                     </View>
                                 )}
                             </TouchableOpacity>
                             <TouchableOpacity
                                 onPress={handleMessageClick}
-                                style={ProfileHeaderStyles.messageButton}>
+                                style={ProfileHeaderStyles.messageButton}
+                            >
                                 <View style={ProfileHeaderStyles.buttonContent}>
-                                    <Ionicons
-                                        name='chatbubble'
-                                        color='#2563eb'
-                                        size={18}
-                                    />
+                                    <Ionicons name="chatbubble" color="#2563eb" size={18} />
                                     <Text style={ProfileHeaderStyles.messageButtonText}>
                                         Message
                                     </Text>

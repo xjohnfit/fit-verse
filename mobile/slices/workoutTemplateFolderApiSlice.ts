@@ -88,10 +88,7 @@ export const workoutTemplateFolderApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['WorkoutTemplateFolder'],
         }),
-        deleteTemplateFolder: builder.mutation<
-            DeleteTemplateFolderResponse,
-            string
-        >({
+        deleteTemplateFolder: builder.mutation<DeleteTemplateFolderResponse, string>({
             query: (id) => ({
                 url: `${BASE_URL}/workout-template-folders/${id}`,
                 method: 'DELETE',

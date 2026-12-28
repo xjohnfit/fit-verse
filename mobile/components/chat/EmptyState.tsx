@@ -17,20 +17,14 @@ const EmptyState: React.FC<EmptyStateProps> = ({ icon, title, subtitle }) => {
     return (
         <View style={styles.container}>
             <View
-                style={[
-                    styles.iconContainer,
-                    { backgroundColor: isDark ? '#1F2937' : '#CFFAFE' },
-                ]}
+                style={[styles.iconContainer, { backgroundColor: isDark ? '#1F2937' : '#CFFAFE' }]}
             >
                 <Ionicons name={icon} size={40} color="#06b6d4" />
             </View>
-            <Text style={[styles.title, { color: isDark ? '#f9fafb' : '#1f2937' }]}>
-                {title}
-            </Text>
+            <Text style={[styles.title, { color: isDark ? '#f9fafb' : '#1f2937' }]}>{title}</Text>
             <Text style={styles.subtitle}>{subtitle}</Text>
         </View>
     );
 };
 
 export default EmptyState;
-

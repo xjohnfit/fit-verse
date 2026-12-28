@@ -55,12 +55,12 @@ const HelpAndSupportModal: React.FC<HelpAndSupportModalProps> = ({
             // You can use a backend endpoint that sends emails or a third-party service
 
             // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            await new Promise((resolve) => setTimeout(resolve, 1500));
 
             Toast.show({
                 type: 'success',
                 text1: 'Message Sent!',
-                text2: 'We\'ll get back to you soon',
+                text2: "We'll get back to you soon",
             });
 
             setMessage('');
@@ -111,12 +111,8 @@ const HelpAndSupportModal: React.FC<HelpAndSupportModalProps> = ({
                                 />
                             </View>
                             <View>
-                                <Text style={styles.headerTitle}>
-                                    Help & Support
-                                </Text>
-                                <Text style={styles.headerSubtitle}>
-                                    Send us a message
-                                </Text>
+                                <Text style={styles.headerTitle}>Help & Support</Text>
+                                <Text style={styles.headerSubtitle}>Send us a message</Text>
                             </View>
                         </View>
                         <TouchableOpacity
@@ -155,33 +151,23 @@ const HelpAndSupportModal: React.FC<HelpAndSupportModalProps> = ({
 
                         {/* Full Name */}
                         <View style={styles.fieldContainer}>
-                            <Text style={styles.fieldLabel}>
-                                Full Name
-                            </Text>
+                            <Text style={styles.fieldLabel}>Full Name</Text>
                             <View style={styles.disabledField}>
-                                <Text style={styles.disabledFieldText}>
-                                    {userFullName}
-                                </Text>
+                                <Text style={styles.disabledFieldText}>{userFullName}</Text>
                             </View>
                         </View>
 
                         {/* Email */}
                         <View style={styles.fieldContainer}>
-                            <Text style={styles.fieldLabel}>
-                                Email
-                            </Text>
+                            <Text style={styles.fieldLabel}>Email</Text>
                             <View style={styles.disabledField}>
-                                <Text style={styles.disabledFieldText}>
-                                    {userEmail}
-                                </Text>
+                                <Text style={styles.disabledFieldText}>{userEmail}</Text>
                             </View>
                         </View>
 
                         {/* Message */}
                         <View style={styles.messageContainer}>
-                            <Text style={styles.fieldLabel}>
-                                Message *
-                            </Text>
+                            <Text style={styles.fieldLabel}>Message *</Text>
                             <TextInput
                                 value={message}
                                 onChangeText={setMessage}
@@ -232,4 +218,3 @@ const HelpAndSupportModal: React.FC<HelpAndSupportModalProps> = ({
 };
 
 export default HelpAndSupportModal;
-

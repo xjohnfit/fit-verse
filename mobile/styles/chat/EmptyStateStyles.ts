@@ -30,4 +30,3 @@ const createStyles = (isDark: boolean) =>
     });
 
 export default createStyles;
-

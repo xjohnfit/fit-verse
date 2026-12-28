@@ -1,11 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-    View,
-    ScrollView,
-    useColorScheme,
-    Keyboard,
-    StatusBar,
-} from 'react-native';
+import { View, ScrollView, useColorScheme, Keyboard, StatusBar } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Toast from 'react-native-toast-message';
 import { useAppSelector } from '@/hooks/useRedux';
@@ -45,16 +39,22 @@ const AddFoodScreen = () => {
 
     // API hooks
     const shouldFetch = debouncedSearch.length >= 2;
-    const { data: autocompleteResponse, isLoading: isAutocompleteLoading } = useGetFoodAutocompleteQuery(
-        { expression: debouncedSearch, max_results: 8 },
-        { skip: !shouldFetch }
-    );
+    const { data: autocompleteResponse, isLoading: isAutocompleteLoading } =
+        useGetFoodAutocompleteQuery(
+            { expression: debouncedSearch, max_results: 8 },
+            { skip: !shouldFetch },
+        );
     const [triggerSearchFoods, { data: searchResults }] = useLazySearchFoodsQuery();
-    const [triggerGetFoodById, { data: foodDetails, isLoading: isLoadingFoodDetails, isFetching: isFetchingFood }] = useLazyGetFoodByIdQuery();
+    const [
+        triggerGetFoodById,
+        { data: foodDetails, isLoading: isLoadingFoodDetails, isFetching: isFetchingFood },
+    ] = useLazyGetFoodByIdQuery();
     const [addNutritionEntry, { isLoading: isAddingEntry }] = useAddNutritionEntryMutation();
 
     const suggestions: string[] = autocompleteResponse?.success
-        ? (autocompleteResponse.data.suggestions?.suggestion || []).map((s: any) => typeof s === 'string' ? s : s.name || '')
+        ? (autocompleteResponse.data.suggestions?.suggestion || []).map((s: any) =>
+              typeof s === 'string' ? s : s.name || '',
+          )
         : [];
 
     // Debounce search input
@@ -72,7 +72,8 @@ const AddFoodScreen = () => {
     }, [searchTerm, selectedFood]);
 
     const handleSuggestionClick = async (suggestion: string) => {
-        const suggestionText = typeof suggestion === 'string' ? suggestion : (suggestion as any).suggestion;
+        const suggestionText =
+            typeof suggestion === 'string' ? suggestion : (suggestion as any).suggestion;
 
         // Dismiss keyboard first
         Keyboard.dismiss();
@@ -181,9 +182,13 @@ const AddFoodScreen = () => {
 
         const servingAmount = parseFloat(serving.number_of_units) || 1;
         const amountNum = parseFloat(amount) || 1;
-        const adjustedCalories = parseFloat(calculateAdjustedValue(serving.calories, servingAmount));
+        const adjustedCalories = parseFloat(
+            calculateAdjustedValue(serving.calories, servingAmount),
+        );
         const adjustedProtein = parseFloat(calculateAdjustedValue(serving.protein, servingAmount));
-        const adjustedCarbs = parseFloat(calculateAdjustedValue(serving.carbohydrate, servingAmount));
+        const adjustedCarbs = parseFloat(
+            calculateAdjustedValue(serving.carbohydrate, servingAmount),
+        );
         const adjustedFats = parseFloat(calculateAdjustedValue(serving.fat, servingAmount));
 
         try {
@@ -209,9 +214,9 @@ const AddFoodScreen = () => {
         <>
             <StatusBar barStyle="light-content" backgroundColor="#10b981" />
             <View style={{ flex: 1, backgroundColor: isDark ? '#111827' : '#F9FAFB' }}>
-                    <SearchHeader
-                        searchTerm={searchTerm}
-                        onSearchChange={(text) => {
+                <SearchHeader
+                    searchTerm={searchTerm}
+                    onSearchChange={(text) => {
                         setSearchTerm(text);
                         if (selectedFood && text !== selectedFood) {
                             setSelectedFood('');
@@ -222,51 +227,54 @@ const AddFoodScreen = () => {
                         setSearchTerm('');
                         setSelectedFood('');
                     }}
-                    />
+                />
 
-                    <ScrollView
-                        style={{ flex: 1 }}
-                        keyboardShouldPersistTaps="handled"
-                        contentContainerStyle={{ paddingBottom: 20 }}
-                    >
-                        <View style={{ paddingHorizontal: 20, paddingTop: 16 }}>
-                            {showSuggestions && suggestions.length > 0 && (
-                                <FoodSuggestionsList
-                                    suggestions={suggestions}
-                                    isLoading={isAutocompleteLoading}
-                                    onSuggestionClick={handleSuggestionClick}
+                <ScrollView
+                    style={{ flex: 1 }}
+                    keyboardShouldPersistTaps="handled"
+                    contentContainerStyle={{ paddingBottom: 20 }}
+                >
+                    <View style={{ paddingHorizontal: 20, paddingTop: 16 }}>
+                        {showSuggestions && suggestions.length > 0 && (
+                            <FoodSuggestionsList
+                                suggestions={suggestions}
+                                isLoading={isAutocompleteLoading}
+                                onSuggestionClick={handleSuggestionClick}
+                            />
+                        )}
+
+                        {isFetchingFood && <LoadingState />}
+
+                        {selectedFood && !isFetchingFood && foodDetails?.success && (
+                            <>
+                                <FoodDetailsCard
+                                    foodName={selectedFood}
+                                    nutritionValues={getNutritionValues()}
                                 />
-                            )}
 
-                            {isFetchingFood && <LoadingState />}
+                                <ServingSizeInput
+                                    amount={amount}
+                                    servingUnit={servingUnit}
+                                    onAmountChange={setAmount}
+                                />
 
-                            {selectedFood && !isFetchingFood && foodDetails?.success && (
-                                <>
-                                    <FoodDetailsCard
-                                        foodName={selectedFood}
-                                        nutritionValues={getNutritionValues()}
-                                    />
+                                <AddFoodButton
+                                    onPress={handleAddFood}
+                                    disabled={!amount || parseFloat(amount) <= 0}
+                                    isLoading={isAddingEntry}
+                                />
+                            </>
+                        )}
 
-                                    <ServingSizeInput
-                                        amount={amount}
-                                        servingUnit={servingUnit}
-                                        onAmountChange={setAmount}
-                                    />
-
-                                    <AddFoodButton
-                                        onPress={handleAddFood}
-                                        disabled={!amount || parseFloat(amount) <= 0}
-                                        isLoading={isAddingEntry}
-                                    />
-                                </>
-                            )}
-
-                            {!selectedFood && !isFetchingFood && !showSuggestions && searchTerm.length === 0 && (
+                        {!selectedFood &&
+                            !isFetchingFood &&
+                            !showSuggestions &&
+                            searchTerm.length === 0 && (
                                 <EmptySearchState onSuggestionClick={setSearchTerm} />
                             )}
-                        </View>
-                    </ScrollView>
-                </View>
+                    </View>
+                </ScrollView>
+            </View>
         </>
     );
 };

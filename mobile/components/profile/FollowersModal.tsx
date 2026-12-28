@@ -40,7 +40,7 @@ export const FollowersModal: React.FC<FollowersModalProps> = ({
     const colorScheme = useColorScheme();
     const isDark = colorScheme === 'dark';
 
-    const renderUserItem = ({ item, index }: { item: UserItem; index: number; }) => {
+    const renderUserItem = ({ item, index }: { item: UserItem; index: number }) => {
         if (!item || !item._id) return null;
 
         return (
@@ -54,7 +54,13 @@ export const FollowersModal: React.FC<FollowersModalProps> = ({
                 style={isDark ? FollowersModalStyles.userItemDark : FollowersModalStyles.userItem}
             >
                 {/* User Photo */}
-                <View style={isDark ? FollowersModalStyles.userPhotoContainerDark : FollowersModalStyles.userPhotoContainer}>
+                <View
+                    style={
+                        isDark
+                            ? FollowersModalStyles.userPhotoContainerDark
+                            : FollowersModalStyles.userPhotoContainer
+                    }
+                >
                     {item.photo ? (
                         <Image
                             source={{ uri: item.photo }}
@@ -62,7 +68,13 @@ export const FollowersModal: React.FC<FollowersModalProps> = ({
                             resizeMode="cover"
                         />
                     ) : (
-                        <View style={isDark ? FollowersModalStyles.userPhotoPlaceholderDark : FollowersModalStyles.userPhotoPlaceholder}>
+                        <View
+                            style={
+                                isDark
+                                    ? FollowersModalStyles.userPhotoPlaceholderDark
+                                    : FollowersModalStyles.userPhotoPlaceholder
+                            }
+                        >
                             <Ionicons name="person" size={24} color="#9ca3af" />
                         </View>
                     )}
@@ -70,10 +82,22 @@ export const FollowersModal: React.FC<FollowersModalProps> = ({
 
                 {/* User Info */}
                 <View style={FollowersModalStyles.userInfo}>
-                    <Text style={isDark ? FollowersModalStyles.userNameDark : FollowersModalStyles.userName}>
+                    <Text
+                        style={
+                            isDark
+                                ? FollowersModalStyles.userNameDark
+                                : FollowersModalStyles.userName
+                        }
+                    >
                         {item.name || 'Unknown User'}
                     </Text>
-                    <Text style={isDark ? FollowersModalStyles.userUsernameDark : FollowersModalStyles.userUsername}>
+                    <Text
+                        style={
+                            isDark
+                                ? FollowersModalStyles.userUsernameDark
+                                : FollowersModalStyles.userUsername
+                        }
+                    >
                         @{item.username || 'unknown'}
                     </Text>
                 </View>
@@ -82,20 +106,32 @@ export const FollowersModal: React.FC<FollowersModalProps> = ({
     };
 
     return (
-        <Modal
-            visible={isOpen}
-            animationType="slide"
-            transparent={true}
-            onRequestClose={onClose}
-        >
+        <Modal visible={isOpen} animationType="slide" transparent={true} onRequestClose={onClose}>
             <View style={FollowersModalStyles.modalOverlay}>
-                <View style={isDark ? FollowersModalStyles.modalContentDark : FollowersModalStyles.modalContent}>
+                <View
+                    style={
+                        isDark
+                            ? FollowersModalStyles.modalContentDark
+                            : FollowersModalStyles.modalContent
+                    }
+                >
                     {/* Header */}
-                    <View style={isDark ? FollowersModalStyles.headerDark : FollowersModalStyles.header}>
-                        <Text style={isDark ? FollowersModalStyles.titleDark : FollowersModalStyles.title}>
+                    <View
+                        style={
+                            isDark ? FollowersModalStyles.headerDark : FollowersModalStyles.header
+                        }
+                    >
+                        <Text
+                            style={
+                                isDark ? FollowersModalStyles.titleDark : FollowersModalStyles.title
+                            }
+                        >
                             {title}
                         </Text>
-                        <TouchableOpacity onPress={onClose} style={FollowersModalStyles.closeButton}>
+                        <TouchableOpacity
+                            onPress={onClose}
+                            style={FollowersModalStyles.closeButton}
+                        >
                             <Ionicons name="close" size={24} color="#6b7280" />
                         </TouchableOpacity>
                     </View>
@@ -103,14 +139,20 @@ export const FollowersModal: React.FC<FollowersModalProps> = ({
                     {/* Users List */}
                     {users && users.length > 0 ? (
                         <FlatList
-                            data={users.filter(user => user && user._id)}
+                            data={users.filter((user) => user && user._id)}
                             renderItem={renderUserItem}
                             keyExtractor={(item, index) => item._id || `user-${index}`}
                             style={FollowersModalStyles.listContainer}
                         />
                     ) : (
                         <View style={FollowersModalStyles.emptyContainer}>
-                            <Text style={isDark ? FollowersModalStyles.emptyTextDark : FollowersModalStyles.emptyText}>
+                            <Text
+                                style={
+                                    isDark
+                                        ? FollowersModalStyles.emptyTextDark
+                                        : FollowersModalStyles.emptyText
+                                }
+                            >
                                 No {type} yet
                             </Text>
                         </View>

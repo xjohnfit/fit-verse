@@ -15,8 +15,7 @@ export type RootState = ReturnType<typeof rootReducer>;
 export const setupStore = (preloadedState?: Partial<RootState>) =>
     configureStore({
         reducer: rootReducer,
-        middleware: (getDefaultMiddleware) =>
-            getDefaultMiddleware().concat(apiSlice.middleware),
+        middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiSlice.middleware),
         devTools: true,
         preloadedState,
     });

@@ -103,4 +103,3 @@ const UserListItem: React.FC<UserListItemProps> = ({ user, isOnline, onPress }) 
 };
 
 export default UserListItem;
-

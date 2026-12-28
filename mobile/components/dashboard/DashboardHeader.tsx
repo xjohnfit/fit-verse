@@ -36,12 +36,8 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName, topInset })
                         </LinearGradient>
                     </View>
                     <View style={styles.textContainer}>
-                        <Text style={styles.title}>
-                            Home
-                        </Text>
-                        <Text style={styles.subtitle}>
-                            Welcome back, {userName}
-                        </Text>
+                        <Text style={styles.title}>Home</Text>
+                        <Text style={styles.subtitle}>Welcome back, {userName}</Text>
                     </View>
                     <TouchableOpacity
                         style={styles.settingsButton}

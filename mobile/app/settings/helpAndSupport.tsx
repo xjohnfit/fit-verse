@@ -57,7 +57,7 @@ const HelpAndSupportScreen = () => {
             // You can use a backend endpoint that sends emails or a third-party service
 
             // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            await new Promise((resolve) => setTimeout(resolve, 1500));
 
             Toast.show({
                 type: 'success',
@@ -125,9 +125,7 @@ const HelpAndSupportScreen = () => {
                     <View style={styles.fieldContainer}>
                         <Text style={styles.fieldLabel}>Full Name</Text>
                         <View style={styles.disabledField}>
-                            <Text style={styles.disabledFieldText}>
-                                {userInfo?.name || 'N/A'}
-                            </Text>
+                            <Text style={styles.disabledFieldText}>{userInfo?.name || 'N/A'}</Text>
                         </View>
                     </View>
 
@@ -135,9 +133,7 @@ const HelpAndSupportScreen = () => {
                     <View style={styles.fieldContainer}>
                         <Text style={styles.fieldLabel}>Email</Text>
                         <View style={styles.disabledField}>
-                            <Text style={styles.disabledFieldText}>
-                                {userInfo?.email || 'N/A'}
-                            </Text>
+                            <Text style={styles.disabledFieldText}>{userInfo?.email || 'N/A'}</Text>
                         </View>
                     </View>
 

@@ -1,9 +1,6 @@
 // Workout Types for Mobile
 
-import {
-    WorkoutTemplate,
-    WorkoutTemplateExercise,
-} from '@/slices/workoutTemplateApiSlice';
+import { WorkoutTemplate, WorkoutTemplateExercise } from '@/slices/workoutTemplateApiSlice';
 import { WorkoutTemplateFolder } from '@/slices/workoutTemplateFolderApiSlice';
 
 // Exercise types

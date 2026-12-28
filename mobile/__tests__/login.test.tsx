@@ -33,7 +33,10 @@ describe('sign in', () => {
 
         await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/(tabs)/dashboard'));
         expect(calls).toEqual([
-            { route: 'POST /auth/login', body: { email: 'test@example.com', password: 'secret123' } },
+            {
+                route: 'POST /auth/login',
+                body: { email: 'test@example.com', password: 'secret123' },
+            },
         ]);
         expect(store.getState().auth).toEqual({ userInfo: testUser, isAuthenticated: true });
     });

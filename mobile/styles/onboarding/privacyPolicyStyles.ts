@@ -208,4 +208,3 @@ const privacyPolicyStyles = StyleSheet.create({
 });
 
 export default privacyPolicyStyles;
-

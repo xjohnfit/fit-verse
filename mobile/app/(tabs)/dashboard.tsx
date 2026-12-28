@@ -1,32 +1,36 @@
 // React
-import { useState } from "react";
+import { useState } from 'react';
 
 // React Native
-import { ScrollView, View, RefreshControl, StatusBar, useColorScheme } from "react-native";
+import { ScrollView, View, RefreshControl, StatusBar, useColorScheme } from 'react-native';
 
 // Expo
-import { useRouter } from "expo-router";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Third-party libraries
-import Toast from "react-native-toast-message";
+import Toast from 'react-native-toast-message';
 
 // Hooks
-import { useAppSelector } from "../../hooks/useRedux";
+import { useAppSelector } from '../../hooks/useRedux';
 
 // API Slices
-import { useGetDailyNutritionQuery } from "../../slices/nutritionApiSlice";
-import { useGetUserProfileQuery, useGetSuggestedUsersQuery, useFollowUnfollowUserMutation } from "../../slices/usersApiSlice";
-import { useGetPostsQuery } from "../../slices/postsApiSlice";
+import { useGetDailyNutritionQuery } from '../../slices/nutritionApiSlice';
+import {
+    useGetUserProfileQuery,
+    useGetSuggestedUsersQuery,
+    useFollowUnfollowUserMutation,
+} from '../../slices/usersApiSlice';
+import { useGetPostsQuery } from '../../slices/postsApiSlice';
 
 // Components
-import DashboardHeader from "@/components/dashboard/DashboardHeader";
-import NutritionOverview from "@/components/dashboard/NutritionOverview";
-import SocialStats from "@/components/dashboard/SocialStats";
-import SuggestedUsers from "@/components/dashboard/SuggestedUsers";
+import DashboardHeader from '@/components/dashboard/DashboardHeader';
+import NutritionOverview from '@/components/dashboard/NutritionOverview';
+import SocialStats from '@/components/dashboard/SocialStats';
+import SuggestedUsers from '@/components/dashboard/SuggestedUsers';
 
 // Styles
-import dashboardStyles from "../../styles/dashboard/dashboardStyles";
+import dashboardStyles from '../../styles/dashboard/dashboardStyles';
 
 export default function HomeScreen() {
     const { userInfo } = useAppSelector((state) => state.auth);
@@ -39,7 +43,11 @@ export default function HomeScreen() {
     // Fetch data
     const { data: nutritionData, refetch: refetchNutrition } = useGetDailyNutritionQuery();
     const { data: currentUserProfile, refetch: refetchProfile } = useGetUserProfileQuery({});
-    const { data: suggestedUsers, isLoading: isLoadingSuggested, refetch: refetchSuggested } = useGetSuggestedUsersQuery({});
+    const {
+        data: suggestedUsers,
+        isLoading: isLoadingSuggested,
+        refetch: refetchSuggested,
+    } = useGetSuggestedUsersQuery({});
     const { data: feedPosts, refetch: refetchPosts } = useGetPostsQuery({});
     const [followUnfollowUser] = useFollowUnfollowUserMutation();
 
@@ -72,7 +80,7 @@ export default function HomeScreen() {
     const handleUserPress = (username: string) => {
         router.push({
             pathname: '/(tabs)/profile',
-            params: { username }
+            params: { username },
         });
     };
 
@@ -91,16 +99,22 @@ export default function HomeScreen() {
         fats: 65,
     };
 
-    const calorieProgress = nutritionGoals.calories > 0
-        ? Math.min((nutritionTotals.calories / nutritionGoals.calories) * 100, 100)
-        : 0;
+    const calorieProgress =
+        nutritionGoals.calories > 0
+            ? Math.min((nutritionTotals.calories / nutritionGoals.calories) * 100, 100)
+            : 0;
 
     const totalPosts = feedPosts?.length || 0;
-    const totalLikes = feedPosts?.reduce((sum: number, post: any) => sum + (post.likes?.length || 0), 0) || 0;
+    const totalLikes =
+        feedPosts?.reduce((sum: number, post: any) => sum + (post.likes?.length || 0), 0) || 0;
     const followers = currentUserProfile?.followers?.length || 0;
     const following = currentUserProfile?.following?.length || 0;
-    const joinDate = currentUserProfile?.createdAt ? new Date(currentUserProfile.createdAt) : new Date();
-    const daysActive = Math.floor((new Date().getTime() - joinDate.getTime()) / (1000 * 60 * 60 * 24));
+    const joinDate = currentUserProfile?.createdAt
+        ? new Date(currentUserProfile.createdAt)
+        : new Date();
+    const daysActive = Math.floor(
+        (new Date().getTime() - joinDate.getTime()) / (1000 * 60 * 60 * 24),
+    );
 
     return (
         <View style={isDark ? dashboardStyles.containerDark : dashboardStyles.container}>
@@ -115,13 +129,12 @@ export default function HomeScreen() {
             >
                 {/* Gradient Header */}
                 <DashboardHeader
-                    userName={userInfo?.name || userInfo?.username || "User"}
+                    userName={userInfo?.name || userInfo?.username || 'User'}
                     topInset={insets.top}
                 />
 
                 {/* Content Container */}
                 <View style={dashboardStyles.contentContainer}>
-
                     {/* Nutrition Overview */}
                     <NutritionOverview
                         nutritionTotals={nutritionTotals}

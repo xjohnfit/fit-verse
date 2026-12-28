@@ -204,4 +204,3 @@ const updatePasswordModalStyles = StyleSheet.create({
 });
 
 export default updatePasswordModalStyles;
-

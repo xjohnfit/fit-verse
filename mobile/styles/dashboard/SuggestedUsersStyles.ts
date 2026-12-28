@@ -122,4 +122,3 @@ const suggestedUsersStyles = StyleSheet.create({
 });
 
 export default suggestedUsersStyles;
-

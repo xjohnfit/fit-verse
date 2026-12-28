@@ -99,7 +99,7 @@ Development runs use your local API, and release builds use the live one.
 | --- | --- |
 | `backend/` | `npm test` (in-memory MongoDB, no Docker or `.env` needed), `npm run build` |
 | `frontend/` | `npm run build` (typecheck and production build), `npm run lint` |
-| `mobile/` | `npx tsc --noEmit`, `npm run lint` |
+| `mobile/` | `npx tsc --noEmit`, `npm run lint`, `npm run format:check` (`npm run format` fixes it) |
 
 Mobile lint has no errors, only known warnings, and CI fails on a new error. Web lint still reports known problems, so compare against `main`. The mobile tests run with `npm test` in `mobile/`. The web app has no tests yet.
 

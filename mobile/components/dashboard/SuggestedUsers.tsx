@@ -1,4 +1,11 @@
-import { View, Text, TouchableOpacity, ActivityIndicator, Image, useColorScheme } from 'react-native';
+import {
+    View,
+    Text,
+    TouchableOpacity,
+    ActivityIndicator,
+    Image,
+    useColorScheme,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import suggestedUsersStyles from '../../styles/dashboard/SuggestedUsersStyles';
 
@@ -28,10 +35,20 @@ export default function SuggestedUsers({
 
     if (isLoading) {
         return (
-            <View style={[suggestedUsersStyles.loadingContainer, isDark && suggestedUsersStyles.loadingContainerDark]}>
+            <View
+                style={[
+                    suggestedUsersStyles.loadingContainer,
+                    isDark && suggestedUsersStyles.loadingContainerDark,
+                ]}
+            >
                 <View style={suggestedUsersStyles.header}>
                     <Ionicons name="people-outline" size={20} color="#3B82F6" />
-                    <Text style={[suggestedUsersStyles.headerTitle, isDark && suggestedUsersStyles.headerTitleDark]}>
+                    <Text
+                        style={[
+                            suggestedUsersStyles.headerTitle,
+                            isDark && suggestedUsersStyles.headerTitleDark,
+                        ]}
+                    >
                         Suggested Users
                     </Text>
                 </View>
@@ -47,10 +64,17 @@ export default function SuggestedUsers({
     }
 
     return (
-        <View style={[suggestedUsersStyles.container, isDark && suggestedUsersStyles.containerDark]}>
+        <View
+            style={[suggestedUsersStyles.container, isDark && suggestedUsersStyles.containerDark]}
+        >
             <View style={suggestedUsersStyles.header}>
                 <Ionicons name="people-outline" size={20} color="#3B82F6" />
-                <Text style={[suggestedUsersStyles.headerTitle, isDark && suggestedUsersStyles.headerTitleDark]}>
+                <Text
+                    style={[
+                        suggestedUsersStyles.headerTitle,
+                        isDark && suggestedUsersStyles.headerTitleDark,
+                    ]}
+                >
                     Suggested Users
                 </Text>
             </View>
@@ -58,7 +82,10 @@ export default function SuggestedUsers({
                 {suggestedUsers.map((user) => (
                     <View
                         key={user._id}
-                        style={[suggestedUsersStyles.userCard, isDark && suggestedUsersStyles.userCardDark]}
+                        style={[
+                            suggestedUsersStyles.userCard,
+                            isDark && suggestedUsersStyles.userCardDark,
+                        ]}
                     >
                         <TouchableOpacity
                             onPress={() => onUserPress(user.username)}
@@ -73,15 +100,26 @@ export default function SuggestedUsers({
                             ) : (
                                 <View style={suggestedUsersStyles.avatarPlaceholder}>
                                     <Text style={suggestedUsersStyles.avatarText}>
-                                        {user.name?.charAt(0).toUpperCase() || user.username?.charAt(0).toUpperCase()}
+                                        {user.name?.charAt(0).toUpperCase() ||
+                                            user.username?.charAt(0).toUpperCase()}
                                     </Text>
                                 </View>
                             )}
                             <View style={suggestedUsersStyles.userDetails}>
-                                <Text style={[suggestedUsersStyles.userName, isDark && suggestedUsersStyles.userNameDark]}>
+                                <Text
+                                    style={[
+                                        suggestedUsersStyles.userName,
+                                        isDark && suggestedUsersStyles.userNameDark,
+                                    ]}
+                                >
                                     {user.name}
                                 </Text>
-                                <Text style={[suggestedUsersStyles.userUsername, isDark && suggestedUsersStyles.userUsernameDark]}>
+                                <Text
+                                    style={[
+                                        suggestedUsersStyles.userUsername,
+                                        isDark && suggestedUsersStyles.userUsernameDark,
+                                    ]}
+                                >
                                     @{user.username}
                                 </Text>
                             </View>

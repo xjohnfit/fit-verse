@@ -238,4 +238,3 @@ const termsOfServiceStyles = StyleSheet.create({
 });
 
 export default termsOfServiceStyles;
-

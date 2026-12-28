@@ -27,9 +27,7 @@ export const WorkoutHeader: React.FC<WorkoutHeaderProps> = ({ paddingTop }) => {
                     </View>
                     <View style={styles.headerTextContainer}>
                         <Text style={styles.headerTitle}>Workout</Text>
-                        <Text style={styles.headerSubtitle}>
-                            Train smarter, get stronger
-                        </Text>
+                        <Text style={styles.headerSubtitle}>Train smarter, get stronger</Text>
                     </View>
                 </View>
             </View>

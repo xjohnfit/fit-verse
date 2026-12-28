@@ -11,7 +11,12 @@ interface SocialStatsProps {
     daysActive: number;
 }
 
-const SocialStats: React.FC<SocialStatsProps> = ({ totalLikes, followers, totalPosts, daysActive }) => {
+const SocialStats: React.FC<SocialStatsProps> = ({
+    totalLikes,
+    followers,
+    totalPosts,
+    daysActive,
+}) => {
     const colorScheme = useColorScheme();
     const isDark = colorScheme === 'dark';
     const styles = SocialStatsStyles;
@@ -20,9 +25,7 @@ const SocialStats: React.FC<SocialStatsProps> = ({ totalLikes, followers, totalP
         <View style={styles.section}>
             <View style={styles.sectionHeader}>
                 <Ionicons name="people" size={20} color="#F59E0B" style={styles.headerIcon} />
-                <Text style={isDark ? styles.sectionTitleDark : styles.sectionTitle}>
-                    Social
-                </Text>
+                <Text style={isDark ? styles.sectionTitleDark : styles.sectionTitle}>Social</Text>
             </View>
             <View style={styles.statsRow}>
                 <View style={styles.statsCard}>

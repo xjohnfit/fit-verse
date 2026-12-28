@@ -21,7 +21,6 @@ import { getPasswordStrength } from '../lib/getPasswordStrength';
 import { Ionicons } from '@expo/vector-icons';
 import RegisterStyles from '@/styles/auth/registerStyles';
 
-
 export default function Register() {
     const dispatch = useDispatch();
     const insets = useSafeAreaInsets();
@@ -40,7 +39,7 @@ export default function Register() {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [agreeToTerms, setAgreeToTerms] = useState(false);
-    const [errors, setErrors] = useState<{ [key: string]: string; }>({});
+    const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
     const passwordStrength = getPasswordStrength(formData.password);
 
@@ -66,7 +65,8 @@ export default function Register() {
                 } else if (/\s/.test(value)) {
                     error = 'Username cannot contain spaces';
                 } else if (!/^[a-zA-Z0-9_.-]+$/.test(value)) {
-                    error = 'Username can only contain letters, numbers, underscores, dashes, and dots';
+                    error =
+                        'Username can only contain letters, numbers, underscores, dashes, and dots';
                 } else if (/^\d+$/.test(value)) {
                     error = 'Username cannot be only numbers';
                 }
@@ -116,7 +116,7 @@ export default function Register() {
 
     const handleSubmit = async () => {
         // Validate all fields
-        const newErrors: { [key: string]: string; } = {};
+        const newErrors: { [key: string]: string } = {};
 
         newErrors.name = validateField('name', formData.name);
         newErrors.username = validateField('username', formData.username);
@@ -125,7 +125,7 @@ export default function Register() {
         newErrors.confirmPassword = validateField('confirmPassword', formData.confirmPassword);
 
         // Remove empty errors
-        Object.keys(newErrors).forEach(key => {
+        Object.keys(newErrors).forEach((key) => {
             if (!newErrors[key]) delete newErrors[key];
         });
 
@@ -153,10 +153,7 @@ export default function Register() {
     };
 
     return (
-        <LinearGradient
-            colors={['#1e3a8a', '#3b82f6', '#60a5fa']}
-            style={{ flex: 1 }}
-        >
+        <LinearGradient colors={['#1e3a8a', '#3b82f6', '#60a5fa']} style={{ flex: 1 }}>
             <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
             <View style={{ height: insets.top }} />
             <KeyboardAvoidingView
@@ -173,28 +170,25 @@ export default function Register() {
                     <View style={styles.container}>
                         {/* Header */}
                         <View style={styles.headerContainer}>
-                            <Text style={styles.headerTitle}>
-                                Create Account
-                            </Text>
-                            <Text style={styles.headerSubtitle}>
-                                Join FitVerse today
-                            </Text>
+                            <Text style={styles.headerTitle}>Create Account</Text>
+                            <Text style={styles.headerSubtitle}>Join FitVerse today</Text>
                         </View>
 
                         {/* Form */}
                         <View style={styles.formContainer}>
                             {/* Name Field */}
                             <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>
-                                    Full Name
-                                </Text>
+                                <Text style={styles.fieldLabel}>Full Name</Text>
                                 <TextInput
                                     value={formData.name}
                                     onChangeText={(value) => handleInputChange('name', value)}
                                     placeholder="Enter your full name"
                                     placeholderTextColor="#FFFFFF"
                                     autoCapitalize="words"
-                                    style={[styles.textInput, errors.name && { borderColor: '#EF4444', borderWidth: 2 }]}
+                                    style={[
+                                        styles.textInput,
+                                        errors.name && { borderColor: '#EF4444', borderWidth: 2 },
+                                    ]}
                                 />
                                 {errors.name && (
                                     <Text style={{ color: '#FCA5A5', fontSize: 12, marginTop: 4 }}>
@@ -205,9 +199,7 @@ export default function Register() {
 
                             {/* Username Field */}
                             <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>
-                                    Username
-                                </Text>
+                                <Text style={styles.fieldLabel}>Username</Text>
                                 <TextInput
                                     value={formData.username}
                                     onChangeText={(value) => handleInputChange('username', value)}
@@ -215,7 +207,13 @@ export default function Register() {
                                     placeholderTextColor="#FFFFFF"
                                     autoCapitalize="none"
                                     autoComplete="off"
-                                    style={[styles.textInput, errors.username && { borderColor: '#EF4444', borderWidth: 2 }]}
+                                    style={[
+                                        styles.textInput,
+                                        errors.username && {
+                                            borderColor: '#EF4444',
+                                            borderWidth: 2,
+                                        },
+                                    ]}
                                 />
                                 {errors.username && (
                                     <Text style={{ color: '#FCA5A5', fontSize: 12, marginTop: 4 }}>
@@ -226,9 +224,7 @@ export default function Register() {
 
                             {/* Email Field */}
                             <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>
-                                    Email Address
-                                </Text>
+                                <Text style={styles.fieldLabel}>Email Address</Text>
                                 <TextInput
                                     value={formData.email}
                                     onChangeText={(value) => handleInputChange('email', value)}
@@ -237,7 +233,10 @@ export default function Register() {
                                     keyboardType="email-address"
                                     autoCapitalize="none"
                                     autoComplete="off"
-                                    style={[styles.textInput, errors.email && { borderColor: '#EF4444', borderWidth: 2 }]}
+                                    style={[
+                                        styles.textInput,
+                                        errors.email && { borderColor: '#EF4444', borderWidth: 2 },
+                                    ]}
                                 />
                                 {errors.email && (
                                     <Text style={{ color: '#FCA5A5', fontSize: 12, marginTop: 4 }}>
@@ -248,13 +247,21 @@ export default function Register() {
 
                             {/* Password Field */}
                             <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>
-                                    Password
-                                </Text>
-                                <View style={[styles.passwordContainer, (errors.password || errors.confirmPassword) && { borderColor: '#EF4444', borderWidth: 2 }]}>
+                                <Text style={styles.fieldLabel}>Password</Text>
+                                <View
+                                    style={[
+                                        styles.passwordContainer,
+                                        (errors.password || errors.confirmPassword) && {
+                                            borderColor: '#EF4444',
+                                            borderWidth: 2,
+                                        },
+                                    ]}
+                                >
                                     <TextInput
                                         value={formData.password}
-                                        onChangeText={(value) => handleInputChange('password', value)}
+                                        onChangeText={(value) =>
+                                            handleInputChange('password', value)
+                                        }
                                         placeholder="Create a password"
                                         placeholderTextColor="#FFFFFF"
                                         secureTextEntry={!showPassword}
@@ -266,26 +273,38 @@ export default function Register() {
                                         onPress={() => setShowPassword(!showPassword)}
                                         style={styles.passwordToggle}
                                     >
-                                        {showPassword ? <Ionicons name="eye" size={24} color="white" /> : <Ionicons name="eye-off" size={24} color="white" />}
+                                        {showPassword ? (
+                                            <Ionicons name="eye" size={24} color="white" />
+                                        ) : (
+                                            <Ionicons name="eye-off" size={24} color="white" />
+                                        )}
                                     </TouchableOpacity>
                                 </View>
                                 {errors.password ? (
                                     <Text style={{ color: '#FCA5A5', fontSize: 12, marginTop: 4 }}>
                                         {errors.password}
                                     </Text>
-                                ) : formData.password && (
-                                    <Text style={styles.passwordStrengthText}>
-                                        Password strength: {passwordStrength.text}
-                                    </Text>
+                                ) : (
+                                    formData.password && (
+                                        <Text style={styles.passwordStrengthText}>
+                                            Password strength: {passwordStrength.text}
+                                        </Text>
+                                    )
                                 )}
                             </View>
 
                             {/* Confirm Password Field */}
                             <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>
-                                    Confirm Password
-                                </Text>
-                                <View style={[styles.passwordContainer, (errors.password || errors.confirmPassword) && { borderColor: '#EF4444', borderWidth: 2 }]}>
+                                <Text style={styles.fieldLabel}>Confirm Password</Text>
+                                <View
+                                    style={[
+                                        styles.passwordContainer,
+                                        (errors.password || errors.confirmPassword) && {
+                                            borderColor: '#EF4444',
+                                            borderWidth: 2,
+                                        },
+                                    ]}
+                                >
                                     <TextInput
                                         value={formData.confirmPassword}
                                         onChangeText={(value) =>
@@ -302,7 +321,11 @@ export default function Register() {
                                         onPress={() => setShowConfirmPassword(!showConfirmPassword)}
                                         style={styles.passwordToggle}
                                     >
-                                        {showConfirmPassword ? <Ionicons name="eye" size={24} color="white" /> : <Ionicons name="eye-off" size={24} color="white" />}
+                                        {showConfirmPassword ? (
+                                            <Ionicons name="eye" size={24} color="white" />
+                                        ) : (
+                                            <Ionicons name="eye-off" size={24} color="white" />
+                                        )}
                                     </TouchableOpacity>
                                 </View>
                                 {errors.confirmPassword && (
@@ -314,18 +337,26 @@ export default function Register() {
 
                             {/* Gender Field */}
                             <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>
-                                    Gender
-                                </Text>
+                                <Text style={styles.fieldLabel}>Gender</Text>
                                 <View style={styles.genderRow}>
                                     {['male', 'female', 'other'].map((gender) => (
                                         <TouchableOpacity
                                             key={gender}
                                             onPress={() => handleInputChange('gender', gender)}
-                                            style={[styles.genderButton, formData.gender === gender ? styles.genderButtonActive : styles.genderButtonInactive]}
+                                            style={[
+                                                styles.genderButton,
+                                                formData.gender === gender
+                                                    ? styles.genderButtonActive
+                                                    : styles.genderButtonInactive,
+                                            ]}
                                         >
                                             <Text
-                                                style={[styles.genderButtonText, formData.gender === gender ? styles.genderButtonTextActive : styles.genderButtonTextInactive]}
+                                                style={[
+                                                    styles.genderButtonText,
+                                                    formData.gender === gender
+                                                        ? styles.genderButtonTextActive
+                                                        : styles.genderButtonTextInactive,
+                                                ]}
                                             >
                                                 {gender.charAt(0).toUpperCase() + gender.slice(1)}
                                             </Text>
@@ -340,7 +371,12 @@ export default function Register() {
                                 style={styles.termsContainer}
                             >
                                 <View
-                                    style={[styles.checkbox, agreeToTerms ? styles.checkboxChecked : styles.checkboxUnchecked]}
+                                    style={[
+                                        styles.checkbox,
+                                        agreeToTerms
+                                            ? styles.checkboxChecked
+                                            : styles.checkboxUnchecked,
+                                    ]}
                                 >
                                     {agreeToTerms && (
                                         <Ionicons name="checkmark" size={14} color="#3b82f6" />
@@ -368,27 +404,26 @@ export default function Register() {
                             <TouchableOpacity
                                 onPress={handleSubmit}
                                 disabled={isLoading}
-                                style={[styles.submitButton, isLoading ? styles.submitButtonDisabled : styles.submitButtonActive]}
+                                style={[
+                                    styles.submitButton,
+                                    isLoading
+                                        ? styles.submitButtonDisabled
+                                        : styles.submitButtonActive,
+                                ]}
                             >
                                 {isLoading ? (
                                     <ActivityIndicator color="#2563EB" />
                                 ) : (
-                                    <Text style={styles.submitButtonText}>
-                                        Create Account
-                                    </Text>
+                                    <Text style={styles.submitButtonText}>Create Account</Text>
                                 )}
                             </TouchableOpacity>
                         </View>
 
                         {/* Login Link */}
                         <View style={styles.loginLinkContainer}>
-                            <Text style={styles.loginText}>
-                                Already have an account?{' '}
-                            </Text>
+                            <Text style={styles.loginText}>Already have an account? </Text>
                             <TouchableOpacity onPress={() => router.push('/login')}>
-                                <Text style={styles.loginLink}>
-                                    Sign In
-                                </Text>
+                                <Text style={styles.loginLink}>Sign In</Text>
                             </TouchableOpacity>
                         </View>
                     </View>

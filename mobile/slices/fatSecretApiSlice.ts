@@ -38,11 +38,7 @@ export const fatSecretApiSlice = apiSlice.injectEndpoints({
                 max_results?: number;
             }
         >({
-            query: ({
-                search_expression,
-                page_number = 0,
-                max_results = 20,
-            }) => ({
+            query: ({ search_expression, page_number = 0, max_results = 20 }) => ({
                 url: `${BASE_URL}/search`,
                 method: 'GET',
                 params: {
@@ -60,16 +56,11 @@ export const fatSecretApiSlice = apiSlice.injectEndpoints({
                 url: `${BASE_URL}/food/${foodId}`,
                 method: 'GET',
             }),
-            providesTags: (_result, _error, foodId) => [
-                { type: 'Food', id: foodId },
-            ],
+            providesTags: (_result, _error, foodId) => [{ type: 'Food', id: foodId }],
         }),
 
         // Foods Autocomplete - Uses backend proxy to FatSecret API
-        getFoodAutocomplete: builder.query<
-            ApiResponse<AutocompleteResponse>,
-            AutocompleteParams
-        >({
+        getFoodAutocomplete: builder.query<ApiResponse<AutocompleteResponse>, AutocompleteParams>({
             query: ({ expression, max_results = 4, region = 'US' }) => ({
                 url: `${BASE_URL}/autocomplete`,
                 method: 'GET',
@@ -81,7 +72,6 @@ export const fatSecretApiSlice = apiSlice.injectEndpoints({
             }),
             providesTags: ['FoodSuggestions'],
         }),
-
 
         // Health check for FatSecret integration
         checkNutritionHealth: builder.query<

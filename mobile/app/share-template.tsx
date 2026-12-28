@@ -40,15 +40,25 @@ export default function ShareTemplateScreen() {
     const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
 
     const { userInfo } = useSelector((state: RootState) => state.auth);
-    const { data: followingUsers, isLoading: loadingFollowing, error: followingError } = useGetFollowingQuery();
-    const { data: conversationUsers, isLoading: loadingConversations, error: conversationError } = useGetUsersWithMessagesQuery(userInfo?._id || '');
+    const {
+        data: followingUsers,
+        isLoading: loadingFollowing,
+        error: followingError,
+    } = useGetFollowingQuery();
+    const {
+        data: conversationUsers,
+        isLoading: loadingConversations,
+        error: conversationError,
+    } = useGetUsersWithMessagesQuery(userInfo?._id || '');
     const [shareTemplate, { isLoading: isSharing }] = useShareTemplateMutation();
 
     const isLoading = loadingConversations; // Only wait for conversations since following is failing
 
     // For now, just use conversation users until backend is properly restarted
     const sortedUsers = useMemo(() => {
-        const conversationList = (Array.isArray(conversationUsers) ? conversationUsers : []) as User[];
+        const conversationList = (
+            Array.isArray(conversationUsers) ? conversationUsers : []
+        ) as User[];
         return conversationList;
     }, [conversationUsers]);
 
@@ -59,15 +69,13 @@ export default function ShareTemplateScreen() {
         return sortedUsers.filter(
             (user: User) =>
                 user.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                user.username?.toLowerCase().includes(searchQuery.toLowerCase())
+                user.username?.toLowerCase().includes(searchQuery.toLowerCase()),
         );
     }, [sortedUsers, searchQuery]);
 
     const toggleUser = (userId: string) => {
         setSelectedUsers((prev) =>
-            prev.includes(userId)
-                ? prev.filter((id) => id !== userId)
-                : [...prev, userId]
+            prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId],
         );
     };
 
@@ -106,7 +114,7 @@ export default function ShareTemplateScreen() {
         }
     };
 
-    const renderUser = ({ item }: { item: User; }) => {
+    const renderUser = ({ item }: { item: User }) => {
         const isSelected = selectedUsers.includes(item._id);
 
         return (
@@ -120,7 +128,11 @@ export default function ShareTemplateScreen() {
                         <Image source={{ uri: item.photo }} style={styles.userPhoto} />
                     ) : (
                         <View style={[styles.userPhoto, styles.userPhotoPlaceholder]}>
-                            <Ionicons name="person" size={32} color={isDark ? '#64748b' : '#9ca3af'} />
+                            <Ionicons
+                                name="person"
+                                size={32}
+                                color={isDark ? '#64748b' : '#9ca3af'}
+                            />
                         </View>
                     )}
                     {isSelected && (
@@ -147,13 +159,15 @@ export default function ShareTemplateScreen() {
                         style={styles.backButton}
                         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                     >
-                        <Ionicons name="arrow-back" size={24} color={isDark ? '#f1f5f9' : '#111827'} />
+                        <Ionicons
+                            name="arrow-back"
+                            size={24}
+                            color={isDark ? '#f1f5f9' : '#111827'}
+                        />
                     </TouchableOpacity>
                     <View style={styles.headerTextContainer}>
                         <Text style={styles.title}>Share Template</Text>
-                        {templateName && (
-                            <Text style={styles.subtitle}>{templateName}</Text>
-                        )}
+                        {templateName && <Text style={styles.subtitle}>{templateName}</Text>}
                     </View>
                     <View style={{ width: 24 }} />
                 </View>
@@ -172,7 +186,8 @@ export default function ShareTemplateScreen() {
                 {selectedUsers.length > 0 && (
                     <View style={styles.selectedContainer}>
                         <Text style={styles.selectedText}>
-                            {selectedUsers.length} {selectedUsers.length === 1 ? 'user' : 'users'} selected
+                            {selectedUsers.length} {selectedUsers.length === 1 ? 'user' : 'users'}{' '}
+                            selected
                         </Text>
                     </View>
                 )}
@@ -184,11 +199,13 @@ export default function ShareTemplateScreen() {
                     </View>
                 ) : filteredUsers.length === 0 ? (
                     <View style={styles.emptyContainer}>
-                        <Ionicons name="people-outline" size={48} color={isDark ? '#475569' : '#d1d5db'} />
+                        <Ionicons
+                            name="people-outline"
+                            size={48}
+                            color={isDark ? '#475569' : '#d1d5db'}
+                        />
                         <Text style={styles.emptyText}>
-                            {searchQuery
-                                ? 'No users found'
-                                : 'Follow users to share templates'}
+                            {searchQuery ? 'No users found' : 'Follow users to share templates'}
                         </Text>
                     </View>
                 ) : (
