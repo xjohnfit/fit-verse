@@ -10,7 +10,7 @@ FitVerse was built in 2025 and works, but it has few tests, a lot of repeated co
   - each step's status, priority, size and estimate are on the private FitVerse roadmap board (created in step 0.3)
   - how a step was built and tested is in its pull request
   - what shipped is in the closed issues and in GitHub Releases
-  - how the code works is in [`CLAUDE.md`](../CLAUDE.md) and [`README.md`](../README.md)
+  - how the code works is in [`CLAUDE.md`](../CLAUDE.md), [`docs/claude/`](claude/) and [`README.md`](../README.md)
 - **Where work resumes is on the board:** In progress first, then the top of Ready.
 - **There are no dates.** Work happens when there's time for it, so the board is a ranked queue. Ready holds only the next 3 to 5 tickets.
 - **Phase numbers and step ids are permanent.** Issues name their step as `<phase>.<step>` (`0.6`), or `C.` for the small items. A new phase takes the next free number, and the **Work order** line sets the order.
