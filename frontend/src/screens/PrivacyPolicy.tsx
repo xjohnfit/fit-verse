@@ -15,7 +15,7 @@ const PrivacyPolicy = () => {
                             Privacy Policy
                         </h1>
                         <p className='text-lg text-gray-600 dark:text-gray-400'>
-                            Last Updated: November 18, 2025
+                            Last Updated: December 28, 2026
                         </p>
                     </div>
                 </div>
@@ -134,10 +134,10 @@ const PrivacyPolicy = () => {
                                         Database Storage:
                                     </h3>
                                     <p>
-                                        Your data is stored in MongoDB databases with appropriate security measures:
+                                        Your data is stored in databases with appropriate security measures:
                                     </p>
                                     <ul className='list-disc list-inside space-y-1 ml-4 mt-2'>
-                                        <li>Passwords are hashed using bcrypt encryption</li>
+                                        <li>Passwords are hashed, never stored as plain text</li>
                                         <li>Secure database connections with authentication</li>
                                         <li>Regular security updates and patches</li>
                                     </ul>
@@ -156,8 +156,7 @@ const PrivacyPolicy = () => {
                                         Authentication:
                                     </h3>
                                     <p>
-                                        We use JSON Web Tokens (JWT) stored in HTTP-only cookies for secure session
-                                        management and authentication.
+                                        We use secure tokens stored in HTTP-only cookies to keep you signed in.
                                     </p>
                                 </div>
                             </div>

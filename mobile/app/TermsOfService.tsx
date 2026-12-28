@@ -68,7 +68,7 @@ const TermsOfService = () => {
                                         : termsOfServiceStyles.headerSubtitleLight,
                                 ]}
                             >
-                                Last Updated: November 18, 2025
+                                Last Updated: December 28, 2026
                             </Text>
                         </View>
                     </View>
@@ -118,7 +118,7 @@ const TermsOfService = () => {
                                             : termsOfServiceStyles.noticeTextLight,
                                     ]}
                                 >
-                                    MERN FitVerse is currently in active development. By using this platform,
+                                    FitVerse is currently in active development. By using this platform,
                                     you acknowledge that features may change and the service is provided &quot;as is&quot;
                                     for educational and demonstration purposes.
                                 </Text>
@@ -155,11 +155,11 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            By accessing and using MERN FitVerse ("the Platform"), you accept and agree to be
+                            By accessing and using FitVerse ("the Platform"), you accept and agree to be
                             bound by these Terms of Service. If you do not agree to these terms, please do not
                             use the Platform.{'\n\n'}
-                            This Platform is a demonstration project built with the MERN stack (MongoDB,
-                            Express, React, Node.js) for educational purposes and portfolio showcase.
+                            This Platform is a demonstration project for educational purposes and
+                            portfolio showcase.
                         </Text>
                     </View>
 
