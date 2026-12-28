@@ -166,4 +166,3 @@ const startServer = async (): Promise<void> => {
 };
 
 startServer();
-const broken: number = 'not a number';
