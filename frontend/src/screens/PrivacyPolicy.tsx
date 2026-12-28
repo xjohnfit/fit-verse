@@ -59,7 +59,7 @@ const PrivacyPolicy = () => {
                                     <ul className='list-disc list-inside space-y-1 ml-4'>
                                         <li>Username and display name</li>
                                         <li>Email address</li>
-                                        <li>Password (encrypted and hashed)</li>
+                                        <li>Password (hashed)</li>
                                         <li>Profile information (bio, location, gender, date of birth)</li>
                                         <li>Profile photo (stored via Cloudinary)</li>
                                     </ul>

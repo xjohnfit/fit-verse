@@ -167,7 +167,7 @@ const PrivacyPolicy = () => {
                         >
                             • Username and display name{'\n'}
                             • Email address{'\n'}
-                            • Password (encrypted and hashed){'\n'}
+                            • Password (hashed){'\n'}
                             • Profile information (bio, location, gender, date of birth){'\n'}
                             • Profile photo (stored via Cloudinary)
                         </Text>
@@ -372,7 +372,7 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            We use securely stored tokens to keep you signed in.
+                            We use secure tokens stored in HTTP-only cookies to keep you signed in.
                         </Text>
                     </View>
 
