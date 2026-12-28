@@ -6,7 +6,7 @@ FitVerse is a personal project, and I plan its work in the [roadmap](docs/roadma
 
 Use the [bug or feature form](https://github.com/xjohnfit/fit-verse/issues/new/choose). A bug report needs the steps to reproduce it, what you expected and what happened.
 
-**Found a security problem?** Don't open a public issue. Email [xjohnfitcodes@gmail.com](mailto:xjohnfitcodes@gmail.com) instead.
+**Found a security problem?** Don't open a public issue. Use [Report a vulnerability](https://github.com/xjohnfit/fit-verse/security/advisories/new) instead, which is private.
 
 ## Making a change
 
