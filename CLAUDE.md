@@ -28,7 +28,7 @@ There's no `design/` folder until the Volt rebrand:
 | Tests     | `npm test` (Jest + ts-jest + supertest)                                              | none (`npm test` is a stub)              | none                                     |
 
 - Run a single backend test with `npx jest __tests__/health.test.ts` or `npx jest -t "<test name>"`. The only test file is `backend/__tests__/health.test.ts`. It mounts routes on a bare Express app and needs no database.
-- Lint is not a clean baseline: the web app has about 150 problems (mostly `no-explicit-any`) and mobile about 85. CI runs neither lint nor tests. Its only check is the TypeScript compile inside the Docker builds.
+- Lint is not a clean baseline: the web app has about 150 problems (mostly `no-explicit-any`) and mobile about 85. CI doesn't run lint yet. It typechecks all three apps and runs the backend tests.
 - **Mobile on a phone runs in a development build** (`expo-dev-client`), because the App Store's Expo Go only supports the newest Expo SDK.
   - `npx expo start` serves the JavaScript to the installed development build. Scan the QR code, or enter `http://<Mac LAN IP>:8081`.
   - In the iOS Simulator, press `s` to switch to Expo Go, then `i`.
@@ -116,14 +116,12 @@ The RTK Query slices exist twice (`frontend/src/slices/` and `mobile/slices/`), 
 
 ## Deployment
 
-- Every push to `main` runs `.github/workflows/deploy.yml`:
-  1. Trivy security scan (doesn't fail the build).
-  2. Build and push `xjohnfit/fitverse-backend` and `xjohnfit/fitverse-frontend` to Docker Hub.
-  3. Recreate the Kubernetes secret `fitverse-secrets` from the GitHub secrets.
-  4. `kubectl apply` the `kubernetes/` manifests.
-  5. Point the deployments at the `main-<short sha>` images and wait for the rollout.
-
-  Only changes limited to `kubernetes/**`, `design/**`, `docs/**`, `README.md` or `.gitignore` skip the workflow, so mobile-only commits still redeploy the web app and API.
+- **CI and deploy are two workflows on purpose.** Merging to `main` never deploys.
+  - `.github/workflows/ci.yml` runs on every PR and every push to `main`, in four jobs: `backend` (build and tests), `frontend` (typecheck and build), `mobile` (typecheck) and `trivy` (a source scan that only reports for now). Don't give it `paths-ignore`, and don't rename its jobs without updating the branch protection: a required check that never runs blocks the PR.
+  - `.github/workflows/deploy.yml` runs only by hand, from `main`: `gh workflow run deploy.yml`, or Actions → Deploy → Run workflow. Don't add a push trigger. Its concurrency group never cancels a deploy in progress.
+- **A deploy** calls `ci.yml`, then builds both images, scans them (report only for now) and pushes them to Docker Hub as `main-<full sha>` and `latest`. Then it updates the Kubernetes secret `fitverse-secrets` from the GitHub secrets, applies `kubernetes/`, switches to the new images, restarts the pods (they read a Secret only when they start), and checks that the live site and API answer. Dockerfile problems show up here, not in CI.
+- Each production deploy gets a GitHub release with a version tag.
+- **Pin every third-party action to a full commit SHA**, with the version in a comment. Pass secrets to scripts through `env:`, never as `${{ secrets.X }}` inside `run:`.
 - **Cluster:** a Traefik ingress with cert-manager (Let's Encrypt).
   - Backend: 2 replicas on port 5000. Its env comes from the deployment manifest and the secret, never from `.env` files.
   - Frontend: nginx on port 8080 behind a port-80 service.

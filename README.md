@@ -11,7 +11,7 @@
 [![License](https://img.shields.io/badge/license-ISC-orange)](LICENSE)
 [![Docker](https://img.shields.io/badge/docker-enabled-blue)](https://hub.docker.com/r/xjohnfit)
 [![Kubernetes](https://img.shields.io/badge/kubernetes-ready-green)](kubernetes/)
-[![CI/CD](https://github.com/xjohnfit/fit-verse/actions/workflows/deploy.yml/badge.svg)](https://github.com/xjohnfit/fit-verse/actions/workflows/deploy.yml)
+[![CI](https://github.com/xjohnfit/fit-verse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xjohnfit/fit-verse/actions/workflows/ci.yml)
 
 **[Live Demo](https://fitverse.codewithxjohn.com) • [API Documentation](#-api-documentation) • [Report Bug](https://github.com/xjohnfit/fit-verse/issues) • [Request Feature](https://github.com/xjohnfit/fit-verse/issues)**
 
@@ -526,7 +526,7 @@ FatSecret Platform API| Nutrition database (500k+ foods)
 Docker                | Containerization
 Docker Compose        | Local multi-container orchestration
 Kubernetes            | Container orchestration
-GitHub Actions        | CI/CD: scan, build, push and deploy on every push to main
+GitHub Actions        | CI on every PR and push to main; deploys started by hand
 Trivy Scanner         | Vulnerability, secret and misconfiguration scanning
 ```
 
@@ -946,9 +946,10 @@ fit-verse/
 │   └── tsconfig.json                        # TypeScript config
 │
 ├── 📂 .github/workflows/                    # GitHub Actions
-│   └── deploy.yml                           # CI/CD pipeline (scan, build, deploy)
+│   ├── ci.yml                               # Checks on every PR and push to main
+│   └── deploy.yml                           # Production deploy, started by hand
 │
-├── 📂 kubernetes/                           # Manifests applied by CI
+├── 📂 kubernetes/                           # Manifests applied by the deploy
 │   ├── backend-deployment.yml               # API deployment (2 replicas, port 5000)
 │   ├── backend-service.yml                  # API service
 │   ├── cluster-issuer-prod.yml              # Let's Encrypt issuer
@@ -1238,7 +1239,7 @@ docker compose down -v
 
 ## ☸️ Kubernetes Deployment
 
-Deployment is automatic. Every push to `main` runs the [GitHub Actions pipeline](#-cicd-pipeline), which applies the manifests in [`kubernetes/`](kubernetes/). The steps below are the manual equivalent.
+Production is deployed by the [Deploy workflow](#-cicd-pipeline), which is started by hand and applies the manifests in [`kubernetes/`](kubernetes/). The steps below are the manual equivalent.
 
 ### Prerequisites
 
@@ -1391,27 +1392,31 @@ npm run test:e2e
 
 ## 📊 CI/CD Pipeline
 
-The web app and API are deployed by GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)). The mobile app is built and released separately with EAS (see [Mobile App Setup](#-mobile-app-setup)).
+Two GitHub Actions workflows cover the web app and the API. The mobile app is typechecked in CI, then built and released separately with EAS (see [Mobile App Setup](#-mobile-app-setup)).
 
-### When It Runs
+### CI
 
-- **Push to `main`**: the full pipeline (scan, build and deploy). It's skipped when a push only changes `kubernetes/**`, `README.md` or `.gitignore`.
-- **Pull request to `main`**: the security scan only.
+[`ci.yml`](.github/workflows/ci.yml) runs on every pull request and every push to `main`. It never deploys.
 
-### Jobs
+| Job | What it checks |
+| --- | --- |
+| `backend` | TypeScript build and the test suite |
+| `frontend` | Typecheck and production build |
+| `mobile` | Typecheck |
+| `trivy` | Vulnerable dependencies, committed secrets and misconfigurations (reported, not blocking) |
+
+### Deploy
+
+[`deploy.yml`](.github/workflows/deploy.yml) runs only when someone starts it, and only from `main`. One deploy runs at a time, and a new one never cancels it.
 
 ```text
-1. trivy-scan       Scan the repo for vulnerable dependencies, committed secrets and
-                    misconfigurations (results are reported; the job never fails the build)
-2. build-and-push   Build the backend and frontend Docker images and push them to
-                    Docker Hub as xjohnfit/fitverse-backend and xjohnfit/fitverse-frontend
-                    (tags: main-<short sha> and latest)
-3. deploy           Recreate the fitverse-secrets Kubernetes secret from GitHub secrets,
-                    kubectl apply the manifests in kubernetes/, point both deployments at
-                    the main-<short sha> images, and wait for the rollout to finish
+1. ci        Run every CI check on the commit being shipped
+2. images    Build the backend and frontend images, scan them with Trivy (reported, not
+             blocking), and push them to Docker Hub as main-<commit sha> and latest
+3. deploy    Update the fitverse-secrets Kubernetes secret from the GitHub secrets, apply
+             kubernetes/, switch to the new images, restart the pods, wait for the rollout,
+             and check that the live site and API answer
 ```
-
-The TypeScript compile inside each Docker build is the pipeline's only code check. It doesn't run lint or tests yet.
 
 ### Required GitHub Secrets
 
@@ -1423,17 +1428,17 @@ The TypeScript compile inside each Docker build is the pipeline's only code chec
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Image uploads |
 | `FATSECRET_CONSUMER_KEY`, `FATSECRET_CONSUMER_SECRET` | Nutrition search |
 
-### Running the Pipeline
+### Running a Deploy
 
 ```bash
-# Deploy by pushing to main
-git push origin main
+# Start a deploy of main
+gh workflow run deploy.yml
 
-# Watch a run
+# Watch it
 gh run watch
 
-# Re-run a failed run
-gh run rerun <run-id>
+# After it succeeds, record it as a release
+gh release create vX.Y.Z --target main --generate-notes
 ```
 
 ---
