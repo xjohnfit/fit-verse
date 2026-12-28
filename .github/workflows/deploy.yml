@@ -1,150 +1,142 @@
-name: CI/CD Pipeline
+name: Deploy
 
+# Ships main to production: checks, build, scan, push, roll out.
+# Manual only: Actions tab > Deploy > Run workflow. Don't add a push trigger.
 on:
-  push:
-    branches: [ main ]
-    paths-ignore:
-      - 'kubernetes/**'
-      - 'design/**'
-      - 'docs/**'
-      - 'README.md'
-      - '.gitignore'
-  pull_request:
-    branches: [ main ]
+  workflow_dispatch:
+
+# One deploy at a time, never cancelled halfway. A second run waits its turn.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
+# Shared by every job. The tag ties each image to the exact commit it was built from.
+env:
+  BACKEND_IMAGE: xjohnfit/fitverse-backend
+  FRONTEND_IMAGE: xjohnfit/fitverse-frontend
+  IMAGE_TAG: main-${{ github.sha }}
+
 jobs:
-  trivy-scan:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v6
-    
-    - name: Run Trivy vulnerability scanner
-      uses: aquasecurity/trivy-action@master
-      with:
-        scan-type: 'fs'
-        scan-ref: '.'
-        format: 'table'
-        severity: 'CRITICAL,HIGH,MEDIUM'
-        scanners: 'vuln,secret,misconfig'
-        exit-code: '0'  # Don't fail the build, just show results
+  # The same checks as every PR. Started from another branch, this and every job after it is skipped.
+  ci:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
 
-  build-and-push:
+  # Build both images, scan them, then push them to Docker Hub
+  images:
+    needs: ci
     runs-on: ubuntu-latest
-    needs: [trivy-scan]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    timeout-minutes: 20
     steps:
-    - uses: actions/checkout@v6
-    
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v3
-    
-    - name: Log in to Docker Hub
-      uses: docker/login-action@v3
-      with:
-        username: ${{ secrets.DOCKERHUB_USERNAME }}
-        password: ${{ secrets.DOCKERHUB_TOKEN }}
-    
-    - name: Extract metadata for backend
-      id: meta-backend
-      uses: docker/metadata-action@v5
-      with:
-        images: ${{ secrets.DOCKERHUB_USERNAME }}/fitverse-backend
-        tags: |
-          type=sha,prefix={{branch}}-
-          type=raw,value=latest,enable={{is_default_branch}}
-    
-    - name: Build and push backend
-      uses: docker/build-push-action@v6
-      with:
-        context: ./backend
-        push: true
-        tags: ${{ steps.meta-backend.outputs.tags }}
-        labels: ${{ steps.meta-backend.outputs.labels }}
-        cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/fitverse-backend:buildcache
-        cache-to: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/fitverse-backend:buildcache,mode=max
-    
-    - name: Extract metadata for frontend
-      id: meta-frontend
-      uses: docker/metadata-action@v5
-      with:
-        images: ${{ secrets.DOCKERHUB_USERNAME }}/fitverse-frontend
-        tags: |
-          type=sha,prefix={{branch}}-
-          type=raw,value=latest,enable={{is_default_branch}}
-    
-    - name: Build and push frontend
-      uses: docker/build-push-action@v6
-      with:
-        context: ./frontend
-        push: true
-        tags: ${{ steps.meta-frontend.outputs.tags }}
-        labels: ${{ steps.meta-frontend.outputs.labels }}
-        cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/fitverse-frontend:buildcache
-        cache-to: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/fitverse-frontend:buildcache,mode=max
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # Build (load keeps the image on the runner instead of pushing it)
+      - name: Build backend
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./backend
+          load: true
+          tags: |
+            ${{ env.BACKEND_IMAGE }}:${{ env.IMAGE_TAG }}
+            ${{ env.BACKEND_IMAGE }}:latest
+          cache-from: type=registry,ref=${{ env.BACKEND_IMAGE }}:buildcache
+          cache-to: type=registry,ref=${{ env.BACKEND_IMAGE }}:buildcache,mode=max
+      - name: Build frontend
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./frontend
+          load: true
+          tags: |
+            ${{ env.FRONTEND_IMAGE }}:${{ env.IMAGE_TAG }}
+            ${{ env.FRONTEND_IMAGE }}:latest
+          cache-from: type=registry,ref=${{ env.FRONTEND_IMAGE }}:buildcache
+          cache-to: type=registry,ref=${{ env.FRONTEND_IMAGE }}:buildcache,mode=max
+
+      # Scan (report only, until #22)
+      - name: Scan backend
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.BACKEND_IMAGE }}:${{ env.IMAGE_TAG }}
+          severity: CRITICAL,HIGH
+          exit-code: '0'
+      - name: Scan frontend
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.FRONTEND_IMAGE }}:${{ env.IMAGE_TAG }}
+          severity: CRITICAL,HIGH
+          exit-code: '0'
+
+      # Push
+      - name: Push images
+        run: |
+          docker push "$BACKEND_IMAGE:$IMAGE_TAG"
+          docker push "$BACKEND_IMAGE:latest"
+          docker push "$FRONTEND_IMAGE:$IMAGE_TAG"
+          docker push "$FRONTEND_IMAGE:latest"
+
+  # Roll the new images out to the cluster
   deploy:
+    needs: images
     runs-on: ubuntu-latest
-    needs: [build-and-push]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    timeout-minutes: 15
     steps:
-    - uses: actions/checkout@v6
-    
-    - name: Install kubectl
-      uses: azure/setup-kubectl@v4
-      with:
-        version: 'latest'
-    
-    - name: Set up kubeconfig
-      run: |
-        mkdir -p $HOME/.kube
-        echo "${{ secrets.KUBECONFIG }}" | base64 -d > $HOME/.kube/config
-        chmod 600 $HOME/.kube/config
-    
-    - name: Set image tags
-      id: image-tags
-      run: |
-        echo "IMAGE_TAG=main-$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
-    
-    - name: Create or update Kubernetes secrets
-      run: |
-        # Delete existing secret if it exists (ignore errors if it doesn't)
-        kubectl delete secret fitverse-secrets --ignore-not-found=true
-        
-        # Create new secret from GitHub Actions secrets
-        kubectl create secret generic fitverse-secrets \
-          --from-literal=MONGO_URI="${{ secrets.MONGO_URI }}" \
-          --from-literal=JWT_SECRET="${{ secrets.JWT_SECRET }}" \
-          --from-literal=CLOUDINARY_CLOUD_NAME="${{ secrets.CLOUDINARY_CLOUD_NAME }}" \
-          --from-literal=CLOUDINARY_API_KEY="${{ secrets.CLOUDINARY_API_KEY }}" \
-          --from-literal=CLOUDINARY_API_SECRET="${{ secrets.CLOUDINARY_API_SECRET }}" \
-          --from-literal=FATSECRET_CONSUMER_KEY="${{ secrets.FATSECRET_CONSUMER_KEY }}" \
-          --from-literal=FATSECRET_CONSUMER_SECRET="${{ secrets.FATSECRET_CONSUMER_SECRET }}"
-    
-    - name: Deploy to Kubernetes
-      run: |
-        kubectl apply -f kubernetes/cluster-issuer-staging.yml
-        kubectl apply -f kubernetes/cluster-issuer-prod.yml
-        kubectl apply -f kubernetes/backend-deployment.yml
-        kubectl apply -f kubernetes/backend-service.yml
-        kubectl apply -f kubernetes/frontend-deployment.yml
-        kubectl apply -f kubernetes/frontend-service.yml
-        kubectl apply -f kubernetes/ingress.yml
-    
-    - name: Update deployments with new image tags
-      run: |
-        kubectl set image deployment/fitverse-backend backend=${{ secrets.DOCKERHUB_USERNAME }}/fitverse-backend:${{ steps.image-tags.outputs.IMAGE_TAG }}
-        kubectl set image deployment/fitverse-frontend frontend=${{ secrets.DOCKERHUB_USERNAME }}/fitverse-frontend:${{ steps.image-tags.outputs.IMAGE_TAG }}
-    
-    - name: Wait for rollout to complete
-      run: |
-        kubectl rollout status deployment/fitverse-backend --timeout=5m
-        kubectl rollout status deployment/fitverse-frontend --timeout=5m
-    
-    - name: Verify deployment
-      run: |
-        kubectl get pods -l app=fitverse-backend
-        kubectl get pods -l app=fitverse-frontend
-        kubectl get ingress fitverse-ingress
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
+
+      # Cluster login
+      - name: Set up kubeconfig
+        env:
+          KUBECONFIG_BASE64: ${{ secrets.KUBECONFIG }}
+        run: |
+          mkdir -p "$HOME/.kube"
+          echo "$KUBECONFIG_BASE64" | base64 -d > "$HOME/.kube/config"
+          chmod 600 "$HOME/.kube/config"
+
+      # Create the Secret, or update it in place
+      - name: Update Kubernetes secrets
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          FATSECRET_CONSUMER_KEY: ${{ secrets.FATSECRET_CONSUMER_KEY }}
+          FATSECRET_CONSUMER_SECRET: ${{ secrets.FATSECRET_CONSUMER_SECRET }}
+        run: |
+          kubectl create secret generic fitverse-secrets \
+            --from-literal=MONGO_URI="$MONGO_URI" \
+            --from-literal=JWT_SECRET="$JWT_SECRET" \
+            --from-literal=CLOUDINARY_CLOUD_NAME="$CLOUDINARY_CLOUD_NAME" \
+            --from-literal=CLOUDINARY_API_KEY="$CLOUDINARY_API_KEY" \
+            --from-literal=CLOUDINARY_API_SECRET="$CLOUDINARY_API_SECRET" \
+            --from-literal=FATSECRET_CONSUMER_KEY="$FATSECRET_CONSUMER_KEY" \
+            --from-literal=FATSECRET_CONSUMER_SECRET="$FATSECRET_CONSUMER_SECRET" \
+            --dry-run=client -o yaml | kubectl apply -f -
+
+      # Apply every manifest, then switch to this commit's images
+      - name: Apply manifests
+        run: |
+          kubectl apply -f kubernetes/
+          kubectl set image deployment/fitverse-backend backend="$BACKEND_IMAGE:$IMAGE_TAG"
+          kubectl set image deployment/fitverse-frontend frontend="$FRONTEND_IMAGE:$IMAGE_TAG"
+
+      # Pods read a Secret only when they start, so always restart them
+      - name: Restart and wait for the rollout
+        run: |
+          kubectl rollout restart deployment/fitverse-backend deployment/fitverse-frontend
+          kubectl rollout status deployment/fitverse-backend --timeout=5m
+          kubectl rollout status deployment/fitverse-frontend --timeout=5m
+
+      # Fail the run if the live site or API doesn't answer
+      - name: Check the live site and API
+        run: |
+          curl -fsS --retry 5 --retry-all-errors -o /dev/null https://fitverse.codewithxjohn.com
+          curl -fsS --retry 5 --retry-all-errors -o /dev/null https://api.fitverse.codewithxjohn.com/api/health

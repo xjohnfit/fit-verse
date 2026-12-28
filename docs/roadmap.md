@@ -60,8 +60,6 @@ FitVerse was built in 2025 and works, but it has few tests, a lot of repeated co
 | 0.8 | Trim the docs: shorten `README.md`, move the details in `CLAUDE.md` to `docs/claude/`, and fix or remove `CONTRIBUTING.md` |
 | 0.9 | Full code review of all three apps, in 8 tickets (0.9a to 0.9h): an automated scan, six feature areas, then ranking the findings |
 
-Until 0.5 ships, a merge to `main` deploys to production unless it only touches the workflow's ignored paths.
-
 ### The code review (0.9)
 
 Every source file gets read, one feature at a time across web and mobile, because the same bug often exists in both copies. It covers:

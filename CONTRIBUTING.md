@@ -194,15 +194,9 @@ chore(deps): update dependencies to latest versions
 
 ## 🚀 Deployment
 
-### Staging Deployments
-- All PRs are automatically deployed to staging
-- Test your changes in the staging environment
-- Verify functionality before requesting final review
-
-### Production Deployments
-- Only maintainers can deploy to production
-- Deployments happen after PR approval and merge
-- Monitor application health after deployment
+- There is no staging environment. CI checks every PR, and merging to `main` doesn't deploy.
+- A maintainer deploys to production by running the Deploy workflow by hand
+- Check the live site and API after each deployment
 
 ## 📞 Getting Help
 
