@@ -4,7 +4,7 @@ FitVerse is a personal project, and I plan its work in the [roadmap](docs/roadma
 
 ## Issues
 
-Use the [bug or feature form](https://github.com/xjohnfit/fit-verse/issues/new/choose). A bug report needs the steps to reproduce it, what you expected and what happened.
+Use the [bug or feature template](https://github.com/xjohnfit/fit-verse/issues/new/choose). A bug report needs the steps to reproduce it, what you expected and what happened.
 
 **Found a security problem?** Don't open a public issue. Use [Report a vulnerability](https://github.com/xjohnfit/fit-verse/security/advisories/new) instead, which is private.
 
