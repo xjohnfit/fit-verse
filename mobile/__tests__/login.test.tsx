@@ -14,7 +14,7 @@ const mockAlert = jest.fn();
 beforeEach(() => {
     mockReplace.mockClear();
     mockAlert.mockClear();
-    global.alert = mockAlert;
+    globalThis.alert = mockAlert;
 });
 
 async function fillAndSubmit() {

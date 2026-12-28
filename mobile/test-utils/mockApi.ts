@@ -7,7 +7,7 @@ export type ApiCall = { route: string; body: any };
 export function mockApi(routes: Record<string, Reply>) {
     const calls: ApiCall[] = [];
 
-    global.fetch = jest.fn(async (input: RequestInfo | URL) => {
+    globalThis.fetch = jest.fn(async (input: RequestInfo | URL) => {
         // RTK Query always passes a Request object
         const request = input as Request;
         const path = new URL(request.url).pathname.replace('/api', '');

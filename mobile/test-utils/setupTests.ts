@@ -15,7 +15,7 @@ jest.mock('react-native-safe-area-context', () =>
 
 // Any request a test didn't plan for fails
 beforeEach(() => {
-    global.fetch = jest.fn(() => {
+    globalThis.fetch = jest.fn(() => {
         throw new Error('A test called fetch without mockApi()');
     });
 });

@@ -55,7 +55,7 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-  # Mobile app: typecheck only (EAS builds it)
+  # Mobile app: typecheck and test (EAS builds it)
   mobile:
     runs-on: ubuntu-latest
     timeout-minutes: 10
