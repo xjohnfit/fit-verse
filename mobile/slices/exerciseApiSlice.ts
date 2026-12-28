@@ -42,15 +42,13 @@ export const exerciseApiSlice = apiSlice.injectEndpoints({
         // Get all exercises
         getExercises: builder.query<Exercise[], void>({
             query: () => `${EXERCISES_URL}`,
-            transformResponse: (response: ExerciseResponse[]) =>
-                response.map(transformExercise),
+            transformResponse: (response: ExerciseResponse[]) => response.map(transformExercise),
         }),
 
         // Get exercise by ID
         getExerciseById: builder.query<Exercise, string>({
             query: (id) => `${EXERCISES_URL}/${id}`,
-            transformResponse: (response: ExerciseResponse) =>
-                transformExercise(response),
+            transformResponse: (response: ExerciseResponse) => transformExercise(response),
         }),
 
         // Create a new exercise
@@ -63,10 +61,7 @@ export const exerciseApiSlice = apiSlice.injectEndpoints({
         }),
 
         // Update an existing exercise
-        updateExercise: builder.mutation<
-            Exercise,
-            { id: string; data: Partial<Exercise> }
-        >({
+        updateExercise: builder.mutation<Exercise, { id: string; data: Partial<Exercise> }>({
             query: ({ id, data }) => ({
                 url: `${EXERCISES_URL}/${id}`,
                 method: 'PUT',
@@ -83,21 +78,16 @@ export const exerciseApiSlice = apiSlice.injectEndpoints({
         }),
 
         // Get exercises grouped by category
-        getExercisesByCategory: builder.query<Record<string, Exercise[]>, void>(
-            {
-                query: () => `${EXERCISES_URL}/by-category`,
-                transformResponse: (
-                    response: Record<string, ExerciseResponse[]>
-                ) => {
-                    const transformed: Record<string, Exercise[]> = {};
-                    for (const category in response) {
-                        transformed[category] =
-                            response[category].map(transformExercise);
-                    }
-                    return transformed;
-                },
-            }
-        ),
+        getExercisesByCategory: builder.query<Record<string, Exercise[]>, void>({
+            query: () => `${EXERCISES_URL}/by-category`,
+            transformResponse: (response: Record<string, ExerciseResponse[]>) => {
+                const transformed: Record<string, Exercise[]> = {};
+                for (const category in response) {
+                    transformed[category] = response[category].map(transformExercise);
+                }
+                return transformed;
+            },
+        }),
     }),
 });
 

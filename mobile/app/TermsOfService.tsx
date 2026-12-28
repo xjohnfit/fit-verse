@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-    View,
-    Text,
-    ScrollView,
-    TouchableOpacity,
-    useColorScheme,
-    Linking,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, useColorScheme, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import SafeScreen from '@/components/layout/SafeScreen';
@@ -118,9 +111,10 @@ const TermsOfService = () => {
                                             : termsOfServiceStyles.noticeTextLight,
                                     ]}
                                 >
-                                    FitVerse is currently in active development. By using this platform,
-                                    you acknowledge that features may change and the service is provided &quot;as is&quot;
-                                    for educational and demonstration purposes.
+                                    FitVerse is currently in active development. By using this
+                                    platform, you acknowledge that features may change and the
+                                    service is provided &quot;as is&quot; for educational and
+                                    demonstration purposes.
                                 </Text>
                             </View>
                         </View>
@@ -155,9 +149,9 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            By accessing and using FitVerse (&quot;the Platform&quot;), you accept and agree to be
-                            bound by these Terms of Service. If you do not agree to these terms, please do not
-                            use the Platform.{'\n\n'}
+                            By accessing and using FitVerse (&quot;the Platform&quot;), you accept
+                            and agree to be bound by these Terms of Service. If you do not agree to
+                            these terms, please do not use the Platform.{'\n\n'}
                             This Platform is a demonstration project for educational purposes and
                             portfolio showcase.
                         </Text>
@@ -192,12 +186,11 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            To access certain features of the Platform, you must create an account. You agree
-                            to:{'\n\n'}
-                            ✓ Provide accurate and complete registration information{'\n'}
-                            ✓ Maintain the security of your password and account{'\n'}
-                            ✓ Accept responsibility for all activities under your account{'\n'}
-                            ✓ Notify us immediately of any unauthorized access
+                            To access certain features of the Platform, you must create an account.
+                            You agree to:{'\n\n'}✓ Provide accurate and complete registration
+                            information{'\n'}✓ Maintain the security of your password and account
+                            {'\n'}✓ Accept responsibility for all activities under your account
+                            {'\n'}✓ Notify us immediately of any unauthorized access
                         </Text>
                     </View>
 
@@ -230,9 +223,9 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            You retain ownership of content you post on the Platform. By posting content, you
-                            grant us a non-exclusive license to use, display, and distribute your content
-                            within the Platform.
+                            You retain ownership of content you post on the Platform. By posting
+                            content, you grant us a non-exclusive license to use, display, and
+                            distribute your content within the Platform.
                         </Text>
 
                         <Text
@@ -253,12 +246,11 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            • Post harmful, offensive, or inappropriate content{'\n'}
-                            • Impersonate others or misrepresent your identity{'\n'}
-                            • Engage in spam or unauthorized advertising{'\n'}
-                            • Violate any applicable laws or regulations{'\n'}
-                            • Attempt to compromise the Platform&apos;s security{'\n'}
-                            • Harvest or collect user data without permission
+                            • Post harmful, offensive, or inappropriate content{'\n'}• Impersonate
+                            others or misrepresent your identity{'\n'}• Engage in spam or
+                            unauthorized advertising{'\n'}• Violate any applicable laws or
+                            regulations{'\n'}• Attempt to compromise the Platform&apos;s security
+                            {'\n'}• Harvest or collect user data without permission
                         </Text>
                     </View>
 
@@ -312,12 +304,12 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            The Platform provides fitness tracking and nutritional information for educational
-                            purposes only. This information is NOT medical advice and should not replace
-                            professional medical consultation.{'\n\n'}
-                            Before starting any fitness program or making dietary changes, consult with
-                            qualified healthcare professionals. We are not responsible for any health issues
-                            that may arise from using the Platform.
+                            The Platform provides fitness tracking and nutritional information for
+                            educational purposes only. This information is NOT medical advice and
+                            should not replace professional medical consultation.{'\n\n'}
+                            Before starting any fitness program or making dietary changes, consult
+                            with qualified healthcare professionals. We are not responsible for any
+                            health issues that may arise from using the Platform.
                         </Text>
                     </View>
 
@@ -350,11 +342,12 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            The Platform integrates with third-party services including:{'\n\n'}
-                            • FatSecret API for nutritional data{'\n'}
-                            • Cloudinary for image storage and management{'\n\n'}
-                            Your use of these services is subject to their respective terms and conditions. We
-                            are not responsible for third-party service availability or accuracy.
+                            The Platform integrates with third-party services including:{'\n\n'}•
+                            FatSecret API for nutritional data{'\n'}• Cloudinary for image storage
+                            and management{'\n\n'}
+                            Your use of these services is subject to their respective terms and
+                            conditions. We are not responsible for third-party service availability
+                            or accuracy.
                         </Text>
                     </View>
 
@@ -387,11 +380,11 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            This Platform is an open-source project licensed under the ISC License. The source
-                            code is available on GitHub.{'\n\n'}
-                            All original content, features, and functionality are owned by the project
-                            maintainers. Third-party libraries and services are subject to their respective
-                            licenses.
+                            This Platform is an open-source project licensed under the ISC License.
+                            The source code is available on GitHub.{'\n\n'}
+                            All original content, features, and functionality are owned by the
+                            project maintainers. Third-party libraries and services are subject to
+                            their respective licenses.
                         </Text>
 
                         <TouchableOpacity
@@ -438,7 +431,8 @@ const TermsOfService = () => {
                                         : termsOfServiceStyles.warningTextLight,
                                 ]}
                             >
-                                THE PLATFORM IS PROVIDED &quot;AS IS&quot; WITHOUT WARRANTIES OF ANY KIND.
+                                THE PLATFORM IS PROVIDED &quot;AS IS&quot; WITHOUT WARRANTIES OF ANY
+                                KIND.
                             </Text>
                         </View>
 
@@ -450,11 +444,11 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            To the maximum extent permitted by law, we shall not be liable for any indirect,
-                            incidental, special, consequential, or punitive damages resulting from your use or
-                            inability to use the Platform.{'\n\n'}
-                            This includes, but is not limited to, data loss, service interruptions, or any
-                            health-related issues arising from platform usage.
+                            To the maximum extent permitted by law, we shall not be liable for any
+                            indirect, incidental, special, consequential, or punitive damages
+                            resulting from your use or inability to use the Platform.{'\n\n'}
+                            This includes, but is not limited to, data loss, service interruptions,
+                            or any health-related issues arising from platform usage.
                         </Text>
                     </View>
 
@@ -487,11 +481,10 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            We reserve the right to:{'\n\n'}
-                            • Modify or discontinue the Platform at any time{'\n'}
-                            • Suspend or terminate accounts that violate these terms{'\n'}
-                            • Update features and functionality without notice{'\n'}
-                            • Change these Terms of Service with reasonable notice
+                            We reserve the right to:{'\n\n'}• Modify or discontinue the Platform at
+                            any time{'\n'}• Suspend or terminate accounts that violate these terms
+                            {'\n'}• Update features and functionality without notice{'\n'}• Change
+                            these Terms of Service with reasonable notice
                         </Text>
                     </View>
 
@@ -524,8 +517,8 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            Your use of the Platform is also governed by our Privacy Policy, which describes
-                            how we collect, use, and protect your information.
+                            Your use of the Platform is also governed by our Privacy Policy, which
+                            describes how we collect, use, and protect your information.
                         </Text>
 
                         <TouchableOpacity onPress={() => router.push('/privacyPolicy')}>
@@ -566,9 +559,7 @@ const TermsOfService = () => {
                         </Text>
 
                         <TouchableOpacity
-                            onPress={() =>
-                                openLink('https://github.com/xjohnfit/fit-verse/issues')
-                            }
+                            onPress={() => openLink('https://github.com/xjohnfit/fit-verse/issues')}
                             style={termsOfServiceStyles.contactButton}
                         >
                             <Ionicons
@@ -616,4 +607,3 @@ const TermsOfService = () => {
 };
 
 export default TermsOfService;
-

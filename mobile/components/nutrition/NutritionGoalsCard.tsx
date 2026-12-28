@@ -1,5 +1,12 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, TextInput, ActivityIndicator, useColorScheme } from 'react-native';
+import {
+    View,
+    Text,
+    TouchableOpacity,
+    TextInput,
+    ActivityIndicator,
+    useColorScheme,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import createStyles from '@/styles/nutrition/NutritionGoalsCardStyles';
@@ -59,7 +66,11 @@ const NutritionGoalsCard: React.FC<NutritionGoalsCardProps> = ({
                     onPress={() => setIsEditingGoals(!isEditingGoals)}
                     style={styles.settingsButton}
                 >
-                    <Ionicons name={isEditingGoals ? 'close' : 'settings-outline'} size={22} color="#10b981" />
+                    <Ionicons
+                        name={isEditingGoals ? 'close' : 'settings-outline'}
+                        size={22}
+                        color="#10b981"
+                    />
                 </TouchableOpacity>
             </View>
 
@@ -92,7 +103,9 @@ const NutritionGoalsCard: React.FC<NutritionGoalsCardProps> = ({
                             <Text style={styles.inputLabel}>{key} Goal (g)</Text>
                             <TextInput
                                 value={goalValues[key as keyof typeof goalValues]}
-                                onChangeText={(text) => setGoalValues({ ...goalValues, [key]: text })}
+                                onChangeText={(text) =>
+                                    setGoalValues({ ...goalValues, [key]: text })
+                                }
                                 keyboardType="numeric"
                                 placeholder={`Enter ${key} goal`}
                                 placeholderTextColor={isDark ? '#6B7280' : '#9CA3AF'}
@@ -118,11 +131,17 @@ const NutritionGoalsCard: React.FC<NutritionGoalsCardProps> = ({
                     <View style={styles.caloriesContainer}>
                         <View style={styles.caloriesHeader}>
                             <View style={styles.caloriesLabelContainer}>
-                                <Ionicons name="flame" size={18} color="#3B82F6" style={{ marginRight: 6 }} />
+                                <Ionicons
+                                    name="flame"
+                                    size={18}
+                                    color="#3B82F6"
+                                    style={{ marginRight: 6 }}
+                                />
                                 <Text style={styles.caloriesLabel}>Calories</Text>
                             </View>
                             <Text style={styles.caloriesValue}>
-                                {totals.calories} <Text style={styles.caloriesGoal}>/ {goals.calories || 2000}</Text>
+                                {totals.calories}{' '}
+                                <Text style={styles.caloriesGoal}>/ {goals.calories || 2000}</Text>
                             </Text>
                         </View>
                         <View style={styles.progressBarBackground}>
@@ -141,9 +160,27 @@ const NutritionGoalsCard: React.FC<NutritionGoalsCardProps> = ({
                     {/* Macros */}
                     <View style={styles.macrosContainer}>
                         {[
-                            { key: 'protein', label: 'Protein', color: '#10B981', icon: 'fitness' as const, goal: goals.protein || 150 },
-                            { key: 'carbs', label: 'Carbs', color: '#EF4444', icon: 'flash' as const, goal: goals.carbs || 200 },
-                            { key: 'fats', label: 'Fats', color: '#F59E0B', icon: 'water' as const, goal: goals.fats || 65 },
+                            {
+                                key: 'protein',
+                                label: 'Protein',
+                                color: '#10B981',
+                                icon: 'fitness' as const,
+                                goal: goals.protein || 150,
+                            },
+                            {
+                                key: 'carbs',
+                                label: 'Carbs',
+                                color: '#EF4444',
+                                icon: 'flash' as const,
+                                goal: goals.carbs || 200,
+                            },
+                            {
+                                key: 'fats',
+                                label: 'Fats',
+                                color: '#F59E0B',
+                                icon: 'water' as const,
+                                goal: goals.fats || 65,
+                            },
                         ].map((macro) => {
                             const currentValue = Number(totals[macro.key as keyof typeof totals]);
                             const percentage = Math.min((currentValue / macro.goal) * 100, 100);
@@ -180,9 +217,13 @@ const NutritionGoalsCard: React.FC<NutritionGoalsCardProps> = ({
                                         />
                                         <View style={styles.macroBarContent}>
                                             <Text style={styles.macroLabel}>{macro.label}</Text>
-                                            <Text style={[styles.macroValue, { color: macro.color }]}>
+                                            <Text
+                                                style={[styles.macroValue, { color: macro.color }]}
+                                            >
                                                 {currentValue.toFixed(1).replace(/\.0$/, '')}g{' '}
-                                                <Text style={styles.macroGoal}>/ {macro.goal}g</Text>
+                                                <Text style={styles.macroGoal}>
+                                                    / {macro.goal}g
+                                                </Text>
                                             </Text>
                                         </View>
                                     </View>

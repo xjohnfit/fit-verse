@@ -1,11 +1,7 @@
 import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { io, Socket } from 'socket.io-client';
-import {
-    setOnlineUsers,
-    setConnected,
-    setDisconnected,
-} from '@/slices/socketSlice';
+import { setOnlineUsers, setConnected, setDisconnected } from '@/slices/socketSlice';
 import { SERVER_URL } from '@/lib/apiConfig';
 
 let socket: Socket | null = null;
@@ -16,9 +12,7 @@ const SOCKET_URL = SERVER_URL;
 export const useSocket = () => {
     const dispatch = useDispatch();
     const { userInfo } = useSelector((state: any) => state.auth);
-    const { onlineUsers, isConnected } = useSelector(
-        (state: any) => state.socket,
-    );
+    const { onlineUsers, isConnected } = useSelector((state: any) => state.socket);
 
     useEffect(() => {
         if (userInfo && !socket) {

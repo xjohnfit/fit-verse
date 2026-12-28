@@ -73,8 +73,7 @@ export default function ProfileScreen() {
 
     // Use viewing username or fall back to own username
     const profileUsername = viewingUsername || userInfo?.username;
-    const isOwnProfile =
-        !viewingUsername || viewingUsername === userInfo?.username;
+    const isOwnProfile = !viewingUsername || viewingUsername === userInfo?.username;
 
     // Fetch own profile to get populated followers/following
     const {
@@ -101,12 +100,9 @@ export default function ProfileScreen() {
     });
 
     // Use populated own profile for own profile, otherwise use API data for other users
-    const displayProfile = isOwnProfile
-        ? ownProfile
-        : currentData || userProfile;
+    const displayProfile = isOwnProfile ? ownProfile : currentData || userProfile;
 
-    const [followUnfollowUser, { isLoading: isFollowLoading }] =
-        useFollowUnfollowUserMutation();
+    const [followUnfollowUser, { isLoading: isFollowLoading }] = useFollowUnfollowUserMutation();
 
     const [likeUnlikePost] = useLikeUnlikePostMutation();
     const [addComment] = useAddCommentMutation();
@@ -214,10 +210,7 @@ export default function ProfileScreen() {
         }
     };
 
-    const handleCreatePost = async (
-        content: string,
-        imageUri: string | null
-    ) => {
+    const handleCreatePost = async (content: string, imageUri: string | null) => {
         try {
             let base64Image = null;
 
@@ -266,10 +259,7 @@ export default function ProfileScreen() {
     if ((isOwnProfile ? isLoadingOwn : isLoading) || !displayProfile) {
         return (
             <View style={styles.loadingContainer}>
-                <ActivityIndicator
-                    size='large'
-                    color='#2563eb'
-                />
+                <ActivityIndicator size="large" color="#2563eb" />
                 <Text style={styles.loadingText}>Loading profile...</Text>
             </View>
         );
@@ -279,44 +269,34 @@ export default function ProfileScreen() {
     if (error) {
         return (
             <View style={styles.errorContainer}>
-                <Ionicons
-                    name='person-circle-outline'
-                    size={64}
-                    color='#9ca3af'
-                />
+                <Ionicons name="person-circle-outline" size={64} color="#9ca3af" />
                 <Text style={styles.errorTitle}>Profile Not Found</Text>
-                <Text style={styles.errorText}>
-                    Unable to load your profile. Please try again.
-                </Text>
+                <Text style={styles.errorText}>Unable to load your profile. Please try again.</Text>
             </View>
         );
     }
 
     const isFollowing = displayProfile.followers.some(
-        (follower: { _id: string; }) => follower._id === userInfo?._id
+        (follower: { _id: string }) => follower._id === userInfo?._id,
     );
 
     return (
         <>
-            <StatusBar
-                barStyle='light-content'
-                backgroundColor='#3b82f6'
-            />
+            <StatusBar barStyle="light-content" backgroundColor="#3b82f6" />
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={styles.keyboardAvoidingView}
-                keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}>
+                keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+            >
                 <View style={styles.container}>
                     <ScrollView
                         showsVerticalScrollIndicator={false}
                         style={styles.scrollView}
-                        keyboardShouldPersistTaps='handled'
+                        keyboardShouldPersistTaps="handled"
                         refreshControl={
-                            <RefreshControl
-                                refreshing={isLoading}
-                                onRefresh={onRefresh}
-                            />
-                        }>
+                            <RefreshControl refreshing={isLoading} onRefresh={onRefresh} />
+                        }
+                    >
                         {/* Profile Header with Cover Photo */}
                         <ProfileHeader
                             user={displayProfile}
@@ -327,9 +307,7 @@ export default function ProfileScreen() {
                             onShowFollowers={() => setShowFollowersModal(true)}
                             onShowFollowing={() => setShowFollowingModal(true)}
                             onBackPress={
-                                viewingUsername
-                                    ? () => setViewingUsername(null)
-                                    : undefined
+                                viewingUsername ? () => setViewingUsername(null) : undefined
                             }
                         />
 
@@ -337,19 +315,12 @@ export default function ProfileScreen() {
                         <View style={styles.postsSection}>
                             {isPostsLoading ? (
                                 <View style={styles.loadingPostsContainer}>
-                                    <ActivityIndicator
-                                        size='small'
-                                        color='#2563eb'
-                                    />
-                                    <Text style={styles.loadingPostsText}>
-                                        Loading posts...
-                                    </Text>
+                                    <ActivityIndicator size="small" color="#2563eb" />
+                                    <Text style={styles.loadingPostsText}>Loading posts...</Text>
                                 </View>
                             ) : postsError ? (
                                 <View style={styles.errorPostsContainer}>
-                                    <Text style={styles.errorPostsText}>
-                                        Failed to load posts
-                                    </Text>
+                                    <Text style={styles.errorPostsText}>Failed to load posts</Text>
                                 </View>
                             ) : userPosts && userPosts.length > 0 ? (
                                 <View>
@@ -367,9 +338,7 @@ export default function ProfileScreen() {
                                 </View>
                             ) : (
                                 <View style={styles.emptyPostsContainer}>
-                                    <Text style={styles.emptyPostsText}>
-                                        No posts yet
-                                    </Text>
+                                    <Text style={styles.emptyPostsText}>No posts yet</Text>
                                 </View>
                             )}
                         </View>
@@ -379,9 +348,9 @@ export default function ProfileScreen() {
                     <FollowersModal
                         isOpen={showFollowersModal}
                         onClose={() => setShowFollowersModal(false)}
-                        type='followers'
+                        type="followers"
                         users={displayProfile?.followers || []}
-                        title='Followers'
+                        title="Followers"
                         onUserPress={handleUserPress}
                     />
 
@@ -389,9 +358,9 @@ export default function ProfileScreen() {
                     <FollowersModal
                         isOpen={showFollowingModal}
                         onClose={() => setShowFollowingModal(false)}
-                        type='following'
+                        type="following"
                         users={displayProfile?.following || []}
-                        title='Following'
+                        title="Following"
                         onUserPress={handleUserPress}
                     />
 
@@ -407,12 +376,9 @@ export default function ProfileScreen() {
                     {isOwnProfile && (
                         <TouchableOpacity
                             onPress={() => setShowCreatePostModal(true)}
-                            style={styles.fab}>
-                            <Ionicons
-                                name='add'
-                                size={32}
-                                color='#fff'
-                            />
+                            style={styles.fab}
+                        >
+                            <Ionicons name="add" size={32} color="#fff" />
                         </TouchableOpacity>
                     )}
                 </View>

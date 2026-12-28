@@ -2,7 +2,15 @@
 import React, { useState } from 'react';
 
 // React Native
-import { View, Text, Image, TouchableOpacity, TextInput, Alert, useColorScheme } from 'react-native';
+import {
+    View,
+    Text,
+    Image,
+    TouchableOpacity,
+    TextInput,
+    Alert,
+    useColorScheme,
+} from 'react-native';
 
 // Expo
 import { Ionicons } from '@expo/vector-icons';
@@ -37,7 +45,7 @@ export const PostCard: React.FC<PostCardProps> = ({
     const styles = postCardStyles(isDark);
 
     const isLiked = post.likes?.some(
-        (like: any) => like._id === currentUserId || like === currentUserId
+        (like: any) => like._id === currentUserId || like === currentUserId,
     );
     const isPostOwner = post.user?._id === currentUserId || post.user === currentUserId;
 
@@ -53,33 +61,25 @@ export const PostCard: React.FC<PostCardProps> = ({
     };
 
     const handleDeleteComment = (commentId: string) => {
-        Alert.alert(
-            'Delete Comment',
-            'Are you sure you want to delete this comment?',
-            [
-                { text: 'Cancel', style: 'cancel' },
-                {
-                    text: 'Delete',
-                    style: 'destructive',
-                    onPress: () => onDeleteComment(post._id, commentId),
-                },
-            ]
-        );
+        Alert.alert('Delete Comment', 'Are you sure you want to delete this comment?', [
+            { text: 'Cancel', style: 'cancel' },
+            {
+                text: 'Delete',
+                style: 'destructive',
+                onPress: () => onDeleteComment(post._id, commentId),
+            },
+        ]);
     };
 
     const handleDeletePost = () => {
-        Alert.alert(
-            'Delete Post',
-            'Are you sure you want to delete this post?',
-            [
-                { text: 'Cancel', style: 'cancel' },
-                {
-                    text: 'Delete',
-                    style: 'destructive',
-                    onPress: () => onDelete(post._id),
-                },
-            ]
-        );
+        Alert.alert('Delete Post', 'Are you sure you want to delete this post?', [
+            { text: 'Cancel', style: 'cancel' },
+            {
+                text: 'Delete',
+                style: 'destructive',
+                onPress: () => onDelete(post._id),
+            },
+        ]);
     };
 
     return (
@@ -87,12 +87,8 @@ export const PostCard: React.FC<PostCardProps> = ({
             {/* Post Header with User Info and Delete */}
             <View style={styles.postHeader}>
                 <View style={styles.postHeaderLeft}>
-                    <Text style={styles.postUsername}>
-                        {post.user?.username || 'Unknown'}
-                    </Text>
-                    <Text style={styles.postTime}>
-                        • {formatRelativeTime(post.createdAt)}
-                    </Text>
+                    <Text style={styles.postUsername}>{post.user?.username || 'Unknown'}</Text>
+                    <Text style={styles.postTime}>• {formatRelativeTime(post.createdAt)}</Text>
                 </View>
                 {isPostOwner && (
                     <TouchableOpacity onPress={handleDeletePost} style={styles.deleteButton}>
@@ -122,10 +118,11 @@ export const PostCard: React.FC<PostCardProps> = ({
             {/* Action Buttons */}
             <View style={styles.postActions}>
                 <TouchableOpacity
-    onPress={() => onLike(post._id)}
-    accessibilityRole="button"
-    accessibilityLabel={isLiked ? 'Unlike post' : 'Like post'}
-    style={styles.likeButton}>
+                    onPress={() => onLike(post._id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={isLiked ? 'Unlike post' : 'Like post'}
+                    style={styles.likeButton}
+                >
                     <Ionicons
                         name={isLiked ? 'heart' : 'heart-outline'}
                         size={22}
@@ -136,7 +133,8 @@ export const PostCard: React.FC<PostCardProps> = ({
 
                 <TouchableOpacity
                     onPress={() => setShowCommentInput(!showCommentInput)}
-                    style={styles.commentButton}>
+                    style={styles.commentButton}
+                >
                     <Ionicons name="chatbubble-outline" size={20} color="#6b7280" />
                     <Text style={styles.commentCount}>{post.comments?.length || 0}</Text>
                 </TouchableOpacity>
@@ -178,7 +176,8 @@ export const PostCard: React.FC<PostCardProps> = ({
                                             {isOwnComment && (
                                                 <TouchableOpacity
                                                     onPress={() => handleDeleteComment(comment._id)}
-                                                    style={styles.deleteCommentButton}>
+                                                    style={styles.deleteCommentButton}
+                                                >
                                                     <Ionicons
                                                         name="trash-outline"
                                                         size={16}

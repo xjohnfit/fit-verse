@@ -11,11 +11,7 @@ const createStyles = (isDark: boolean, isMyMessage: boolean) =>
             borderRadius: 16,
             paddingHorizontal: 14,
             paddingVertical: 10,
-            backgroundColor: isMyMessage
-                ? '#06b6d4'
-                : isDark
-                  ? '#1f2937'
-                  : '#FFFFFF',
+            backgroundColor: isMyMessage ? '#06b6d4' : isDark ? '#1f2937' : '#FFFFFF',
             shadowColor: '#000',
             shadowOffset: { width: 0, height: 1 },
             shadowOpacity: 0.1,

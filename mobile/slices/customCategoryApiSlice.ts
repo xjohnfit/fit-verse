@@ -42,10 +42,7 @@ export const customCategoryApiSlice = apiSlice.injectEndpoints({
             }),
             providesTags: ['CustomCategory'],
         }),
-        addCustomCategory: builder.mutation<
-            AddCustomCategoryResponse,
-            AddCustomCategoryRequest
-        >({
+        addCustomCategory: builder.mutation<AddCustomCategoryResponse, AddCustomCategoryRequest>({
             query: (data) => ({
                 url: `${BASE_URL}/custom-categories/add`,
                 method: 'POST',
@@ -54,10 +51,7 @@ export const customCategoryApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['CustomCategory'],
         }),
-        deleteCustomCategory: builder.mutation<
-            DeleteCustomCategoryResponse,
-            string
-        >({
+        deleteCustomCategory: builder.mutation<DeleteCustomCategoryResponse, string>({
             query: (categoryId) => ({
                 url: `${BASE_URL}/custom-categories/delete/${categoryId}`,
                 method: 'DELETE',

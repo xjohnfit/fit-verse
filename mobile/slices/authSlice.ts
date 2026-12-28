@@ -45,5 +45,4 @@ const authSlice = createSlice({
 });
 
 export default authSlice.reducer;
-export const { setCredentials, clearCredentials, restoreCredentials } =
-    authSlice.actions;
+export const { setCredentials, clearCredentials, restoreCredentials } = authSlice.actions;

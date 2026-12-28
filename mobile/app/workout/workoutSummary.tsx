@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-    View,
-    Text,
-    ScrollView,
-    TouchableOpacity,
-    useColorScheme,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, useColorScheme } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -58,25 +52,22 @@ const WorkoutSummary = () => {
     // Calculate workout stats
     const totalSets = workoutData.exercises.reduce(
         (sum: number, ex: any) => sum + ex.sets.length,
-        0
+        0,
     );
     const completedSets = workoutData.exercises.reduce(
         (sum: number, ex: any) => sum + ex.sets.filter((s: any) => s.completed).length,
-        0
+        0,
     );
     const totalReps = workoutData.exercises.reduce(
         (sum: number, ex: any) =>
             sum + ex.sets.reduce((reps: number, set: any) => reps + (set.reps || 0), 0),
-        0
+        0,
     );
     const totalVolume = workoutData.exercises.reduce(
         (sum: number, ex: any) =>
             sum +
-            ex.sets.reduce(
-                (vol: number, set: any) => vol + (set.weight || 0) * (set.reps || 0),
-                0
-            ),
-        0
+            ex.sets.reduce((vol: number, set: any) => vol + (set.weight || 0) * (set.reps || 0), 0),
+        0,
     );
 
     return (
@@ -129,9 +120,15 @@ const WorkoutSummary = () => {
                                     style={styles.statCardGradient}
                                 >
                                     <View style={styles.statIconContainer}>
-                                        <Ionicons name="barbell-outline" size={24} color="#10b981" />
+                                        <Ionicons
+                                            name="barbell-outline"
+                                            size={24}
+                                            color="#10b981"
+                                        />
                                     </View>
-                                    <Text style={styles.statValue}>{workoutData.exercises.length}</Text>
+                                    <Text style={styles.statValue}>
+                                        {workoutData.exercises.length}
+                                    </Text>
                                     <Text style={styles.statLabel}>Exercises</Text>
                                 </LinearGradient>
                             </View>
@@ -142,9 +139,15 @@ const WorkoutSummary = () => {
                                     style={styles.statCardGradient}
                                 >
                                     <View style={styles.statIconContainer}>
-                                        <Ionicons name="checkmark-circle-outline" size={24} color="#f59e0b" />
+                                        <Ionicons
+                                            name="checkmark-circle-outline"
+                                            size={24}
+                                            color="#f59e0b"
+                                        />
                                     </View>
-                                    <Text style={styles.statValue}>{completedSets}/{totalSets}</Text>
+                                    <Text style={styles.statValue}>
+                                        {completedSets}/{totalSets}
+                                    </Text>
                                     <Text style={styles.statLabel}>Sets</Text>
                                 </LinearGradient>
                             </View>
@@ -155,7 +158,11 @@ const WorkoutSummary = () => {
                                     style={styles.statCardGradient}
                                 >
                                     <View style={styles.statIconContainer}>
-                                        <Ionicons name="refresh-outline" size={24} color="#ef4444" />
+                                        <Ionicons
+                                            name="refresh-outline"
+                                            size={24}
+                                            color="#ef4444"
+                                        />
                                     </View>
                                     <Text style={styles.statValue}>{totalReps}</Text>
                                     <Text style={styles.statLabel}>Total Reps</Text>
@@ -168,9 +175,15 @@ const WorkoutSummary = () => {
                                     style={styles.statCardGradient}
                                 >
                                     <View style={styles.statIconContainer}>
-                                        <Ionicons name="analytics-outline" size={24} color="#8b5cf6" />
+                                        <Ionicons
+                                            name="analytics-outline"
+                                            size={24}
+                                            color="#8b5cf6"
+                                        />
                                     </View>
-                                    <Text style={styles.statValue}>{totalVolume.toLocaleString()}</Text>
+                                    <Text style={styles.statValue}>
+                                        {totalVolume.toLocaleString()}
+                                    </Text>
                                     <Text style={styles.statLabel}>Volume ({weightUnit})</Text>
                                 </LinearGradient>
                             </View>
@@ -184,19 +197,25 @@ const WorkoutSummary = () => {
                             const exerciseSets = exercise.sets.filter((s: any) => s.completed);
                             const exerciseReps = exerciseSets.reduce(
                                 (sum: number, set: any) => sum + (set.reps || 0),
-                                0
+                                0,
                             );
                             const exerciseVolume = exerciseSets.reduce(
-                                (sum: number, set: any) => sum + (set.weight || 0) * (set.reps || 0),
-                                0
+                                (sum: number, set: any) =>
+                                    sum + (set.weight || 0) * (set.reps || 0),
+                                0,
                             );
 
                             return (
-                                <View key={exercise.exerciseId || index} style={styles.exerciseCard}>
+                                <View
+                                    key={exercise.exerciseId || index}
+                                    style={styles.exerciseCard}
+                                >
                                     <View style={styles.exerciseHeader}>
                                         <View style={styles.exerciseHeaderLeft}>
                                             <View style={styles.exerciseNumber}>
-                                                <Text style={styles.exerciseNumberText}>{index + 1}</Text>
+                                                <Text style={styles.exerciseNumberText}>
+                                                    {index + 1}
+                                                </Text>
                                             </View>
                                             <View style={styles.exerciseHeaderText}>
                                                 <Text style={styles.exerciseName}>
@@ -204,13 +223,17 @@ const WorkoutSummary = () => {
                                                 </Text>
                                                 <View style={styles.exerciseStats}>
                                                     <Text style={styles.exerciseStatText}>
-                                                        {exerciseSets.length} sets • {exerciseReps} reps
+                                                        {exerciseSets.length} sets • {exerciseReps}{' '}
+                                                        reps
                                                     </Text>
                                                     {exerciseVolume > 0 && (
                                                         <>
-                                                            <Text style={styles.exerciseStatDot}>•</Text>
+                                                            <Text style={styles.exerciseStatDot}>
+                                                                •
+                                                            </Text>
                                                             <Text style={styles.exerciseStatText}>
-                                                                {exerciseVolume.toLocaleString()} {weightUnit}
+                                                                {exerciseVolume.toLocaleString()}{' '}
+                                                                {weightUnit}
                                                             </Text>
                                                         </>
                                                     )}
@@ -222,12 +245,32 @@ const WorkoutSummary = () => {
                                     {/* Sets Table */}
                                     <View style={styles.setsTable}>
                                         <View style={styles.tableHeader}>
-                                            <Text style={[styles.tableHeaderText, styles.setColumn]}>Set</Text>
-                                            <Text style={[styles.tableHeaderText, styles.weightColumn]}>
+                                            <Text
+                                                style={[styles.tableHeaderText, styles.setColumn]}
+                                            >
+                                                Set
+                                            </Text>
+                                            <Text
+                                                style={[
+                                                    styles.tableHeaderText,
+                                                    styles.weightColumn,
+                                                ]}
+                                            >
                                                 Weight ({weightUnit})
                                             </Text>
-                                            <Text style={[styles.tableHeaderText, styles.repsColumn]}>Reps</Text>
-                                            <Text style={[styles.tableHeaderText, styles.statusColumn]}>✓</Text>
+                                            <Text
+                                                style={[styles.tableHeaderText, styles.repsColumn]}
+                                            >
+                                                Reps
+                                            </Text>
+                                            <Text
+                                                style={[
+                                                    styles.tableHeaderText,
+                                                    styles.statusColumn,
+                                                ]}
+                                            >
+                                                ✓
+                                            </Text>
                                         </View>
                                         {exercise.sets.map((set: any) => (
                                             <View
@@ -237,20 +280,45 @@ const WorkoutSummary = () => {
                                                     !set.completed && styles.tableRowIncomplete,
                                                 ]}
                                             >
-                                                <Text style={[styles.tableCellText, styles.setColumn]}>
+                                                <Text
+                                                    style={[styles.tableCellText, styles.setColumn]}
+                                                >
                                                     {set.setNumber}
                                                 </Text>
-                                                <Text style={[styles.tableCellText, styles.weightColumn]}>
+                                                <Text
+                                                    style={[
+                                                        styles.tableCellText,
+                                                        styles.weightColumn,
+                                                    ]}
+                                                >
                                                     {set.weight || 0}
                                                 </Text>
-                                                <Text style={[styles.tableCellText, styles.repsColumn]}>
+                                                <Text
+                                                    style={[
+                                                        styles.tableCellText,
+                                                        styles.repsColumn,
+                                                    ]}
+                                                >
                                                     {set.reps || 0}
                                                 </Text>
-                                                <View style={[styles.statusColumn, { alignItems: 'center' }]}>
+                                                <View
+                                                    style={[
+                                                        styles.statusColumn,
+                                                        { alignItems: 'center' },
+                                                    ]}
+                                                >
                                                     {set.completed ? (
-                                                        <Ionicons name="checkmark-circle" size={20} color="#10b981" />
+                                                        <Ionicons
+                                                            name="checkmark-circle"
+                                                            size={20}
+                                                            color="#10b981"
+                                                        />
                                                     ) : (
-                                                        <Ionicons name="close-circle" size={20} color="#94a3b8" />
+                                                        <Ionicons
+                                                            name="close-circle"
+                                                            size={20}
+                                                            color="#94a3b8"
+                                                        />
                                                     )}
                                                 </View>
                                             </View>
@@ -286,4 +354,3 @@ const WorkoutSummary = () => {
 };
 
 export default WorkoutSummary;
-

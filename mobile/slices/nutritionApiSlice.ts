@@ -49,10 +49,7 @@ interface AddNutritionEntryResponse {
 
 export const nutritionApiSlice = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
-        getDailyNutrition: builder.query<
-            GetDailyNutritionResponse,
-            string | void
-        >({
+        getDailyNutrition: builder.query<GetDailyNutritionResponse, string | void>({
             query: (date) => ({
                 url: `${BASE_URL}/nutrition${date ? `?date=${date}` : ''}`,
                 method: 'GET',
@@ -60,10 +57,7 @@ export const nutritionApiSlice = apiSlice.injectEndpoints({
             }),
             providesTags: ['Nutrition'],
         }),
-        addNutritionEntry: builder.mutation<
-            AddNutritionEntryResponse,
-            AddNutritionEntryRequest
-        >({
+        addNutritionEntry: builder.mutation<AddNutritionEntryResponse, AddNutritionEntryRequest>({
             query: (data) => ({
                 url: `${BASE_URL}/nutrition/add`,
                 method: 'POST',
@@ -72,10 +66,7 @@ export const nutritionApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['Nutrition'],
         }),
-        deleteNutritionEntry: builder.mutation<
-            { success: boolean; message: string },
-            string
-        >({
+        deleteNutritionEntry: builder.mutation<{ success: boolean; message: string }, string>({
             query: (entryId) => ({
                 url: `${BASE_URL}/nutrition/delete/${entryId}`,
                 method: 'DELETE',

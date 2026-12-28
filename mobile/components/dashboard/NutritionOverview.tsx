@@ -19,14 +19,18 @@ interface NutritionOverviewProps {
     };
 }
 
-const NutritionOverview: React.FC<NutritionOverviewProps> = ({ nutritionTotals, nutritionGoals }) => {
+const NutritionOverview: React.FC<NutritionOverviewProps> = ({
+    nutritionTotals,
+    nutritionGoals,
+}) => {
     const colorScheme = useColorScheme();
     const isDark = colorScheme === 'dark';
     const styles = NutritionOverviewStyles;
 
-    const calorieProgress = nutritionGoals.calories > 0
-        ? Math.min((nutritionTotals.calories / nutritionGoals.calories) * 100, 100)
-        : 0;
+    const calorieProgress =
+        nutritionGoals.calories > 0
+            ? Math.min((nutritionTotals.calories / nutritionGoals.calories) * 100, 100)
+            : 0;
 
     return (
         <View style={styles.section}>
@@ -46,13 +50,19 @@ const NutritionOverview: React.FC<NutritionOverviewProps> = ({ nutritionTotals, 
                 <View style={styles.calorieContainer}>
                     <View style={styles.calorieHeader}>
                         <View style={styles.calorieLabelContainer}>
-                            <Ionicons name="flame" size={18} color="#FFFFFF" style={styles.flameIcon} />
-                            <Text style={styles.calorieLabel}>
-                                Calories
-                            </Text>
+                            <Ionicons
+                                name="flame"
+                                size={18}
+                                color="#FFFFFF"
+                                style={styles.flameIcon}
+                            />
+                            <Text style={styles.calorieLabel}>Calories</Text>
                         </View>
                         <Text style={styles.calorieValue}>
-                            {nutritionTotals.calories.toFixed(0)} <Text style={styles.calorieGoal}>/ {nutritionGoals.calories || 2000}</Text>
+                            {nutritionTotals.calories.toFixed(0)}{' '}
+                            <Text style={styles.calorieGoal}>
+                                / {nutritionGoals.calories || 2000}
+                            </Text>
                         </Text>
                     </View>
                     <View style={styles.progressBarContainer}>
@@ -63,26 +73,35 @@ const NutritionOverview: React.FC<NutritionOverviewProps> = ({ nutritionTotals, 
                 {/* Macros */}
                 <View style={styles.macrosContainer}>
                     <View style={styles.macroItem}>
-                        <Ionicons name="fitness" size={16} color="rgba(255,255,255,0.9)" style={styles.macroIcon} />
-                        <Text style={styles.macroValue}>
-                            {nutritionTotals.protein.toFixed(0)}g
-                        </Text>
+                        <Ionicons
+                            name="fitness"
+                            size={16}
+                            color="rgba(255,255,255,0.9)"
+                            style={styles.macroIcon}
+                        />
+                        <Text style={styles.macroValue}>{nutritionTotals.protein.toFixed(0)}g</Text>
                         <Text style={styles.macroLabel}>Protein</Text>
                         <Text style={styles.macroGoal}>/ {nutritionGoals.protein || 150}g</Text>
                     </View>
                     <View style={styles.macroItem}>
-                        <Ionicons name="flash" size={16} color="rgba(255,255,255,0.9)" style={styles.macroIcon} />
-                        <Text style={styles.macroValue}>
-                            {nutritionTotals.carbs.toFixed(0)}g
-                        </Text>
+                        <Ionicons
+                            name="flash"
+                            size={16}
+                            color="rgba(255,255,255,0.9)"
+                            style={styles.macroIcon}
+                        />
+                        <Text style={styles.macroValue}>{nutritionTotals.carbs.toFixed(0)}g</Text>
                         <Text style={styles.macroLabel}>Carbs</Text>
                         <Text style={styles.macroGoal}>/ {nutritionGoals.carbs || 200}g</Text>
                     </View>
                     <View style={styles.macroItem}>
-                        <Ionicons name="water" size={16} color="rgba(255,255,255,0.9)" style={styles.macroIcon} />
-                        <Text style={styles.macroValue}>
-                            {nutritionTotals.fats.toFixed(0)}g
-                        </Text>
+                        <Ionicons
+                            name="water"
+                            size={16}
+                            color="rgba(255,255,255,0.9)"
+                            style={styles.macroIcon}
+                        />
+                        <Text style={styles.macroValue}>{nutritionTotals.fats.toFixed(0)}g</Text>
                         <Text style={styles.macroLabel}>Fats</Text>
                         <Text style={styles.macroGoal}>/ {nutritionGoals.fats || 65}g</Text>
                     </View>

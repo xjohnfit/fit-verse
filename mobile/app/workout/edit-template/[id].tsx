@@ -16,7 +16,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 import { useGetExercisesQuery } from '@/slices/exerciseApiSlice';
-import { useGetTemplateByIdQuery, useUpdateTemplateMutation, useDeleteTemplateMutation } from '@/slices/workoutTemplateApiSlice';
+import {
+    useGetTemplateByIdQuery,
+    useUpdateTemplateMutation,
+    useDeleteTemplateMutation,
+} from '@/slices/workoutTemplateApiSlice';
 import { useGetTemplateFoldersQuery } from '@/slices/workoutTemplateFolderApiSlice';
 import type { WorkoutTemplateExercise, WorkoutTemplateSet } from '@/slices/workoutTemplateApiSlice';
 import { ExercisePickerModal } from '@/components/workout';
@@ -29,7 +33,11 @@ const EditTemplateScreen = () => {
     const templateId = params.id as string;
 
     // API hooks
-    const { data: templateResponse, isLoading: templateLoading, error: templateError } = useGetTemplateByIdQuery(templateId);
+    const {
+        data: templateResponse,
+        isLoading: templateLoading,
+        error: templateError,
+    } = useGetTemplateByIdQuery(templateId);
     const { data: exercises, isLoading: exercisesLoading } = useGetExercisesQuery();
     const { data: foldersResponse } = useGetTemplateFoldersQuery();
     const [updateTemplate, { isLoading: isUpdating }] = useUpdateTemplateMutation();
@@ -59,7 +67,7 @@ const EditTemplateScreen = () => {
                         ...set,
                         targetWeight: set.targetWeight ?? 0,
                     })),
-                }))
+                })),
             );
         }
     }, [template]);
@@ -73,7 +81,13 @@ const EditTemplateScreen = () => {
     }, [templateError]);
 
     // Handlers
-    const handleAddExercise = (exercise: { id: string; name: string; description: string; category: string; image: string; }) => {
+    const handleAddExercise = (exercise: {
+        id: string;
+        name: string;
+        description: string;
+        category: string;
+        image: string;
+    }) => {
         const newExercise: WorkoutTemplateExercise = {
             exerciseId: exercise.id,
             exerciseName: exercise.name,
@@ -97,7 +111,9 @@ const EditTemplateScreen = () => {
                 text: 'Remove',
                 style: 'destructive',
                 onPress: () => {
-                    setTemplateExercises(templateExercises.filter((ex) => ex.exerciseId !== exerciseId));
+                    setTemplateExercises(
+                        templateExercises.filter((ex) => ex.exerciseId !== exerciseId),
+                    );
                 },
             },
         ]);
@@ -110,11 +126,14 @@ const EditTemplateScreen = () => {
                     const newSetNumber = ex.sets.length + 1;
                     return {
                         ...ex,
-                        sets: [...ex.sets, { setNumber: newSetNumber, targetReps: 10, targetWeight: 0, notes: '' }],
+                        sets: [
+                            ...ex.sets,
+                            { setNumber: newSetNumber, targetReps: 10, targetWeight: 0, notes: '' },
+                        ],
                     };
                 }
                 return ex;
-            })
+            }),
         );
     };
 
@@ -124,11 +143,13 @@ const EditTemplateScreen = () => {
                 if (ex.exerciseId === exerciseId && ex.sets.length > 1) {
                     return {
                         ...ex,
-                        sets: ex.sets.filter((s) => s.setNumber !== setNumber).map((s, idx) => ({ ...s, setNumber: idx + 1 })),
+                        sets: ex.sets
+                            .filter((s) => s.setNumber !== setNumber)
+                            .map((s, idx) => ({ ...s, setNumber: idx + 1 })),
                     };
                 }
                 return ex;
-            })
+            }),
         );
     };
 
@@ -136,18 +157,20 @@ const EditTemplateScreen = () => {
         exerciseId: string,
         setNumber: number,
         field: keyof WorkoutTemplateSet,
-        value: any
+        value: any,
     ) => {
         setTemplateExercises(
             templateExercises.map((ex) => {
                 if (ex.exerciseId === exerciseId) {
                     return {
                         ...ex,
-                        sets: ex.sets.map((s) => (s.setNumber === setNumber ? { ...s, [field]: value } : s)),
+                        sets: ex.sets.map((s) =>
+                            s.setNumber === setNumber ? { ...s, [field]: value } : s,
+                        ),
                     };
                 }
                 return ex;
-            })
+            }),
         );
     };
 
@@ -174,7 +197,10 @@ const EditTemplateScreen = () => {
 
             router.back();
         } catch (error: any) {
-            Toast.show({ type: 'error', text1: error?.data?.message || 'Failed to update template' });
+            Toast.show({
+                type: 'error',
+                text1: error?.data?.message || 'Failed to update template',
+            });
         }
     };
 
@@ -192,11 +218,14 @@ const EditTemplateScreen = () => {
                             await deleteTemplate(templateId).unwrap();
                             router.back();
                         } catch (error: any) {
-                            Toast.show({ type: 'error', text1: error?.data?.message || 'Failed to delete template' });
+                            Toast.show({
+                                type: 'error',
+                                text1: error?.data?.message || 'Failed to delete template',
+                            });
                         }
                     },
                 },
-            ]
+            ],
         );
     };
 
@@ -206,12 +235,32 @@ const EditTemplateScreen = () => {
     if (templateLoading) {
         return (
             <View style={{ flex: 1, backgroundColor: isDark ? '#111827' : '#F9FAFB' }}>
-                <LinearGradient colors={['#9333ea', '#7e22ce']} style={{ paddingTop: insets.top + 12, paddingBottom: 16 }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20 }}>
-                        <TouchableOpacity onPress={() => router.back()} style={{ padding: 8, marginLeft: -8 }}>
+                <LinearGradient
+                    colors={['#9333ea', '#7e22ce']}
+                    style={{ paddingTop: insets.top + 12, paddingBottom: 16 }}
+                >
+                    <View
+                        style={{
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            paddingHorizontal: 20,
+                        }}
+                    >
+                        <TouchableOpacity
+                            onPress={() => router.back()}
+                            style={{ padding: 8, marginLeft: -8 }}
+                        >
                             <Ionicons name="arrow-back" size={24} color="#fff" />
                         </TouchableOpacity>
-                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#fff', flex: 1, textAlign: 'center' }}>
+                        <Text
+                            style={{
+                                fontSize: 20,
+                                fontWeight: 'bold',
+                                color: '#fff',
+                                flex: 1,
+                                textAlign: 'center',
+                            }}
+                        >
                             Edit Template
                         </Text>
                         <View style={{ width: 40 }} />
@@ -219,7 +268,15 @@ const EditTemplateScreen = () => {
                 </LinearGradient>
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
                     <ActivityIndicator size="large" color="#9333ea" />
-                    <Text style={{ marginTop: 16, fontSize: 16, color: isDark ? '#9CA3AF' : '#6B7280' }}>Loading template...</Text>
+                    <Text
+                        style={{
+                            marginTop: 16,
+                            fontSize: 16,
+                            color: isDark ? '#9CA3AF' : '#6B7280',
+                        }}
+                    >
+                        Loading template...
+                    </Text>
                 </View>
             </View>
         );
@@ -228,12 +285,26 @@ const EditTemplateScreen = () => {
     return (
         <View style={{ flex: 1, backgroundColor: isDark ? '#111827' : '#F9FAFB' }}>
             {/* Header */}
-            <LinearGradient colors={['#9333ea', '#7e22ce']} style={{ paddingTop: insets.top + 12, paddingBottom: 16 }}>
+            <LinearGradient
+                colors={['#9333ea', '#7e22ce']}
+                style={{ paddingTop: insets.top + 12, paddingBottom: 16 }}
+            >
                 <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20 }}>
-                    <TouchableOpacity onPress={() => router.back()} style={{ padding: 8, marginLeft: -8 }}>
+                    <TouchableOpacity
+                        onPress={() => router.back()}
+                        style={{ padding: 8, marginLeft: -8 }}
+                    >
                         <Ionicons name="arrow-back" size={24} color="#fff" />
                     </TouchableOpacity>
-                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#fff', flex: 1, textAlign: 'center' }}>
+                    <Text
+                        style={{
+                            fontSize: 20,
+                            fontWeight: 'bold',
+                            color: '#fff',
+                            flex: 1,
+                            textAlign: 'center',
+                        }}
+                    >
                         Edit Template
                     </Text>
                     <TouchableOpacity
@@ -266,13 +337,27 @@ const EditTemplateScreen = () => {
                         elevation: 3,
                     }}
                 >
-                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: isDark ? '#FFFFFF' : '#111827', marginBottom: 16 }}>
+                    <Text
+                        style={{
+                            fontSize: 18,
+                            fontWeight: 'bold',
+                            color: isDark ? '#FFFFFF' : '#111827',
+                            marginBottom: 16,
+                        }}
+                    >
                         Template Details
                     </Text>
 
                     {/* Template Name */}
                     <View style={{ marginBottom: 16 }}>
-                        <Text style={{ fontSize: 14, fontWeight: '600', color: isDark ? '#D1D5DB' : '#6B7280', marginBottom: 8 }}>
+                        <Text
+                            style={{
+                                fontSize: 14,
+                                fontWeight: '600',
+                                color: isDark ? '#D1D5DB' : '#6B7280',
+                                marginBottom: 8,
+                            }}
+                        >
                             Name *
                         </Text>
                         <TextInput
@@ -295,7 +380,14 @@ const EditTemplateScreen = () => {
 
                     {/* Description */}
                     <View style={{ marginBottom: 16 }}>
-                        <Text style={{ fontSize: 14, fontWeight: '600', color: isDark ? '#D1D5DB' : '#6B7280', marginBottom: 8 }}>
+                        <Text
+                            style={{
+                                fontSize: 14,
+                                fontWeight: '600',
+                                color: isDark ? '#D1D5DB' : '#6B7280',
+                                marginBottom: 8,
+                            }}
+                        >
                             Description (Optional)
                         </Text>
                         <TextInput
@@ -322,7 +414,14 @@ const EditTemplateScreen = () => {
 
                     {/* Folder Selection */}
                     <View>
-                        <Text style={{ fontSize: 14, fontWeight: '600', color: isDark ? '#D1D5DB' : '#6B7280', marginBottom: 8 }}>
+                        <Text
+                            style={{
+                                fontSize: 14,
+                                fontWeight: '600',
+                                color: isDark ? '#D1D5DB' : '#6B7280',
+                                marginBottom: 8,
+                            }}
+                        >
                             Folder (Optional)
                         </Text>
                         <TouchableOpacity
@@ -339,17 +438,47 @@ const EditTemplateScreen = () => {
                                 justifyContent: 'space-between',
                             }}
                         >
-                            <Text style={{ fontSize: 16, color: selectedFolder ? (isDark ? '#FFFFFF' : '#111827') : (isDark ? '#6B7280' : '#9CA3AF') }}>
+                            <Text
+                                style={{
+                                    fontSize: 16,
+                                    color: selectedFolder
+                                        ? isDark
+                                            ? '#FFFFFF'
+                                            : '#111827'
+                                        : isDark
+                                          ? '#6B7280'
+                                          : '#9CA3AF',
+                                }}
+                            >
                                 {selectedFolder ? selectedFolder.name : 'Select a folder'}
                             </Text>
-                            <Ionicons name="chevron-down" size={20} color={isDark ? '#9CA3AF' : '#6B7280'} />
+                            <Ionicons
+                                name="chevron-down"
+                                size={20}
+                                color={isDark ? '#9CA3AF' : '#6B7280'}
+                            />
                         </TouchableOpacity>
                     </View>
                 </View>
 
                 {/* Exercises Section */}
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: isDark ? '#FFFFFF' : '#111827' }}>Exercises</Text>
+                <View
+                    style={{
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        marginBottom: 16,
+                    }}
+                >
+                    <Text
+                        style={{
+                            fontSize: 18,
+                            fontWeight: 'bold',
+                            color: isDark ? '#FFFFFF' : '#111827',
+                        }}
+                    >
+                        Exercises
+                    </Text>
                     <TouchableOpacity
                         onPress={() => setShowExerciseSearch(true)}
                         style={{
@@ -362,13 +491,30 @@ const EditTemplateScreen = () => {
                         }}
                     >
                         <Ionicons name="add" size={20} color="#FFFFFF" />
-                        <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '600', marginLeft: 6 }}>Add Exercise</Text>
+                        <Text
+                            style={{
+                                color: '#FFFFFF',
+                                fontSize: 14,
+                                fontWeight: '600',
+                                marginLeft: 6,
+                            }}
+                        >
+                            Add Exercise
+                        </Text>
                     </TouchableOpacity>
                 </View>
 
                 {/* Exercise List */}
                 {templateExercises.length === 0 ? (
-                    <View style={{ alignItems: 'center', paddingVertical: 40, backgroundColor: isDark ? '#1F2937' : '#FFFFFF', borderRadius: 16, marginBottom: 16 }}>
+                    <View
+                        style={{
+                            alignItems: 'center',
+                            paddingVertical: 40,
+                            backgroundColor: isDark ? '#1F2937' : '#FFFFFF',
+                            borderRadius: 16,
+                            marginBottom: 16,
+                        }}
+                    >
                         <View
                             style={{
                                 width: 64,
@@ -380,12 +526,29 @@ const EditTemplateScreen = () => {
                                 marginBottom: 16,
                             }}
                         >
-                            <Ionicons name="barbell-outline" size={32} color={isDark ? '#6B7280' : '#9CA3AF'} />
+                            <Ionicons
+                                name="barbell-outline"
+                                size={32}
+                                color={isDark ? '#6B7280' : '#9CA3AF'}
+                            />
                         </View>
-                        <Text style={{ fontSize: 16, fontWeight: '600', color: isDark ? '#D1D5DB' : '#6B7280', marginBottom: 8 }}>
+                        <Text
+                            style={{
+                                fontSize: 16,
+                                fontWeight: '600',
+                                color: isDark ? '#D1D5DB' : '#6B7280',
+                                marginBottom: 8,
+                            }}
+                        >
                             No exercises yet
                         </Text>
-                        <Text style={{ fontSize: 14, color: isDark ? '#9CA3AF' : '#9CA3AF', textAlign: 'center' }}>
+                        <Text
+                            style={{
+                                fontSize: 14,
+                                color: isDark ? '#9CA3AF' : '#9CA3AF',
+                                textAlign: 'center',
+                            }}
+                        >
                             Add exercises to build your workout template
                         </Text>
                     </View>
@@ -403,13 +566,33 @@ const EditTemplateScreen = () => {
                                 }}
                             >
                                 {/* Exercise Header */}
-                                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                                <View
+                                    style={{
+                                        flexDirection: 'row',
+                                        justifyContent: 'space-between',
+                                        alignItems: 'center',
+                                        marginBottom: 12,
+                                    }}
+                                >
                                     <View style={{ flex: 1 }}>
-                                        <Text style={{ fontSize: 16, fontWeight: 'bold', color: isDark ? '#FFFFFF' : '#111827', marginBottom: 4 }}>
+                                        <Text
+                                            style={{
+                                                fontSize: 16,
+                                                fontWeight: 'bold',
+                                                color: isDark ? '#FFFFFF' : '#111827',
+                                                marginBottom: 4,
+                                            }}
+                                        >
                                             {index + 1}. {exercise.exerciseName}
                                         </Text>
-                                        <Text style={{ fontSize: 12, color: isDark ? '#9CA3AF' : '#6B7280' }}>
-                                            {exercise.sets.length} {exercise.sets.length === 1 ? 'set' : 'sets'}
+                                        <Text
+                                            style={{
+                                                fontSize: 12,
+                                                color: isDark ? '#9CA3AF' : '#6B7280',
+                                            }}
+                                        >
+                                            {exercise.sets.length}{' '}
+                                            {exercise.sets.length === 1 ? 'set' : 'sets'}
                                         </Text>
                                     </View>
                                     <TouchableOpacity
@@ -441,18 +624,48 @@ const EditTemplateScreen = () => {
                                                 padding: 10,
                                             }}
                                         >
-                                            <Text style={{ fontSize: 14, fontWeight: '600', color: isDark ? '#9CA3AF' : '#6B7280', width: 50 }}>
+                                            <Text
+                                                style={{
+                                                    fontSize: 14,
+                                                    fontWeight: '600',
+                                                    color: isDark ? '#9CA3AF' : '#6B7280',
+                                                    width: 50,
+                                                }}
+                                            >
                                                 Set {set.setNumber}
                                             </Text>
-                                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 }}>
-                                                <Text style={{ fontSize: 13, color: isDark ? '#9CA3AF' : '#6B7280' }}>Reps:</Text>
+                                            <View
+                                                style={{
+                                                    flexDirection: 'row',
+                                                    alignItems: 'center',
+                                                    gap: 6,
+                                                    flex: 1,
+                                                }}
+                                            >
+                                                <Text
+                                                    style={{
+                                                        fontSize: 13,
+                                                        color: isDark ? '#9CA3AF' : '#6B7280',
+                                                    }}
+                                                >
+                                                    Reps:
+                                                </Text>
                                                 <TextInput
                                                     value={set.targetReps.toString()}
-                                                    onChangeText={(text) => handleUpdateSet(exercise.exerciseId, set.setNumber, 'targetReps', Number(text) || 0)}
+                                                    onChangeText={(text) =>
+                                                        handleUpdateSet(
+                                                            exercise.exerciseId,
+                                                            set.setNumber,
+                                                            'targetReps',
+                                                            Number(text) || 0,
+                                                        )
+                                                    }
                                                     keyboardType="numeric"
                                                     style={{
                                                         flex: 1,
-                                                        backgroundColor: isDark ? '#374151' : '#F3F4F6',
+                                                        backgroundColor: isDark
+                                                            ? '#374151'
+                                                            : '#F3F4F6',
                                                         borderRadius: 6,
                                                         paddingHorizontal: 8,
                                                         paddingVertical: 6,
@@ -465,10 +678,19 @@ const EditTemplateScreen = () => {
 
                                             {exercise.sets.length > 1 && (
                                                 <TouchableOpacity
-                                                    onPress={() => handleRemoveSet(exercise.exerciseId, set.setNumber)}
+                                                    onPress={() =>
+                                                        handleRemoveSet(
+                                                            exercise.exerciseId,
+                                                            set.setNumber,
+                                                        )
+                                                    }
                                                     style={{ padding: 4 }}
                                                 >
-                                                    <Ionicons name="close-circle" size={20} color="#EF4444" />
+                                                    <Ionicons
+                                                        name="close-circle"
+                                                        size={20}
+                                                        color="#EF4444"
+                                                    />
                                                 </TouchableOpacity>
                                             )}
                                         </View>
@@ -490,7 +712,16 @@ const EditTemplateScreen = () => {
                                     }}
                                 >
                                     <Ionicons name="add" size={18} color="#9333ea" />
-                                    <Text style={{ color: '#9333ea', fontSize: 14, fontWeight: '600', marginLeft: 6 }}>Add Set</Text>
+                                    <Text
+                                        style={{
+                                            color: '#9333ea',
+                                            fontSize: 14,
+                                            fontWeight: '600',
+                                            marginLeft: 6,
+                                        }}
+                                    >
+                                        Add Set
+                                    </Text>
                                 </TouchableOpacity>
                             </View>
                         ))}
@@ -509,14 +740,29 @@ const EditTemplateScreen = () => {
                             alignItems: 'center',
                         }}
                     >
-                        <Text style={{ color: isDark ? '#FFFFFF' : '#111827', fontSize: 16, fontWeight: '600' }}>Cancel</Text>
+                        <Text
+                            style={{
+                                color: isDark ? '#FFFFFF' : '#111827',
+                                fontSize: 16,
+                                fontWeight: '600',
+                            }}
+                        >
+                            Cancel
+                        </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                         onPress={handleUpdateTemplate}
-                        disabled={isUpdating || !templateName.trim() || templateExercises.length === 0}
+                        disabled={
+                            isUpdating || !templateName.trim() || templateExercises.length === 0
+                        }
                         style={{
                             flex: 1,
-                            backgroundColor: isUpdating || !templateName.trim() || templateExercises.length === 0 ? (isDark ? '#4B5563' : '#D1D5DB') : '#10B981',
+                            backgroundColor:
+                                isUpdating || !templateName.trim() || templateExercises.length === 0
+                                    ? isDark
+                                        ? '#4B5563'
+                                        : '#D1D5DB'
+                                    : '#10B981',
                             borderRadius: 12,
                             paddingVertical: 16,
                             alignItems: 'center',
@@ -525,7 +771,9 @@ const EditTemplateScreen = () => {
                         {isUpdating ? (
                             <ActivityIndicator color="#FFFFFF" />
                         ) : (
-                            <Text style={{ color: '#FFFFFF', fontSize: 16, fontWeight: '600' }}>Update Template</Text>
+                            <Text style={{ color: '#FFFFFF', fontSize: 16, fontWeight: '600' }}>
+                                Update Template
+                            </Text>
                         )}
                     </TouchableOpacity>
                 </View>
@@ -541,9 +789,32 @@ const EditTemplateScreen = () => {
 
             {/* Folder Picker Modal */}
             <Modal visible={showFolderPicker} animationType="fade" transparent>
-                <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 20 }}>
-                    <View style={{ backgroundColor: isDark ? '#1F2937' : '#FFFFFF', borderRadius: 20, padding: 24, width: '100%', maxWidth: 400 }}>
-                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: isDark ? '#FFFFFF' : '#111827', marginBottom: 16 }}>
+                <View
+                    style={{
+                        flex: 1,
+                        backgroundColor: 'rgba(0,0,0,0.5)',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        paddingHorizontal: 20,
+                    }}
+                >
+                    <View
+                        style={{
+                            backgroundColor: isDark ? '#1F2937' : '#FFFFFF',
+                            borderRadius: 20,
+                            padding: 24,
+                            width: '100%',
+                            maxWidth: 400,
+                        }}
+                    >
+                        <Text
+                            style={{
+                                fontSize: 20,
+                                fontWeight: 'bold',
+                                color: isDark ? '#FFFFFF' : '#111827',
+                                marginBottom: 16,
+                            }}
+                        >
                             Select Folder
                         </Text>
                         <ScrollView style={{ maxHeight: 300 }}>
@@ -556,10 +827,18 @@ const EditTemplateScreen = () => {
                                     padding: 14,
                                     borderRadius: 10,
                                     marginBottom: 8,
-                                    backgroundColor: !selectedFolderId ? (isDark ? '#374151' : '#F3F4F6') : 'transparent',
+                                    backgroundColor: !selectedFolderId
+                                        ? isDark
+                                            ? '#374151'
+                                            : '#F3F4F6'
+                                        : 'transparent',
                                 }}
                             >
-                                <Text style={{ fontSize: 16, color: isDark ? '#FFFFFF' : '#111827' }}>No Folder</Text>
+                                <Text
+                                    style={{ fontSize: 16, color: isDark ? '#FFFFFF' : '#111827' }}
+                                >
+                                    No Folder
+                                </Text>
                             </TouchableOpacity>
                             {folders.map((folder) => (
                                 <TouchableOpacity
@@ -572,21 +851,55 @@ const EditTemplateScreen = () => {
                                         padding: 14,
                                         borderRadius: 10,
                                         marginBottom: 8,
-                                        backgroundColor: selectedFolderId === folder._id ? (isDark ? '#374151' : '#F3F4F6') : 'transparent',
+                                        backgroundColor:
+                                            selectedFolderId === folder._id
+                                                ? isDark
+                                                    ? '#374151'
+                                                    : '#F3F4F6'
+                                                : 'transparent',
                                         flexDirection: 'row',
                                         alignItems: 'center',
                                     }}
                                 >
-                                    <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: folder.color, marginRight: 12 }} />
-                                    <Text style={{ fontSize: 16, color: isDark ? '#FFFFFF' : '#111827' }}>{folder.name}</Text>
+                                    <View
+                                        style={{
+                                            width: 12,
+                                            height: 12,
+                                            borderRadius: 6,
+                                            backgroundColor: folder.color,
+                                            marginRight: 12,
+                                        }}
+                                    />
+                                    <Text
+                                        style={{
+                                            fontSize: 16,
+                                            color: isDark ? '#FFFFFF' : '#111827',
+                                        }}
+                                    >
+                                        {folder.name}
+                                    </Text>
                                 </TouchableOpacity>
                             ))}
                         </ScrollView>
                         <TouchableOpacity
                             onPress={() => setShowFolderPicker(false)}
-                            style={{ marginTop: 16, backgroundColor: isDark ? '#374151' : '#E5E7EB', borderRadius: 12, paddingVertical: 14, alignItems: 'center' }}
+                            style={{
+                                marginTop: 16,
+                                backgroundColor: isDark ? '#374151' : '#E5E7EB',
+                                borderRadius: 12,
+                                paddingVertical: 14,
+                                alignItems: 'center',
+                            }}
                         >
-                            <Text style={{ color: isDark ? '#FFFFFF' : '#111827', fontSize: 16, fontWeight: '600' }}>Cancel</Text>
+                            <Text
+                                style={{
+                                    color: isDark ? '#FFFFFF' : '#111827',
+                                    fontSize: 16,
+                                    fontWeight: '600',
+                                }}
+                            >
+                                Cancel
+                            </Text>
                         </TouchableOpacity>
                     </View>
                 </View>

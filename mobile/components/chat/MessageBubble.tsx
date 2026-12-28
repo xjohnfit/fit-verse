@@ -81,7 +81,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isMyMessage }) =
                         }
                     },
                 },
-            ]
+            ],
         );
     };
 
@@ -93,11 +93,12 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isMyMessage }) =
         return (
             <View style={styles.templateContainer}>
                 <LinearGradient
-                    colors={isMyMessage
-                        ? ['#7c3aed', '#6d28d9']
-                        : isDark
-                            ? ['#374151', '#1f2937']
-                            : ['#f3e8ff', '#ede9fe']
+                    colors={
+                        isMyMessage
+                            ? ['#7c3aed', '#6d28d9']
+                            : isDark
+                              ? ['#374151', '#1f2937']
+                              : ['#f3e8ff', '#ede9fe']
                     }
                     style={styles.templateGradient}
                 >
@@ -110,17 +111,31 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isMyMessage }) =
                             />
                         </View>
                         <View style={styles.templateInfo}>
-                            <Text style={[
-                                styles.templateTitle,
-                                { color: isMyMessage ? '#fff' : isDark ? '#f9fafb' : '#111827' }
-                            ]}>
+                            <Text
+                                style={[
+                                    styles.templateTitle,
+                                    {
+                                        color: isMyMessage
+                                            ? '#fff'
+                                            : isDark
+                                              ? '#f9fafb'
+                                              : '#111827',
+                                    },
+                                ]}
+                            >
                                 {message.templateData.name}
                             </Text>
                             {message.templateData.description && (
                                 <Text
                                     style={[
                                         styles.templateDescription,
-                                        { color: isMyMessage ? 'rgba(255,255,255,0.9)' : isDark ? '#d1d5db' : '#6b7280' }
+                                        {
+                                            color: isMyMessage
+                                                ? 'rgba(255,255,255,0.9)'
+                                                : isDark
+                                                  ? '#d1d5db'
+                                                  : '#6b7280',
+                                        },
                                     ]}
                                     numberOfLines={2}
                                 >
@@ -131,12 +146,26 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isMyMessage }) =
                                 <Ionicons
                                     name="barbell-outline"
                                     size={14}
-                                    color={isMyMessage ? 'rgba(255,255,255,0.8)' : isDark ? '#9ca3af' : '#6b7280'}
+                                    color={
+                                        isMyMessage
+                                            ? 'rgba(255,255,255,0.8)'
+                                            : isDark
+                                              ? '#9ca3af'
+                                              : '#6b7280'
+                                    }
                                 />
-                                <Text style={[
-                                    styles.templateStatsText,
-                                    { color: isMyMessage ? 'rgba(255,255,255,0.8)' : isDark ? '#9ca3af' : '#6b7280' }
-                                ]}>
+                                <Text
+                                    style={[
+                                        styles.templateStatsText,
+                                        {
+                                            color: isMyMessage
+                                                ? 'rgba(255,255,255,0.8)'
+                                                : isDark
+                                                  ? '#9ca3af'
+                                                  : '#6b7280',
+                                        },
+                                    ]}
+                                >
                                     {exerciseCount} {exerciseCount === 1 ? 'exercise' : 'exercises'}
                                 </Text>
                             </View>
@@ -172,9 +201,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isMyMessage }) =
                                 styles.timestamp,
                                 styles.templateTimestamp,
                                 {
-                                    color: isMyMessage
-                                        ? 'rgba(255,255,255,0.8)'
-                                        : '#9ca3af',
+                                    color: isMyMessage ? 'rgba(255,255,255,0.8)' : '#9ca3af',
                                 },
                             ]}
                         >
@@ -196,7 +223,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isMyMessage }) =
                 {
                     opacity,
                     transform: [{ translateY }],
-                }
+                },
             ]}
         >
             {message.messageType === 'template' ? (
@@ -214,11 +241,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isMyMessage }) =
                         style={[
                             styles.text,
                             {
-                                color: isMyMessage
-                                    ? '#fff'
-                                    : isDark
-                                        ? '#f9fafb'
-                                        : '#1f2937',
+                                color: isMyMessage ? '#fff' : isDark ? '#f9fafb' : '#1f2937',
                             },
                         ]}
                     >
@@ -229,9 +252,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isMyMessage }) =
                             style={[
                                 styles.timestamp,
                                 {
-                                    color: isMyMessage
-                                        ? 'rgba(255,255,255,0.8)'
-                                        : '#9ca3af',
+                                    color: isMyMessage ? 'rgba(255,255,255,0.8)' : '#9ca3af',
                                 },
                             ]}
                         >
@@ -248,4 +269,3 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isMyMessage }) =
 };
 
 export default MessageBubble;
-

@@ -73,12 +73,7 @@ export const EditFolderDialog: React.FC<EditFolderDialogProps> = ({ visible, onC
     if (!folder) return null;
 
     return (
-        <Modal
-            visible={visible}
-            animationType="fade"
-            transparent={true}
-            onRequestClose={onClose}
-        >
+        <Modal visible={visible} animationType="fade" transparent={true} onRequestClose={onClose}>
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={styles.overlay}
@@ -141,12 +136,16 @@ export const EditFolderDialog: React.FC<EditFolderDialogProps> = ({ visible, onC
                                                     styles.colorOption,
                                                     { backgroundColor: colorValue },
                                                     selectedColor === colorValue &&
-                                                    styles.colorOptionSelected,
+                                                        styles.colorOptionSelected,
                                                 ]}
                                                 activeOpacity={0.7}
                                             >
                                                 {selectedColor === colorValue && (
-                                                    <Ionicons name="checkmark" size={24} color="#fff" />
+                                                    <Ionicons
+                                                        name="checkmark"
+                                                        size={24}
+                                                        color="#fff"
+                                                    />
                                                 )}
                                             </TouchableOpacity>
                                         );

@@ -101,10 +101,7 @@ export const workoutTemplateApiSlice = apiSlice.injectEndpoints({
             }),
             providesTags: ['WorkoutTemplate'],
         }),
-        createTemplate: builder.mutation<
-            CreateTemplateResponse,
-            CreateTemplateRequest
-        >({
+        createTemplate: builder.mutation<CreateTemplateResponse, CreateTemplateRequest>({
             query: (data) => ({
                 url: `${BASE_URL}/workout-templates`,
                 method: 'POST',
@@ -113,10 +110,7 @@ export const workoutTemplateApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['WorkoutTemplate'],
         }),
-        updateTemplate: builder.mutation<
-            UpdateTemplateResponse,
-            UpdateTemplateRequest
-        >({
+        updateTemplate: builder.mutation<UpdateTemplateResponse, UpdateTemplateRequest>({
             query: ({ id, ...data }) => ({
                 url: `${BASE_URL}/workout-templates/${id}`,
                 method: 'PUT',
@@ -133,10 +127,7 @@ export const workoutTemplateApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['WorkoutTemplate'],
         }),
-        moveTemplate: builder.mutation<
-            MoveTemplateResponse,
-            MoveTemplateRequest
-        >({
+        moveTemplate: builder.mutation<MoveTemplateResponse, MoveTemplateRequest>({
             query: ({ id, folderId }) => ({
                 url: `${BASE_URL}/workout-templates/${id}/move`,
                 method: 'PUT',

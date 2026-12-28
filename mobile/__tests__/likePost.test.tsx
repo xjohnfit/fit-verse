@@ -23,7 +23,7 @@ describe('liking a post', () => {
             'GET /users/profile': { body: { ...testUser, followers: [], following: [] } },
             'GET /posts/user/testuser': { body: [post] },
             'GET /notifications': { body: [] },
-                        'POST /posts/like/post-1': { body: { message: 'Post liked', post } },
+            'POST /posts/like/post-1': { body: { message: 'Post liked', post } },
         };
         const calls = mockApi(routes);
         await renderWithStore(<ProfileScreen />, signedIn);
@@ -36,7 +36,7 @@ describe('liking a post', () => {
         await userEvent.setup().press(likeButton);
 
         await waitFor(() =>
-            expect(screen.getByRole('button', { name: 'Unlike post' })).toHaveTextContent('1')
+            expect(screen.getByRole('button', { name: 'Unlike post' })).toHaveTextContent('1'),
         );
         expect(calls.filter((call) => call.route === 'POST /posts/like/post-1')).toHaveLength(1);
     });

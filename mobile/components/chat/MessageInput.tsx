@@ -1,5 +1,12 @@
 import React, { useMemo } from 'react';
-import { View, TextInput, TouchableOpacity, Image, ActivityIndicator, useColorScheme } from 'react-native';
+import {
+    View,
+    TextInput,
+    TouchableOpacity,
+    Image,
+    ActivityIndicator,
+    useColorScheme,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import createStyles from '@/styles/chat/MessageInputStyles';
@@ -87,7 +94,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
                     <TouchableOpacity
                         onPress={onSend}
                         accessibilityRole="button"
-accessibilityLabel="Send message"
+                        accessibilityLabel="Send message"
                         disabled={isDisabled}
                         style={[
                             styles.sendButton,

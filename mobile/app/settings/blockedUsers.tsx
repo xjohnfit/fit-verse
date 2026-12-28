@@ -37,29 +37,25 @@ const BlockedUsersScreen = () => {
     const blockedUsers = data?.blockedUsers || [];
 
     const handleUnblock = (userId: string, username: string) => {
-        Alert.alert(
-            'Unblock User',
-            `Are you sure you want to unblock @${username}?`,
-            [
-                { text: 'Cancel', style: 'cancel' },
-                {
-                    text: 'Unblock',
-                    style: 'default',
-                    onPress: async () => {
-                        try {
-                            await unblockUser(userId).unwrap();
-                            Alert.alert('Success', `You have unblocked @${username}`);
-                            refetch();
-                        } catch (error: any) {
-                            Alert.alert('Error', error.data?.message || 'Failed to unblock user');
-                        }
-                    },
+        Alert.alert('Unblock User', `Are you sure you want to unblock @${username}?`, [
+            { text: 'Cancel', style: 'cancel' },
+            {
+                text: 'Unblock',
+                style: 'default',
+                onPress: async () => {
+                    try {
+                        await unblockUser(userId).unwrap();
+                        Alert.alert('Success', `You have unblocked @${username}`);
+                        refetch();
+                    } catch (error: any) {
+                        Alert.alert('Error', error.data?.message || 'Failed to unblock user');
+                    }
                 },
-            ]
-        );
+            },
+        ]);
     };
 
-    const renderBlockedUser = ({ item }: { item: BlockedUser; }) => (
+    const renderBlockedUser = ({ item }: { item: BlockedUser }) => (
         <View style={styles.userCard}>
             <View style={styles.userInfo}>
                 {item.photo ? (
@@ -91,8 +87,8 @@ const BlockedUsersScreen = () => {
             <Ionicons name="people-outline" size={64} color={isDark ? '#666' : '#ccc'} />
             <Text style={styles.emptyTitle}>No Blocked Users</Text>
             <Text style={styles.emptyText}>
-                You haven&apos;t blocked anyone yet. Blocked users won&apos;t be able to see your posts or interact
-                with you.
+                You haven&apos;t blocked anyone yet. Blocked users won&apos;t be able to see your
+                posts or interact with you.
             </Text>
         </View>
     );
@@ -124,7 +120,8 @@ const BlockedUsersScreen = () => {
                         <View style={styles.textContainer}>
                             <Text style={styles.title}>Blocked Users</Text>
                             <Text style={styles.subtitle}>
-                                {blockedUsers.length} {blockedUsers.length === 1 ? 'user' : 'users'} blocked
+                                {blockedUsers.length} {blockedUsers.length === 1 ? 'user' : 'users'}{' '}
+                                blocked
                             </Text>
                         </View>
                     </View>

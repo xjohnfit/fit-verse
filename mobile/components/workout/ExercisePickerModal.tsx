@@ -37,7 +37,8 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
     const [searchTerm, setSearchTerm] = useState('');
     const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
 
-    const { data: exercisesByCategory, isLoading: exercisesLoading } = useGetExercisesByCategoryQuery();
+    const { data: exercisesByCategory, isLoading: exercisesLoading } =
+        useGetExercisesByCategoryQuery();
 
     const toggleCategory = (category: string) => {
         setExpandedCategories((prev) => {
@@ -64,7 +65,7 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
             const matchingExercises = exercises.filter(
                 (exercise) =>
                     exercise.name.toLowerCase().includes(searchLower) ||
-                    category.toLowerCase().includes(searchLower)
+                    category.toLowerCase().includes(searchLower),
             );
 
             if (matchingExercises.length > 0) {
@@ -77,7 +78,7 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
 
     const totalFilteredExercises = Object.values(filteredExercisesByCategory).reduce(
         (total, exercises) => total + exercises.length,
-        0
+        0,
     );
 
     const handleExercisePress = (exercise: Exercise, isAdded: boolean) => {
@@ -91,7 +92,9 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
 
     return (
         <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-            <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' }}>
+            <View
+                style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' }}
+            >
                 <View
                     style={{
                         backgroundColor: isDark ? '#1F2937' : '#FFFFFF',
@@ -142,12 +145,17 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                                             marginTop: 2,
                                         }}
                                     >
-                                        {totalFilteredExercises} {totalFilteredExercises === 1 ? 'exercise' : 'exercises'}
+                                        {totalFilteredExercises}{' '}
+                                        {totalFilteredExercises === 1 ? 'exercise' : 'exercises'}
                                     </Text>
                                 )}
                             </View>
                             <TouchableOpacity onPress={onClose} style={{ padding: 4 }}>
-                                <Ionicons name="close" size={24} color={isDark ? '#FFFFFF' : '#111827'} />
+                                <Ionicons
+                                    name="close"
+                                    size={24}
+                                    color={isDark ? '#FFFFFF' : '#111827'}
+                                />
                             </TouchableOpacity>
                         </View>
 
@@ -162,7 +170,11 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                                 marginBottom: 16,
                             }}
                         >
-                            <Ionicons name="search" size={20} color={isDark ? '#9CA3AF' : '#6B7280'} />
+                            <Ionicons
+                                name="search"
+                                size={20}
+                                color={isDark ? '#9CA3AF' : '#6B7280'}
+                            />
                             <TextInput
                                 value={searchTerm}
                                 onChangeText={setSearchTerm}
@@ -178,7 +190,11 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                             />
                             {searchTerm.length > 0 && (
                                 <TouchableOpacity onPress={() => setSearchTerm('')}>
-                                    <Ionicons name="close-circle" size={20} color={isDark ? '#9CA3AF' : '#6B7280'} />
+                                    <Ionicons
+                                        name="close-circle"
+                                        size={20}
+                                        color={isDark ? '#9CA3AF' : '#6B7280'}
+                                    />
                                 </TouchableOpacity>
                             )}
                         </View>
@@ -206,162 +222,227 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                             </View>
                         ) : totalFilteredExercises > 0 ? (
                             <View style={{ gap: 12, paddingBottom: 20 }}>
-                                {Object.entries(filteredExercisesByCategory).map(([category, exercises]) => {
-                                    const isExpanded = expandedCategories.has(category);
+                                {Object.entries(filteredExercisesByCategory).map(
+                                    ([category, exercises]) => {
+                                        const isExpanded = expandedCategories.has(category);
 
-                                    return (
-                                        <View key={category}>
-                                            {/* Category Header */}
-                                            <TouchableOpacity
-                                                style={{
-                                                    flexDirection: 'row',
-                                                    alignItems: 'center',
-                                                    backgroundColor: isDark ? '#374151' : '#F9FAFB',
-                                                    paddingVertical: 12,
-                                                    paddingHorizontal: 16,
-                                                    borderRadius: 12,
-                                                    gap: 10,
-                                                }}
-                                                onPress={() => toggleCategory(category)}
-                                                activeOpacity={0.7}
-                                            >
-                                                <Ionicons
-                                                    name={isExpanded ? 'chevron-down' : 'chevron-forward'}
-                                                    size={20}
-                                                    color={isDark ? '#FFFFFF' : '#7E22CE'}
-                                                />
-                                                <View
+                                        return (
+                                            <View key={category}>
+                                                {/* Category Header */}
+                                                <TouchableOpacity
                                                     style={{
-                                                        width: 32,
-                                                        height: 32,
-                                                        borderRadius: 16,
-                                                        backgroundColor: isDark ? '#4B5563' : '#E5E7EB',
+                                                        flexDirection: 'row',
                                                         alignItems: 'center',
-                                                        justifyContent: 'center',
-                                                    }}
-                                                >
-                                                    <Ionicons name="fitness" size={18} color="#9333ea" />
-                                                </View>
-                                                <Text
-                                                    style={{
-                                                        flex: 1,
-                                                        fontSize: 16,
-                                                        fontWeight: '600',
-                                                        color: isDark ? '#FFFFFF' : '#111827',
-                                                    }}
-                                                >
-                                                    {category}
-                                                </Text>
-                                                <View
-                                                    style={{
-                                                        backgroundColor: isDark ? '#4B5563' : '#E5E7EB',
-                                                        paddingHorizontal: 10,
-                                                        paddingVertical: 4,
+                                                        backgroundColor: isDark
+                                                            ? '#374151'
+                                                            : '#F9FAFB',
+                                                        paddingVertical: 12,
+                                                        paddingHorizontal: 16,
                                                         borderRadius: 12,
+                                                        gap: 10,
                                                     }}
+                                                    onPress={() => toggleCategory(category)}
+                                                    activeOpacity={0.7}
                                                 >
-                                                    <Text
+                                                    <Ionicons
+                                                        name={
+                                                            isExpanded
+                                                                ? 'chevron-down'
+                                                                : 'chevron-forward'
+                                                        }
+                                                        size={20}
+                                                        color={isDark ? '#FFFFFF' : '#7E22CE'}
+                                                    />
+                                                    <View
                                                         style={{
-                                                            fontSize: 13,
-                                                            fontWeight: '600',
-                                                            color: isDark ? '#FFFFFF' : '#374151',
+                                                            width: 32,
+                                                            height: 32,
+                                                            borderRadius: 16,
+                                                            backgroundColor: isDark
+                                                                ? '#4B5563'
+                                                                : '#E5E7EB',
+                                                            alignItems: 'center',
+                                                            justifyContent: 'center',
                                                         }}
                                                     >
-                                                        {exercises.length}
+                                                        <Ionicons
+                                                            name="fitness"
+                                                            size={18}
+                                                            color="#9333ea"
+                                                        />
+                                                    </View>
+                                                    <Text
+                                                        style={{
+                                                            flex: 1,
+                                                            fontSize: 16,
+                                                            fontWeight: '600',
+                                                            color: isDark ? '#FFFFFF' : '#111827',
+                                                        }}
+                                                    >
+                                                        {category}
                                                     </Text>
-                                                </View>
-                                            </TouchableOpacity>
+                                                    <View
+                                                        style={{
+                                                            backgroundColor: isDark
+                                                                ? '#4B5563'
+                                                                : '#E5E7EB',
+                                                            paddingHorizontal: 10,
+                                                            paddingVertical: 4,
+                                                            borderRadius: 12,
+                                                        }}
+                                                    >
+                                                        <Text
+                                                            style={{
+                                                                fontSize: 13,
+                                                                fontWeight: '600',
+                                                                color: isDark
+                                                                    ? '#FFFFFF'
+                                                                    : '#374151',
+                                                            }}
+                                                        >
+                                                            {exercises.length}
+                                                        </Text>
+                                                    </View>
+                                                </TouchableOpacity>
 
-                                            {/* Category Exercises */}
-                                            {isExpanded && (
-                                                <View style={{ gap: 8, marginTop: 8, marginLeft: 8 }}>
-                                                    {exercises.map((exercise) => {
-                                                        const isAdded = addedExerciseIds.includes(exercise.id);
-                                                        return (
-                                                            <TouchableOpacity
-                                                                key={exercise.id}
-                                                                onPress={() => handleExercisePress(exercise, isAdded)}
-                                                                style={{
-                                                                    backgroundColor: isDark ? '#111827' : '#F9FAFB',
-                                                                    borderRadius: 12,
-                                                                    padding: 14,
-                                                                    flexDirection: 'row',
-                                                                    alignItems: 'center',
-                                                                    borderWidth: 1,
-                                                                    borderColor: isAdded ? '#10B981' : (isDark ? '#374151' : '#E5E7EB'),
-                                                                }}
-                                                            >
-                                                                {/* Exercise Image */}
-                                                                {exercise.image ? (
-                                                                    <Image
-                                                                        source={{ uri: exercise.image }}
-                                                                        style={{
-                                                                            width: 40,
-                                                                            height: 40,
-                                                                            borderRadius: 8,
-                                                                            marginRight: 12,
-                                                                        }}
-                                                                    />
-                                                                ) : (
-                                                                    <View
-                                                                        style={{
-                                                                            width: 40,
-                                                                            height: 40,
-                                                                            borderRadius: 8,
-                                                                            backgroundColor: isDark ? '#374151' : '#E5E7EB',
-                                                                            alignItems: 'center',
-                                                                            justifyContent: 'center',
-                                                                            marginRight: 12,
-                                                                        }}
-                                                                    >
-                                                                        <Ionicons
-                                                                            name="barbell-outline"
-                                                                            size={20}
-                                                                            color={isDark ? '#9CA3AF' : '#6B7280'}
+                                                {/* Category Exercises */}
+                                                {isExpanded && (
+                                                    <View
+                                                        style={{
+                                                            gap: 8,
+                                                            marginTop: 8,
+                                                            marginLeft: 8,
+                                                        }}
+                                                    >
+                                                        {exercises.map((exercise) => {
+                                                            const isAdded =
+                                                                addedExerciseIds.includes(
+                                                                    exercise.id,
+                                                                );
+                                                            return (
+                                                                <TouchableOpacity
+                                                                    key={exercise.id}
+                                                                    onPress={() =>
+                                                                        handleExercisePress(
+                                                                            exercise,
+                                                                            isAdded,
+                                                                        )
+                                                                    }
+                                                                    style={{
+                                                                        backgroundColor: isDark
+                                                                            ? '#111827'
+                                                                            : '#F9FAFB',
+                                                                        borderRadius: 12,
+                                                                        padding: 14,
+                                                                        flexDirection: 'row',
+                                                                        alignItems: 'center',
+                                                                        borderWidth: 1,
+                                                                        borderColor: isAdded
+                                                                            ? '#10B981'
+                                                                            : isDark
+                                                                              ? '#374151'
+                                                                              : '#E5E7EB',
+                                                                    }}
+                                                                >
+                                                                    {/* Exercise Image */}
+                                                                    {exercise.image ? (
+                                                                        <Image
+                                                                            source={{
+                                                                                uri: exercise.image,
+                                                                            }}
+                                                                            style={{
+                                                                                width: 40,
+                                                                                height: 40,
+                                                                                borderRadius: 8,
+                                                                                marginRight: 12,
+                                                                            }}
                                                                         />
+                                                                    ) : (
+                                                                        <View
+                                                                            style={{
+                                                                                width: 40,
+                                                                                height: 40,
+                                                                                borderRadius: 8,
+                                                                                backgroundColor:
+                                                                                    isDark
+                                                                                        ? '#374151'
+                                                                                        : '#E5E7EB',
+                                                                                alignItems:
+                                                                                    'center',
+                                                                                justifyContent:
+                                                                                    'center',
+                                                                                marginRight: 12,
+                                                                            }}
+                                                                        >
+                                                                            <Ionicons
+                                                                                name="barbell-outline"
+                                                                                size={20}
+                                                                                color={
+                                                                                    isDark
+                                                                                        ? '#9CA3AF'
+                                                                                        : '#6B7280'
+                                                                                }
+                                                                            />
+                                                                        </View>
+                                                                    )}
+
+                                                                    {/* Exercise Info */}
+                                                                    <View style={{ flex: 1 }}>
+                                                                        <Text
+                                                                            style={{
+                                                                                fontSize: 16,
+                                                                                fontWeight: '600',
+                                                                                color: isDark
+                                                                                    ? '#FFFFFF'
+                                                                                    : '#111827',
+                                                                                marginBottom: 2,
+                                                                            }}
+                                                                        >
+                                                                            {exercise.name}
+                                                                        </Text>
+                                                                        <Text
+                                                                            style={{
+                                                                                fontSize: 13,
+                                                                                color: isDark
+                                                                                    ? '#9CA3AF'
+                                                                                    : '#6B7280',
+                                                                            }}
+                                                                        >
+                                                                            {category}
+                                                                        </Text>
                                                                     </View>
-                                                                )}
 
-                                                                {/* Exercise Info */}
-                                                                <View style={{ flex: 1 }}>
-                                                                    <Text
-                                                                        style={{
-                                                                            fontSize: 16,
-                                                                            fontWeight: '600',
-                                                                            color: isDark ? '#FFFFFF' : '#111827',
-                                                                            marginBottom: 2,
-                                                                        }}
-                                                                    >
-                                                                        {exercise.name}
-                                                                    </Text>
-                                                                    <Text
-                                                                        style={{
-                                                                            fontSize: 13,
-                                                                            color: isDark ? '#9CA3AF' : '#6B7280',
-                                                                        }}
-                                                                    >
-                                                                        {category}
-                                                                    </Text>
-                                                                </View>
-
-                                                                {/* Status Icon */}
-                                                                {isAdded ? (
-                                                                    <Ionicons name="checkmark-circle" size={24} color="#10B981" />
-                                                                ) : (
-                                                                    <Ionicons name="add-circle-outline" size={24} color="#9333ea" />
-                                                                )}
-                                                            </TouchableOpacity>
-                                                        );
-                                                    })}
-                                                </View>
-                                            )}
-                                        </View>
-                                    );
-                                })}
+                                                                    {/* Status Icon */}
+                                                                    {isAdded ? (
+                                                                        <Ionicons
+                                                                            name="checkmark-circle"
+                                                                            size={24}
+                                                                            color="#10B981"
+                                                                        />
+                                                                    ) : (
+                                                                        <Ionicons
+                                                                            name="add-circle-outline"
+                                                                            size={24}
+                                                                            color="#9333ea"
+                                                                        />
+                                                                    )}
+                                                                </TouchableOpacity>
+                                                            );
+                                                        })}
+                                                    </View>
+                                                )}
+                                            </View>
+                                        );
+                                    },
+                                )}
                             </View>
                         ) : (
                             <View style={{ alignItems: 'center', paddingVertical: 40 }}>
-                                <Ionicons name="search" size={48} color={isDark ? '#4B5563' : '#D1D5DB'} />
+                                <Ionicons
+                                    name="search"
+                                    size={48}
+                                    color={isDark ? '#4B5563' : '#D1D5DB'}
+                                />
                                 <Text
                                     style={{
                                         fontSize: 16,
@@ -369,7 +450,9 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                                         marginTop: 12,
                                     }}
                                 >
-                                    {searchTerm ? 'No exercises found' : 'Start typing to search exercises'}
+                                    {searchTerm
+                                        ? 'No exercises found'
+                                        : 'Start typing to search exercises'}
                                 </Text>
                             </View>
                         )}
@@ -386,7 +469,9 @@ const ExercisePickerModal: React.FC<ExercisePickerModalProps> = ({
                                 alignItems: 'center',
                             }}
                         >
-                            <Text style={{ color: '#FFFFFF', fontSize: 16, fontWeight: '600' }}>Done Adding</Text>
+                            <Text style={{ color: '#FFFFFF', fontSize: 16, fontWeight: '600' }}>
+                                Done Adding
+                            </Text>
                         </TouchableOpacity>
                     </View>
                 </View>

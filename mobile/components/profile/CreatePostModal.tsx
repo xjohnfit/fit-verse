@@ -87,13 +87,31 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 style={{ flex: 1 }}
             >
                 <View style={CreatePostModalStyles.modalOverlay}>
-                    <View style={isDark ? CreatePostModalStyles.modalContentDark : CreatePostModalStyles.modalContent}>
+                    <View
+                        style={
+                            isDark
+                                ? CreatePostModalStyles.modalContentDark
+                                : CreatePostModalStyles.modalContent
+                        }
+                    >
                         {/* Header */}
-                        <View style={isDark ? CreatePostModalStyles.headerDark : CreatePostModalStyles.header}>
+                        <View
+                            style={
+                                isDark
+                                    ? CreatePostModalStyles.headerDark
+                                    : CreatePostModalStyles.header
+                            }
+                        >
                             <TouchableOpacity onPress={handleClose}>
                                 <Ionicons name="close" size={28} color="#6b7280" />
                             </TouchableOpacity>
-                            <Text style={isDark ? CreatePostModalStyles.titleDark : CreatePostModalStyles.title}>
+                            <Text
+                                style={
+                                    isDark
+                                        ? CreatePostModalStyles.titleDark
+                                        : CreatePostModalStyles.title
+                                }
+                            >
                                 Create Post
                             </Text>
                             <TouchableOpacity
@@ -101,7 +119,9 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                                 disabled={isLoading || (!content.trim() && !imageUri)}
                                 style={
                                     isLoading || (!content.trim() && !imageUri)
-                                        ? isDark ? CreatePostModalStyles.postButtonDisabledDark : CreatePostModalStyles.postButtonDisabled
+                                        ? isDark
+                                            ? CreatePostModalStyles.postButtonDisabledDark
+                                            : CreatePostModalStyles.postButtonDisabled
                                         : CreatePostModalStyles.postButton
                                 }
                             >
@@ -128,7 +148,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                                     multiline
                                     numberOfLines={6}
                                     textAlignVertical="top"
-                                    style={isDark ? CreatePostModalStyles.textInputDark : CreatePostModalStyles.textInput}
+                                    style={
+                                        isDark
+                                            ? CreatePostModalStyles.textInputDark
+                                            : CreatePostModalStyles.textInput
+                                    }
                                 />
 
                                 {/* Image Preview */}
@@ -151,10 +175,20 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                                 {/* Add Image Button */}
                                 <TouchableOpacity
                                     onPress={handlePickImage}
-                                    style={isDark ? CreatePostModalStyles.addImageButtonDark : CreatePostModalStyles.addImageButton}
+                                    style={
+                                        isDark
+                                            ? CreatePostModalStyles.addImageButtonDark
+                                            : CreatePostModalStyles.addImageButton
+                                    }
                                 >
                                     <Ionicons name="image-outline" size={24} color="#6b7280" />
-                                    <Text style={isDark ? CreatePostModalStyles.addImageTextDark : CreatePostModalStyles.addImageText}>
+                                    <Text
+                                        style={
+                                            isDark
+                                                ? CreatePostModalStyles.addImageTextDark
+                                                : CreatePostModalStyles.addImageText
+                                        }
+                                    >
                                         {imageUri ? 'Change Photo' : 'Add Photo'}
                                     </Text>
                                 </TouchableOpacity>

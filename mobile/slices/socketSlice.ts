@@ -27,7 +27,6 @@ const socketSlice = createSlice({
     },
 });
 
-export const { setOnlineUsers, setConnected, setDisconnected } =
-    socketSlice.actions;
+export const { setOnlineUsers, setConnected, setDisconnected } = socketSlice.actions;
 
 export default socketSlice.reducer;

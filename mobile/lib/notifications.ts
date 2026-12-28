@@ -7,9 +7,7 @@ import Constants from 'expo-constants';
 /**
  * Request notification permissions from the user
  */
-export async function registerForPushNotificationsAsync(): Promise<
-    string | undefined
-> {
+export async function registerForPushNotificationsAsync(): Promise<string | undefined> {
     let token;
 
     if (Platform.OS === 'android') {
@@ -18,15 +16,13 @@ export async function registerForPushNotificationsAsync(): Promise<
             importance: Notifications.AndroidImportance.MAX,
             vibrationPattern: [0, 250, 250, 250],
             lightColor: '#FF231F7C',
-            lockscreenVisibility:
-                Notifications.AndroidNotificationVisibility.PUBLIC,
+            lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
             bypassDnd: true,
         });
     }
 
     if (Constants.isDevice || Platform.OS === 'ios') {
-        const { status: existingStatus } =
-            await Notifications.getPermissionsAsync();
+        const { status: existingStatus } = await Notifications.getPermissionsAsync();
 
         let finalStatus = existingStatus;
 
@@ -48,8 +44,7 @@ export async function registerForPushNotificationsAsync(): Promise<
                 console.error('No project ID found');
                 return;
             }
-            token = (await Notifications.getExpoPushTokenAsync({ projectId }))
-                .data;
+            token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
         } catch (error) {
             console.error('Error getting push token:', error);
         }

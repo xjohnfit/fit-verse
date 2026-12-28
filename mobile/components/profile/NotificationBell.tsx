@@ -1,7 +1,20 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, ScrollView, ActivityIndicator, Alert, Image, useColorScheme } from 'react-native';
+import {
+    View,
+    Text,
+    TouchableOpacity,
+    Modal,
+    ScrollView,
+    ActivityIndicator,
+    Alert,
+    Image,
+    useColorScheme,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useGetNotificationsQuery, useDeleteNotificationsMutation } from '../../slices/notificationApiSlice';
+import {
+    useGetNotificationsQuery,
+    useDeleteNotificationsMutation,
+} from '../../slices/notificationApiSlice';
 import NotificationBellStyles from '../../styles/profile/NotificationBellStyles';
 
 interface NotificationBellProps {
@@ -31,11 +44,14 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ color = '#ff
                             await deleteNotifications().unwrap();
                             setIsOpen(false);
                         } catch (error: any) {
-                            Alert.alert('Error', error?.data?.message || 'Failed to delete notifications');
+                            Alert.alert(
+                                'Error',
+                                error?.data?.message || 'Failed to delete notifications',
+                            );
                         }
                     },
                 },
-            ]
+            ],
         );
     };
 
@@ -110,9 +126,21 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ color = '#ff
                 transparent={false}
                 onRequestClose={() => setIsOpen(false)}
             >
-                <View style={isDark ? NotificationBellStyles.modalContainerDark : NotificationBellStyles.modalContainer}>
+                <View
+                    style={
+                        isDark
+                            ? NotificationBellStyles.modalContainerDark
+                            : NotificationBellStyles.modalContainer
+                    }
+                >
                     {/* Header */}
-                    <View style={isDark ? NotificationBellStyles.modalHeaderDark : NotificationBellStyles.modalHeader}>
+                    <View
+                        style={
+                            isDark
+                                ? NotificationBellStyles.modalHeaderDark
+                                : NotificationBellStyles.modalHeader
+                        }
+                    >
                         <View style={NotificationBellStyles.headerContent}>
                             <View style={NotificationBellStyles.headerLeft}>
                                 <Ionicons name="notifications" size={24} color="#fff" />
@@ -151,17 +179,39 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ color = '#ff
                         {isLoading ? (
                             <View style={NotificationBellStyles.loadingContainer}>
                                 <ActivityIndicator size="large" color="#3b82f6" />
-                                <Text style={isDark ? NotificationBellStyles.loadingTextDark : NotificationBellStyles.loadingText}>
+                                <Text
+                                    style={
+                                        isDark
+                                            ? NotificationBellStyles.loadingTextDark
+                                            : NotificationBellStyles.loadingText
+                                    }
+                                >
                                     Loading notifications...
                                 </Text>
                             </View>
                         ) : notifications.length === 0 ? (
                             <View style={NotificationBellStyles.emptyContainer}>
-                                <Ionicons name="notifications-off-outline" size={64} color="#9ca3af" />
-                                <Text style={isDark ? NotificationBellStyles.emptyTitleDark : NotificationBellStyles.emptyTitle}>
+                                <Ionicons
+                                    name="notifications-off-outline"
+                                    size={64}
+                                    color="#9ca3af"
+                                />
+                                <Text
+                                    style={
+                                        isDark
+                                            ? NotificationBellStyles.emptyTitleDark
+                                            : NotificationBellStyles.emptyTitle
+                                    }
+                                >
                                     No notifications yet
                                 </Text>
-                                <Text style={isDark ? NotificationBellStyles.emptySubtitleDark : NotificationBellStyles.emptySubtitle}>
+                                <Text
+                                    style={
+                                        isDark
+                                            ? NotificationBellStyles.emptySubtitleDark
+                                            : NotificationBellStyles.emptySubtitle
+                                    }
+                                >
                                     We&apos;ll notify you when something happens
                                 </Text>
                             </View>
@@ -172,14 +222,24 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ color = '#ff
                                         key={notification._id}
                                         style={
                                             !notification.isRead
-                                                ? isDark ? NotificationBellStyles.notificationItemUnreadDark : NotificationBellStyles.notificationItemUnread
-                                                : isDark ? NotificationBellStyles.notificationItemDark : NotificationBellStyles.notificationItem
+                                                ? isDark
+                                                    ? NotificationBellStyles.notificationItemUnreadDark
+                                                    : NotificationBellStyles.notificationItemUnread
+                                                : isDark
+                                                  ? NotificationBellStyles.notificationItemDark
+                                                  : NotificationBellStyles.notificationItem
                                         }
                                     >
                                         <View style={NotificationBellStyles.notificationContent}>
                                             {/* User Avatar */}
                                             {notification.from?.photo ? (
-                                                <View style={isDark ? NotificationBellStyles.avatarContainerDark : NotificationBellStyles.avatarContainer}>
+                                                <View
+                                                    style={
+                                                        isDark
+                                                            ? NotificationBellStyles.avatarContainerDark
+                                                            : NotificationBellStyles.avatarContainer
+                                                    }
+                                                >
                                                     <Image
                                                         source={{ uri: notification.from.photo }}
                                                         style={NotificationBellStyles.avatar}
@@ -187,7 +247,13 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ color = '#ff
                                                     />
                                                 </View>
                                             ) : (
-                                                <View style={isDark ? NotificationBellStyles.avatarPlaceholderDark : NotificationBellStyles.avatarPlaceholder}>
+                                                <View
+                                                    style={
+                                                        isDark
+                                                            ? NotificationBellStyles.avatarPlaceholderDark
+                                                            : NotificationBellStyles.avatarPlaceholder
+                                                    }
+                                                >
                                                     <Ionicons
                                                         name="person"
                                                         size={24}
@@ -197,29 +263,57 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ color = '#ff
                                             )}
 
                                             {/* Content */}
-                                            <View style={NotificationBellStyles.notificationTextContainer}>
-                                                <View style={NotificationBellStyles.notificationHeader}>
-                                                    <View style={NotificationBellStyles.notificationHeaderLeft}>
+                                            <View
+                                                style={
+                                                    NotificationBellStyles.notificationTextContainer
+                                                }
+                                            >
+                                                <View
+                                                    style={
+                                                        NotificationBellStyles.notificationHeader
+                                                    }
+                                                >
+                                                    <View
+                                                        style={
+                                                            NotificationBellStyles.notificationHeaderLeft
+                                                        }
+                                                    >
                                                         <Ionicons
-                                                            name={getNotificationIcon(notification.type)}
+                                                            name={getNotificationIcon(
+                                                                notification.type,
+                                                            )}
                                                             size={16}
                                                             color={
                                                                 notification.type === 'like'
                                                                     ? '#ef4444'
                                                                     : notification.type === 'follow'
-                                                                        ? '#3b82f6'
-                                                                        : '#6b7280'
+                                                                      ? '#3b82f6'
+                                                                      : '#6b7280'
                                                             }
                                                         />
-                                                        <Text style={isDark ? NotificationBellStyles.notificationMessageDark : NotificationBellStyles.notificationMessage}>
+                                                        <Text
+                                                            style={
+                                                                isDark
+                                                                    ? NotificationBellStyles.notificationMessageDark
+                                                                    : NotificationBellStyles.notificationMessage
+                                                            }
+                                                        >
                                                             {getNotificationMessage(notification)}
                                                         </Text>
                                                     </View>
                                                     {!notification.isRead && (
-                                                        <View style={NotificationBellStyles.unreadDot} />
+                                                        <View
+                                                            style={NotificationBellStyles.unreadDot}
+                                                        />
                                                     )}
                                                 </View>
-                                                <Text style={isDark ? NotificationBellStyles.timestampDark : NotificationBellStyles.timestamp}>
+                                                <Text
+                                                    style={
+                                                        isDark
+                                                            ? NotificationBellStyles.timestampDark
+                                                            : NotificationBellStyles.timestamp
+                                                    }
+                                                >
                                                     {formatTimestamp(notification.createdAt)}
                                                 </Text>
                                             </View>
