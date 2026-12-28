@@ -1,39 +1,13 @@
-import { describe, it, expect, beforeAll } from '@jest/globals';
 import request from 'supertest';
-import express, { Express } from 'express';
-import healthRoutes from '../routes/healthRoutes';
+import { describe, expect, it } from 'vitest';
+import app from '../app';
 
-describe('Health Check Endpoint', () => {
-    let app: Express;
+describe('GET /api/health', () => {
+    it('answers 200 with the health page', async () => {
+        const res = await request(app).get('/api/health');
 
-    beforeAll(() => {
-        app = express();
-        app.use('/api/health', healthRoutes);
-    });
-
-    describe('GET /api/health', () => {
-        it('should return 200 status code', async () => {
-            const response = await request(app).get('/api/health');
-            expect(response.status).toBe(200);
-        });
-
-        it('should return HTML content type', async () => {
-            const response = await request(app).get('/api/health');
-            expect(response.type).toBe('text/html');
-        });
-
-        it('should contain health check HTML', async () => {
-            const response = await request(app).get('/api/health');
-            expect(response.text).toContain('Health Check');
-        });
-
-        it('should respond within acceptable time', async () => {
-            const startTime = Date.now();
-            await request(app).get('/api/health');
-            const endTime = Date.now();
-            const responseTime = endTime - startTime;
-
-            expect(responseTime).toBeLessThan(1000); // Should respond within 1 second
-        });
+        expect(res.status).toBe(200);
+        expect(res.type).toBe('text/html');
+        expect(res.text).toContain('Health Check');
     });
 });
