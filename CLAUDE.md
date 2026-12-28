@@ -19,10 +19,10 @@ The [`README.md`](README.md) has the setup steps, the environment variables and 
 
 FitVerse is a fitness social app: one Express + MongoDB API (`backend/`) serving a React web app (`frontend/`) and an Expo / React Native app (`mobile/`). These are three independent npm projects with no root `package.json` or workspaces, so install and run everything inside each folder.
 
-There's no `design/` folder until the Volt rebrand:
+Design files and images (the Volt rebrand is in progress):
 
 - **Images the apps load** live in `mobile/assets/` and `frontend/public/`. The logo files are the same in both, so change them together. The mobile app icon is `mobile/assets/fit-verse-logo.png` (set in `mobile/app.json`). A store-ready icon must be a full-bleed 1024×1024 square with no transparency or rounded corners, because iOS applies its own mask.
-- **Screen designs** will live in Figma (no file yet). Phase 8 of the roadmap brings back `design/brand/`, for the new logo's SVG masters only.
+- **Screen designs** live in the Figma file [FitVerse Volt](https://www.figma.com/design/1mTOImnb0yS79T6RlSqHXb), the source of truth for the brand and every screen. `design/brand/` holds only the logo's SVG masters, and [`design/README.md`](design/README.md) lists them. Neither app uses the new logo yet.
 - **Marketing files** live only in Google Drive, never in this repo: `My Drive/FitVerse/Marketing/<yyyy-mm>/` ([folder](https://drive.google.com/drive/folders/1Th3RHzIylWM3huj1X9k1bJAZywCfyUgx)), with a `README.md` there.
 - Image files use kebab-case names. The repo is public, so any image committed here is public too.
 
@@ -51,6 +51,7 @@ There's no `design/` folder until the Volt rebrand:
 - **Check the model and the controller first.** Owner fields and response shapes differ between them.
 - **Only upload a string that passed `isImageDataUri()`** to Cloudinary.
 - **Disable a button while its request is running,** so a double click can't send it twice.
+- **Clean up while redesigning mobile.** Each mobile redesign ticket also fixes the bugs, unused code and duplicates in the files it touches. The rules are in [Phase 10](docs/roadmap.md#phase-10-mobile-restructure-and-redesign) of the roadmap.
 - **Merging never deploys,** and `main` only changes through a pull request with passing checks.
 
 ## Legacy patterns

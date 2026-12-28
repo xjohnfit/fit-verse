@@ -31,19 +31,19 @@ FitVerse was built in 2025 and works, but it has few tests, a lot of repeated co
 | 5 | [Data bugs](#phase-5-data-bugs) | Known bugs fixed, each with a test | Planned |
 | 6 | [Split the big controllers](#phase-6-split-the-big-controllers) | Services, and one error handler | Planned |
 | 7 | [Performance](#phase-7-performance) | Indexes, faster queries, pagination | Planned |
-| 8 | [Volt brand in Figma](#phase-8-volt-brand-in-figma) | New logo, colors, type and key screens | Planned |
+| 8 | [Volt brand in Figma](#phase-8-volt-brand-in-figma) | New logo, colors, type and every mobile screen, then web | In progress |
 | 9 | [Web restructure and redesign](#phase-9-web-restructure-and-redesign) | Tests, latest packages, feature folders, the Volt look | Planned |
 | 10 | [Mobile restructure and redesign](#phase-10-mobile-restructure-and-redesign) | The same for mobile, plus the Expo upgrade | Planned |
 | 11 | [Launch readiness](#phase-11-launch-readiness) | Password reset, refresh tokens, end-to-end tests, App Store release | Planned |
 
-**Work order:** 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 9 → 10 → 11. Phase 8 can run alongside from Phase 2 on.
+**Work order:** 8 (mobile screens) → 10, the redesign → 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 (web screens) → 9 → 10, the rest → 11. Phase 1 can run alongside the redesign, because it's mostly backend work.
 
 **Why this order:**
 
-- **The backend comes before the apps.** Web and mobile both depend on the API, so settling it first means no screen is built twice.
+- **The mobile redesign comes first** (decided 2026-12-28). It's the part the owner most wants to build, and it uses only what the API already returns. The cost is that some mobile files change again later, for the field-name migration and the move to feature folders.
+- **After that, the backend comes before the web app and the rest of mobile.** Both depend on the API, so settling it first avoids building things twice.
 - **The test harness comes before any fix.** Every bug fix starts with a test that reproduces it.
 - **The field-name migration comes before the data bugs,** so the fixes, the services and the indexes are written once, against the final names.
-- **Web comes before mobile** in the redesign. The web app deploys in minutes, so the new look is proven there first.
 - **Portfolio first, then launch.** The engineering work comes first, and real users are invited at the end.
 
 ## Phase 0: Team setup and code review
@@ -67,7 +67,7 @@ Every source file gets read, one feature at a time across web and mobile, becaus
 - **Bugs:** wrong logic, missing error and loading states, double submits, stale data after a save, time zones, unit conversion, socket and timer cleanup
 - **Security**
 - **Optimization:** unneeded re-renders and `useEffect`s, repeated requests, slow queries, bundle and image size
-- **Duplicates and dead code:** found with `knip` and `jscpd`, then confirmed by reading
+- **Duplicates and dead code:** found with `knip` and `jscpd`, then confirmed by reading. On mobile, the [redesign](#phase-10-mobile-restructure-and-redesign) does this first.
 - **Structure:** files that do several jobs, code in the wrong folder, unclear names
 
 Each confirmed bug becomes an issue with steps to reproduce, and related cleanups share one issue. Findings go into the phase that already touches that code; only something urgent jumps the queue. The review also finalizes the [folder structure](#target-folder-structure).
@@ -183,22 +183,26 @@ One error handler replaces the try/catch blocks in each controller, and `express
 | --- | --- | --- |
 | `background` | `#0D0F0E` graphite | `#F4F6F2` |
 | `card` | `#161A18` | `#FFFFFF` |
+| `muted` | `#1F2522` | `#E9EDE6` |
 | `border` | `#262C29` | `#E1E6DE` |
 | `foreground` | `#F1F4EF` | `#101410` |
 | `muted-foreground` | `#8C968F` | `#5C665F` |
 | `primary` | `#C6F135` volt | `#C6F135` |
 | `link` | `#C6F135` | `#4A6600` olive |
 | `secondary` | `#8CCBFF` ice blue | `#1E6FA8` |
+| `destructive` | `#FF6467` | `#C8000A` |
 
 - Text on lime is always dark, and lime is never text on white.
 - **Fonts:** Barlow Condensed for headings and big numbers, Inter for the rest.
-- **Logo:** an F with a check mark as its V, meaning "workout done".
+- **Logo:** a slanted F whose stem is the long stroke of a check mark, meaning "workout done". The check is lime on dark backgrounds and olive on light ones. A heavier version covers sizes under 24 px.
 
 **Steps:**
 
-1. A brand page: the logo, colors as variables with light and dark modes, and type styles. Check first that the Figma plan in use allows variable modes.
-2. A component library and the key screens for both apps.
-3. The logo exported as SVG into a new `design/brand/` (the masters only, with a short README, as in Applyze), and every icon file for web and mobile rendered from it. The old `design/` folder was removed in December 2026, because neither app used its files.
+The Figma file is [FitVerse Volt](https://www.figma.com/design/1mTOImnb0yS79T6RlSqHXb).
+
+1. A brand page: the logo, colors as variables with light and dark modes, and type styles.
+2. A component library and the screens: every mobile screen first, and the web screens before Phase 9.
+3. The logo exported as SVG into `design/brand/` (the masters only), and every icon file for web and mobile rendered from it.
 
 ## Phase 9: Web restructure and redesign
 
@@ -218,13 +222,22 @@ In this order:
 
 ## Phase 10: Mobile restructure and redesign
 
-In this order:
+**The redesign comes first:** steps 10.1, 10.4 and 10.5, plus the duplicates part of 10.3. The Expo upgrade (10.2) and the feature folders (the rest of 10.3) wait until after Phase 9.
 
 1. Safety-net tests for the main flows.
 2. The Expo upgrade, one SDK at a time, then a new development build.
 3. Feature folders, and duplicates merged.
-4. `lib/theme.ts` with the Volt tokens, then a sweep that replaces about 2,500 hard-coded hex values.
-5. The new icon, splash screen and fonts, then a TestFlight release.
+4. `lib/theme.ts` with the Volt tokens and fonts, shared components, then every screen rebuilt from Figma, one area at a time. This replaces about 2,500 hard-coded hex values. Home becomes a feed under a small Today card: today, posts only show on Profile.
+5. The new icon and splash screen, then a TestFlight release.
+
+**Clean up while redesigning.** Every redesign ticket also reads the files it touches in full and handles what it finds, so no screen is opened twice:
+
+- **Bugs:** a small bug in the mobile code is fixed in the same PR, in its own commit, starting with a test that reproduces it. A bug in the API, or one that takes more than about an hour, gets its own ticket. A security problem goes on the private board.
+- **Unused code:** files, exports, styles and packages that nothing uses are deleted, after a search confirms it.
+- **Duplicates:** copies inside the area are merged before restyling, so each piece is restyled once. A copy shared with another area goes in the ticket that comes first.
+- **Check:** `knip` and `jscpd` run on the mobile app before and after, and the PR lists what's left and why.
+
+This covers the mobile part of the code review (0.9) for those files, so the review tickets then read only the backend, the web app and the mobile code the redesign didn't touch. A scan on 2026-12-28 found 8 unused files, 10 packages that nothing seems to import, and about 1,600 duplicated lines (5.6%).
 
 ## Phase 11: Launch readiness
 
