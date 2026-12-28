@@ -252,7 +252,7 @@ const PrivacyPolicy = () => {
                             ]}
                         >
                             We use your information to:{'\n\n'}
-                            • Provide and maintain the Platform's functionality{'\n'}
+                            • Provide and maintain the Platform&apos;s functionality{'\n'}
                             • Authenticate your account and manage sessions{'\n'}
                             • Display your profile and fitness data{'\n'}
                             • Enable social features (following, posts, notifications){'\n'}
@@ -350,7 +350,7 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            Profile photos and post images are stored using Cloudinary's secure cloud
+                            Profile photos and post images are stored using Cloudinary&apos;s secure cloud
                             storage infrastructure with appropriate access controls.
                         </Text>
 
@@ -430,7 +430,7 @@ const PrivacyPolicy = () => {
                             sent to FatSecret to retrieve nutritional data.
                         </Text>
                         <TouchableOpacity onPress={() => openLink('https://www.fatsecret.com/privacy')}>
-                            <Text style={privacyPolicyStyles.linkText}>View FatSecret's Privacy Policy →</Text>
+                            <Text style={privacyPolicyStyles.linkText}>View FatSecret&apos;s Privacy Policy →</Text>
                         </TouchableOpacity>
 
                         <Text
@@ -452,10 +452,10 @@ const PrivacyPolicy = () => {
                             ]}
                         >
                             Used for image hosting and optimization. Your uploaded images are stored on
-                            Cloudinary's servers.
+                            Cloudinary&apos;s servers.
                         </Text>
                         <TouchableOpacity onPress={() => openLink('https://cloudinary.com/privacy')}>
-                            <Text style={privacyPolicyStyles.linkText}>View Cloudinary's Privacy Policy →</Text>
+                            <Text style={privacyPolicyStyles.linkText}>View Cloudinary&apos;s Privacy Policy →</Text>
                         </TouchableOpacity>
                     </View>
 
@@ -551,7 +551,7 @@ const PrivacyPolicy = () => {
                                         : privacyPolicyStyles.sectionTitleLight,
                                 ]}
                             >
-                                7. Children's Privacy
+                                7. Children&apos;s Privacy
                             </Text>
                         </View>
 
@@ -599,7 +599,7 @@ const PrivacyPolicy = () => {
                             ]}
                         >
                             We may update this Privacy Policy from time to time. We will notify you of any
-                            changes by updating the "Last Updated" date and posting the new policy.{'\n\n'}
+                            changes by updating the &quot;Last Updated&quot; date and posting the new policy.{'\n\n'}
                             Continued use of the Platform after changes constitutes acceptance of the updated
                             policy.
                         </Text>
