@@ -116,8 +116,9 @@ The RTK Query slices exist twice (`frontend/src/slices/` and `mobile/slices/`), 
 
 ## Deployment
 
+- **`main` is protected** by the `Protect main` ruleset (repo Settings → Rules → Rulesets), for admins too: changes go through a squash-merged PR, the `backend`, `frontend`, `mobile` and `trivy` checks must pass, and nobody can force-push or delete the branch. The `ci / …` checks come from a deploy, so never require those: they don't run on PRs.
 - **CI and deploy are two workflows on purpose.** Merging to `main` never deploys.
-  - `.github/workflows/ci.yml` runs on every PR and every push to `main`, in four jobs: `backend` (build and tests), `frontend` (typecheck and build), `mobile` (typecheck) and `trivy` (a source scan that only reports for now). Don't give it `paths-ignore`, and don't rename its jobs without updating the branch protection: a required check that never runs blocks the PR.
+  - `.github/workflows/ci.yml` runs on every PR and every push to `main`, in four jobs: `backend` (build and tests), `frontend` (typecheck and build), `mobile` (typecheck) and `trivy` (a source scan that only reports for now). Don't give it `paths-ignore`, and don't rename its jobs without updating the ruleset: a required check that never runs blocks the PR.
   - `.github/workflows/deploy.yml` runs only by hand, from `main`: `gh workflow run deploy.yml`, or Actions → Deploy → Run workflow. Don't add a push trigger. Its concurrency group never cancels a deploy in progress.
 - **A deploy** calls `ci.yml`, then builds both images, scans them (report only for now) and pushes them to Docker Hub as `main-<full sha>` and `latest`. Then it updates the Kubernetes secret `fitverse-secrets` from the GitHub secrets, applies `kubernetes/`, switches to the new images, restarts the pods (they read a Secret only when they start), and checks that the live site and API answer. Dockerfile problems show up here, not in CI.
 - Each production deploy gets a GitHub release with a version tag.
