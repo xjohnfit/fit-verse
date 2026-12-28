@@ -1,6 +1,6 @@
 # FitVerse roadmap
 
-The plan for FitVerse: what gets built, in what order and why. Last updated 2026-12-24.
+The plan for FitVerse: what gets built, in what order and why. Last updated 2026-12-28.
 
 FitVerse was built in 2025 and works, but it has few tests, a lot of repeated code and packages that are years behind. This plan brings it up to a professional standard first, then launches it to real users.
 
@@ -23,7 +23,7 @@ FitVerse was built in 2025 and works, but it has few tests, a lot of repeated co
 
 | # | Phase | What it delivers | Status |
 | --- | --- | --- | --- |
-| 0 | [Team setup and code review](#phase-0-team-setup-and-code-review) | Board, CI, manual deploys, a test harness, a full read of all three apps | Planned |
+| 0 | [Team setup and code review](#phase-0-team-setup-and-code-review) | Board, CI, manual deploys, a test harness, a full read of all three apps | In progress |
 | 1 | [Hardening, part 1](#phase-1-hardening-part-1) | Package updates and access-control work on existing endpoints | Planned |
 | 2 | [Backend foundation](#phase-2-backend-foundation) | `src/` layout, validated env, structured logs, lint, latest packages | Planned |
 | 3 | [Hardening, part 2](#phase-3-hardening-part-2) | Request validation, rate limits, security headers, error monitoring | Planned |
@@ -58,7 +58,7 @@ FitVerse was built in 2025 and works, but it has few tests, a lot of repeated co
 | 0.6 | Protect `main`: PR required, CI must pass. This comes after 0.5, because the check has to exist. |
 | 0.7 | Backend test harness: an `app` that can be imported without starting the server, then vitest, supertest and mongodb-memory-server. The health test moves over. |
 | 0.8 | Trim the docs: shorten `README.md`, move the details in `CLAUDE.md` to `docs/claude/`, and fix or remove `CONTRIBUTING.md` |
-| 0.9 | Full code review of all three apps |
+| 0.9 | Full code review of all three apps, in 8 tickets (0.9a to 0.9h): an automated scan, six feature areas, then ranking the findings |
 
 Until 0.5 ships, a merge to `main` deploys to production unless it only touches the workflow's ignored paths.
 
@@ -95,28 +95,35 @@ A first scan on 2026-12-24 found repeated 12-line blocks covering about 2% of th
 
 Each step is one PR with tests, deployed right after it merges.
 
-1. **Package updates** within the current major versions, in all three apps. Move `jest` out of the backend's production dependencies. Then make Trivy fail CI on critical and high findings that have a fix, with a written exception for any that need a later major upgrade. Add Dependabot.
+1. **Package updates** (steps 1.1a to 1.1d) within the current major versions, in all three apps. Move `jest` out of the backend's production dependencies. Then make Trivy fail CI on critical and high findings that have a fix, with a written exception for any that need a later major upgrade. Add Dependabot.
 2. **Access-control work on existing endpoints** (steps 1.2 to 1.6, on the private board).
 3. **One API replica** (step 1.7). Each pod keeps its own list of connected sockets, so with 2 replicas a live message can miss someone connected to the other pod. One replica fixes that until there's a reason to add a Redis adapter.
 
 ## Phase 2: Backend foundation
 
-- **Layout:** move everything into `backend/src/` (see [Target folder structure](#target-folder-structure)), with `app.ts` (builds the app) separate from `server.ts` (starts it). Files are named `auth.routes.ts`, `auth.controllers.ts`, `User.model.ts`.
-- **Config:** `env.ts` validates every variable with zod at startup, and nothing else reads `process.env`.
-- **Logs:** winston for app logs and morgan for requests, replacing `console.log`.
-- **Tooling:** tsx instead of ts-node and nodemon; ESLint, Prettier and knip, checked in CI.
-- **Packages:** the backend wave of [Dependency upgrades](#dependency-upgrades).
+| Step | Work |
+| --- | --- |
+| 2.1 | **Layout:** move everything into `backend/src/` (see [Target folder structure](#target-folder-structure)), with `app.ts` (builds the app) separate from `server.ts` (starts it). Files are named `auth.routes.ts`, `auth.controllers.ts`, `User.model.ts`. |
+| 2.2 | **Tooling:** tsx instead of ts-node and nodemon; ESLint, Prettier and knip, checked in CI |
+| 2.3 | **Config:** `env.ts` validates every variable with zod at startup, and nothing else reads `process.env` |
+| 2.4 | **Logs:** winston for app logs and morgan for requests, replacing `console.log` |
+| 2.5 | Node 26 in the Docker images and CI |
+| 2.6 | Mongoose 9 |
+| 2.7 | The other backend majors in [Dependency upgrades](#dependency-upgrades) |
 
 ## Phase 3: Hardening, part 2
 
-- zod validation on request bodies, and Mongoose's `sanitizeFilter`
-- helmet, `express-rate-limit`, `trust proxy` for Traefik, and a small default body limit with a larger one only where images are uploaded
-- one list of allowed origins, shared by Express and Socket.IO
-- `/api/health` returns JSON, with 503 when the database is down
-- a graceful shutdown, so a deploy doesn't drop requests in flight
-- Sentry
-- container hardening: images without npm, and pods that drop all capabilities
-- the remaining access-control steps, on the private board
+| Step | Work |
+| --- | --- |
+| 3.1 to 3.3 | zod validation on request bodies, and Mongoose's `sanitizeFilter`: auth and users, then social, then workouts and nutrition |
+| 3.4 | helmet, and one list of allowed origins, shared by Express and Socket.IO |
+| 3.5 | `express-rate-limit`, and `trust proxy` for Traefik |
+| 3.6 | A small default body limit, with a larger one only where images are uploaded |
+| 3.7 | `/api/health` returns JSON, with 503 when the database is down. A separate liveness check doesn't depend on the database. |
+| 3.8 | A graceful shutdown, so a deploy doesn't drop requests in flight |
+| 3.9 | Sentry in the API and the web app |
+| 3.10 | Container hardening: images without npm, and pods that drop all capabilities |
+| 3.11 to 3.14 | The remaining access-control steps, on the private board |
 
 ## Phase 4: Field-name migration
 
@@ -266,7 +273,7 @@ The goal is the newest stable version that the rest of the toolchain supports. M
 | When | What |
 | --- | --- |
 | Phase 1 | Minor and patch updates in all three apps |
-| Start of Phase 2 (backend) | Node 26 LTS in Docker and CI, Mongoose 9, dotenv 18, expo-server-sdk 8, faker 10. `jest`, `ts-node`, `nodemon`, `concurrently` and `express-async-handler` are removed instead. |
+| Start of Phase 2 (backend) | Node 26 LTS in Docker and CI, Mongoose 9, dotenv 18, expo-server-sdk 8, faker 10. `jest`, `ts-node`, `nodemon` and `concurrently` are removed instead, and `express-async-handler` goes in Phase 6. |
 | Phase 9 (web, after its tests) | Vite 8, React Router 8, ESLint 10, recharts 3, motion 15, lucide-react 1, Node 26 |
 | Phase 10 (mobile, after its tests) | Expo SDK 54 to the latest, one SDK at a time (58 on 2026-12-24) |
 
