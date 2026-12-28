@@ -53,7 +53,7 @@ FitVerse was built in 2025 and works, but it has few tests, a lot of repeated co
 | 0.1 | This roadmap |
 | 0.2 | Repo settings: squash merge only, delete the branch on merge, labels, one milestone per phase with no due date |
 | 0.3 | The private project board: Backlog, Ready, In progress, In review, Done, with Priority, Size and Estimate |
-| 0.4 | Pull request template, and issue forms for a feature and a bug |
+| 0.4 | Pull request template, and issue templates for a feature and a bug |
 | 0.5 | Split CI from deploy: `ci.yml` runs on every PR and push (typecheck, backend tests, Trivy), and `deploy.yml` runs only by hand and calls CI first. Pin every third-party action to a commit SHA (`trivy-action` now follows `@master`). Every production deploy gets a GitHub release with a version tag. |
 | 0.6 | Protect `main`: PR required, CI must pass. This comes after 0.5, because the check has to exist. |
 | 0.7 | Backend test harness: an `app` that can be imported without starting the server, then vitest, supertest and mongodb-memory-server. The health test moves over. |
