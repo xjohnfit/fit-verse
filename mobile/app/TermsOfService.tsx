@@ -155,7 +155,7 @@ const TermsOfService = () => {
                                     : termsOfServiceStyles.bodyTextLight,
                             ]}
                         >
-                            By accessing and using FitVerse ("the Platform"), you accept and agree to be
+                            By accessing and using FitVerse (&quot;the Platform&quot;), you accept and agree to be
                             bound by these Terms of Service. If you do not agree to these terms, please do not
                             use the Platform.{'\n\n'}
                             This Platform is a demonstration project for educational purposes and
@@ -257,7 +257,7 @@ const TermsOfService = () => {
                             • Impersonate others or misrepresent your identity{'\n'}
                             • Engage in spam or unauthorized advertising{'\n'}
                             • Violate any applicable laws or regulations{'\n'}
-                            • Attempt to compromise the Platform's security{'\n'}
+                            • Attempt to compromise the Platform&apos;s security{'\n'}
                             • Harvest or collect user data without permission
                         </Text>
                     </View>

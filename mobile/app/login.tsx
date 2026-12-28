@@ -200,7 +200,7 @@ export default function LoginScreen() {
                         {/* Register Link */}
                         <View style={styles.registerLinkContainer}>
                             <Text style={styles.registerText}>
-                                Don't have an account?{' '}
+                                Don&apos;t have an account?{' '}
                             </Text>
                             <TouchableOpacity onPress={() => router.push('/register')}>
                                 <Text style={styles.registerLink}>

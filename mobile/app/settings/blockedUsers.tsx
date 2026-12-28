@@ -91,7 +91,7 @@ const BlockedUsersScreen = () => {
             <Ionicons name="people-outline" size={64} color={isDark ? '#666' : '#ccc'} />
             <Text style={styles.emptyTitle}>No Blocked Users</Text>
             <Text style={styles.emptyText}>
-                You haven't blocked anyone yet. Blocked users won't be able to see your posts or interact
+                You haven&apos;t blocked anyone yet. Blocked users won&apos;t be able to see your posts or interact
                 with you.
             </Text>
         </View>

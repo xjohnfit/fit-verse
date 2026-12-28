@@ -101,7 +101,7 @@ Development runs use your local API, and release builds use the live one.
 | `frontend/` | `npm run build` (typecheck and production build), `npm run lint` |
 | `mobile/` | `npx tsc --noEmit`, `npm run lint` |
 
-Both lint commands still report known problems, so compare against `main`. The mobile tests run with `npm test` in `mobile/`. The web app has no tests yet.
+Mobile lint has no errors, only known warnings, and CI fails on a new error. Web lint still reports known problems, so compare against `main`. The mobile tests run with `npm test` in `mobile/`. The web app has no tests yet.
 
 ## Environment variables
 

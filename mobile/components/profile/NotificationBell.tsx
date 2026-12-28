@@ -162,7 +162,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ color = '#ff
                                     No notifications yet
                                 </Text>
                                 <Text style={isDark ? NotificationBellStyles.emptySubtitleDark : NotificationBellStyles.emptySubtitle}>
-                                    We'll notify you when something happens
+                                    We&apos;ll notify you when something happens
                                 </Text>
                             </View>
                         ) : (

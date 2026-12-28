@@ -158,7 +158,7 @@ const EULA = () => {
                         >
                             FitVerse allows users to create, post, upload, share, or otherwise make available
                             content, including but not limited to text, images, comments, workout logs,
-                            nutrition entries, or other materials ("User Content").{'\n\n'}
+                            nutrition entries, or other materials (&quot;User Content&quot;).{'\n\n'}
                             <Text style={[styles.emphasizedText, isDark ? styles.bodyTextDark : styles.bodyTextLight]}>
                                 You are solely responsible for any User Content you submit and for your
                                 interactions with other users.

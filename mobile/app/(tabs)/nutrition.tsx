@@ -73,7 +73,7 @@ const getDateLabel = (date: Date): string => {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + "'s";
 };
 
-const nutrition = () => {
+const Nutrition = () => {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
   const { userInfo } = useAppSelector((state) => state.auth);
@@ -312,4 +312,4 @@ const nutrition = () => {
   );
 };
 
-export default nutrition;
+export default Nutrition;
