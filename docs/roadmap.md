@@ -33,7 +33,7 @@ FitVerse was built in 2025 and works, but it has few tests, a lot of repeated co
 | 7 | [Performance](#phase-7-performance) | Indexes, faster queries, pagination | Planned |
 | 8 | [Volt brand in Figma](#phase-8-volt-brand-in-figma) | New logo, colors, type and every mobile screen, then web | In progress |
 | 9 | [Web restructure and redesign](#phase-9-web-restructure-and-redesign) | Tests, latest packages, feature folders, the Volt look | Planned |
-| 10 | [Mobile restructure and redesign](#phase-10-mobile-restructure-and-redesign) | The same for mobile, plus the Expo upgrade | Planned |
+| 10 | [Mobile restructure and redesign](#phase-10-mobile-restructure-and-redesign) | The same for mobile, plus the Expo upgrade | In progress |
 | 11 | [Launch readiness](#phase-11-launch-readiness) | Password reset, refresh tokens, end-to-end tests, App Store release | Planned |
 
 **Work order:** 8 (mobile screens) → 10, the redesign → 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 (web screens) → 9 → 10, the rest → 11. Phase 1 can run alongside the redesign, because it's mostly backend work.
@@ -217,18 +217,20 @@ In this order:
 7. Chat fixes: list every conversation, not only people you follow, and connect the socket in one place.
 8. Buttons that disable while their request is running.
 9. An accessibility pass: `eslint-plugin-jsx-a11y`, keyboard use, and a test that every text and background pair meets WCAG AA contrast.
+10. Prettier added and every ESLint error fixed, both checked in CI. This comes right after step 1, before the files are rewritten.
 
 **Redux and RTK Query stay.** Moving to React Router framework mode would replace RTK Query on the web, but mobile would still need it, and most of the app is behind login, where server rendering helps little. It gets another look once this phase ships.
 
 ## Phase 10: Mobile restructure and redesign
 
-**The redesign comes first:** steps 10.1, 10.4 and 10.5, plus the duplicates part of 10.3. The Expo upgrade (10.2) and the feature folders (the rest of 10.3) wait until after Phase 9.
+**The redesign comes first:** steps 10.1, 10.6, 10.4 and 10.5, in that order, plus the duplicates part of 10.3. The Expo upgrade (10.2) and the feature folders (the rest of 10.3) wait until after Phase 9.
 
 1. Safety-net tests for the main flows.
 2. The Expo upgrade, one SDK at a time, then a new development build.
 3. Feature folders, and duplicates merged.
 4. `lib/theme.ts` with the Volt tokens and fonts, shared components, then every screen rebuilt from Figma, one area at a time. This replaces about 2,500 hard-coded hex values. Home becomes a feed under a small Today card: today, posts only show on Profile.
 5. The new icon and splash screen, then a TestFlight release.
+6. Prettier added and every ESLint error fixed, both checked in CI. This comes right after 10.1, so the redesign PRs show only the redesign.
 
 **Clean up while redesigning.** Every redesign ticket also reads the files it touches in full and handles what it finds, so no screen is opened twice:
 

@@ -121,7 +121,11 @@ export const PostCard: React.FC<PostCardProps> = ({
 
             {/* Action Buttons */}
             <View style={styles.postActions}>
-                <TouchableOpacity onPress={() => onLike(post._id)} style={styles.likeButton}>
+                <TouchableOpacity
+    onPress={() => onLike(post._id)}
+    accessibilityRole="button"
+    accessibilityLabel={isLiked ? 'Unlike post' : 'Like post'}
+    style={styles.likeButton}>
                     <Ionicons
                         name={isLiked ? 'heart' : 'heart-outline'}
                         size={22}

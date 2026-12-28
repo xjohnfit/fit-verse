@@ -37,7 +37,7 @@ Design files and images (the Volt rebrand is in progress):
 | Dev       | `docker compose up -d --build` (repo root: MongoDB + API with hot reload, port 5000) | `npm run dev` (Vite, port 5173)          | `npx expo start` (`-c` clears the cache) |
 | Typecheck | `npm run build` (tsc → `dist/`)                                                      | `npm run build` (`tsc -b && vite build`) | `npx tsc --noEmit`                       |
 | Lint      | broken: ESLint isn't installed and has no config                                     | `npm run lint`                           | `npm run lint` (expo lint)               |
-| Tests     | `npm test` (Vitest + supertest)                                                      | none (`npm test` is a stub)              | none                                     |
+| Tests     | `npm test` (Vitest + supertest)                                                      | none (`npm test` is a stub)              | `npm test` (Jest)                        |
 
 - There's no Prettier config. Match the surrounding file (mostly 4-space indent and single quotes).
 
@@ -63,4 +63,4 @@ The code predates the owner's current defaults. Point these out when you touch t
 - **Outdated tooling:** `express-async-handler` (unnecessary on Express 5), and ts-node + nodemon instead of tsx.
 - **Typing:** `any` is widespread, and most RTK Query endpoints are untyped `builder.query({...})` calls.
 - **Old versions:** the Docker images use Node 20 (end of life April 2026), and mobile is on Expo SDK 54 (the latest is 58).
-- **Missing tests:** the web and mobile apps have none.
+- **Missing tests:** the web app has none, and mobile covers only its main flows.
