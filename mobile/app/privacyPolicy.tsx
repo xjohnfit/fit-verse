@@ -68,7 +68,7 @@ const PrivacyPolicy = () => {
                                         : privacyPolicyStyles.headerSubtitleLight,
                                 ]}
                             >
-                                Last Updated: November 18, 2025
+                                Last Updated: December 28, 2026
                             </Text>
                         </View>
                     </View>
@@ -118,7 +118,7 @@ const PrivacyPolicy = () => {
                                             : privacyPolicyStyles.noticeTextLight,
                                     ]}
                                 >
-                                    This Privacy Policy explains how MERN FitVerse collects, uses, and
+                                    This Privacy Policy explains how FitVerse collects, uses, and
                                     protects your personal information. We are committed to transparency and
                                     protecting your data privacy.
                                 </Text>
@@ -167,7 +167,7 @@ const PrivacyPolicy = () => {
                         >
                             • Username and display name{'\n'}
                             • Email address{'\n'}
-                            • Password (encrypted and hashed){'\n'}
+                            • Password (hashed){'\n'}
                             • Profile information (bio, location, gender, date of birth){'\n'}
                             • Profile photo (stored via Cloudinary)
                         </Text>
@@ -325,9 +325,9 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            Your data is stored in MongoDB databases with appropriate security measures:
+                            Your data is stored in databases with appropriate security measures:
                             {'\n\n'}
-                            • Passwords are hashed using bcrypt encryption{'\n'}
+                            • Passwords are hashed, never stored as plain text{'\n'}
                             • Secure database connections with authentication{'\n'}
                             • Regular security updates and patches
                         </Text>
@@ -372,8 +372,7 @@ const PrivacyPolicy = () => {
                                     : privacyPolicyStyles.bodyTextLight,
                             ]}
                         >
-                            We use JSON Web Tokens (JWT) stored securely for session management and
-                            authentication.
+                            We use secure tokens stored in HTTP-only cookies to keep you signed in.
                         </Text>
                     </View>
 

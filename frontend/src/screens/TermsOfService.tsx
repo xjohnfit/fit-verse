@@ -15,7 +15,7 @@ const TermsOfService = () => {
                             Terms of Service
                         </h1>
                         <p className='text-lg text-gray-600 dark:text-gray-400'>
-                            Last Updated: November 18, 2025
+                            Last Updated: December 28, 2026
                         </p>
                     </div>
                 </div>
@@ -33,7 +33,7 @@ const TermsOfService = () => {
                                     Important Notice
                                 </h3>
                                 <p className='text-sm text-blue-800 dark:text-blue-200'>
-                                    MERN FitVerse is currently in active development. By using this platform,
+                                    FitVerse is currently in active development. By using this platform,
                                     you acknowledge that features may change and the service is provided "as is"
                                     for educational and demonstration purposes.
                                 </p>
@@ -50,13 +50,13 @@ const TermsOfService = () => {
                             </h2>
                             <div className='space-y-4 text-gray-600 dark:text-gray-400'>
                                 <p>
-                                    By accessing and using MERN FitVerse ("the Platform"), you accept and agree
+                                    By accessing and using FitVerse ("the Platform"), you accept and agree
                                     to be bound by these Terms of Service. If you do not agree to these terms,
                                     please do not use the Platform.
                                 </p>
                                 <p>
-                                    This Platform is a demonstration project built with the MERN stack (MongoDB,
-                                    Express, React, Node.js) for educational purposes and portfolio showcase.
+                                    This Platform is a demonstration project for educational purposes and
+                                    portfolio showcase.
                                 </p>
                             </div>
                         </section>
