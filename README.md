@@ -165,7 +165,7 @@ Both lint commands still report known problems, so compare against `main`. The w
 | POST | `/block/:userId` | 🔒 | Block a user |
 | DELETE | `/block/:userId` | 🔒 | Unblock a user |
 | GET | `/blocked` | 🔒 | The users you blocked |
-| GET | `/block-status/:userId` | 🔒 | Whether a user is blocked |
+| GET | `/block-status/:userId` | 🔒 | Whether you blocked a user, or they blocked you |
 | GET | `/admin/users` | 🛡️ | All users |
 | PUT | `/admin/users/:userId/role` | 🛡️ | Body: `admin` (true or false) |
 
@@ -174,13 +174,13 @@ Both lint commands still report known problems, so compare against `main`. The w
 | Method | Path | Access | What it does |
 | --- | --- | --- | --- |
 | GET | `/feed` | 🔒 | Everyone's posts |
-| GET | `/feed/followed` | 🔒 | Posts from users you follow |
+| GET | `/feed/followed` | 🔒 | Your posts and those of users you follow |
 | GET | `/user/:username` | 🔒 | One user's posts |
 | POST | `/create` | 🔒 | Body: `content`, `image` |
 | DELETE | `/delete/:postId` | 🔒 | Delete your post |
 | POST | `/like/:postId` | 🔒 | Like, or unlike if you already did |
 | POST | `/comment/:postId` | 🔒 | Body: `comment` |
-| DELETE | `/comment/:postId/:commentId` | 🔒 | Delete a comment |
+| DELETE | `/comment/:postId/:commentId` | 🔒 | Delete your comment |
 
 ### Messages: `/messages`
 
