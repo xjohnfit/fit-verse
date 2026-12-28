@@ -23,7 +23,7 @@ describe('liking a post', () => {
             'GET /users/profile': { body: { ...testUser, followers: [], following: [] } },
             'GET /posts/user/testuser': { body: [post] },
             'GET /notifications': { body: [] },
-            'POST /posts/like/post-1': { body: [testUser._id] },
+                        'POST /posts/like/post-1': { body: { message: 'Post liked', post } },
         };
         const calls = mockApi(routes);
         await renderWithStore(<ProfileScreen />, signedIn);

@@ -2,6 +2,9 @@ type Reply = { status?: number; body: unknown };
 
 export type ApiCall = { route: string; body: any };
 
+// Requests no test planned for. setupTests.ts fails the test if there are any.
+export const unexpectedCalls: string[] = [];
+
 // Answers fetch from a list of routes, such as 'POST /auth/login'.
 // Returns every request the app made, so a test can check what was sent.
 export function mockApi(routes: Record<string, Reply>) {
@@ -17,7 +20,10 @@ export function mockApi(routes: Record<string, Reply>) {
 
         // A route the test didn't list is an error
         const reply = routes[route];
-        if (!reply) throw new Error(`No mock reply for ${route}`);
+                if (!reply) {
+            unexpectedCalls.push(route);
+            throw new Error(`No mock reply for ${route}`);
+        }
 
         return new Response(JSON.stringify(reply.body), {
             status: reply.status ?? 200,

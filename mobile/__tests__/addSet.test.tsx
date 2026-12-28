@@ -26,7 +26,11 @@ const savedExercise = {
 
 describe('adding a set to a workout', () => {
     it('shows a second set and saves it on the phone', async () => {
-        mockApi({ 'GET /exercises': { body: [] }, 'GET /workouts': { body: [] } });
+                mockApi({
+            'GET /exercises': { body: [] },
+            'GET /exercises/by-category': { body: {} },
+            'GET /workouts': { body: [] },
+        });
         await AsyncStorage.setItem('workout_exercises', JSON.stringify([savedExercise]));
         await renderWithStore(<StartWorkoutScreen />, signedIn);
 
