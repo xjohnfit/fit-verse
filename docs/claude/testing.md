@@ -15,7 +15,7 @@
   - Timers are fake in every test (`jest.config.js`). With real ones, button animations keep running after the test ends.
   - `test-renderer` is pinned to 1.1.0, the version for React 19.1. Change it together with React, in the Expo upgrade.
   - `"types": ["jest"]` in `tsconfig.json` is for the editor: VS Code's TypeScript 6 doesn't load `@types` packages by itself.
-- CI typechecks all three apps, runs the backend and mobile tests, and lints the mobile app.
+- CI typechecks all three apps, runs the backend and mobile tests, and lints and format-checks the mobile app.
 - **Mobile lint** has no errors, and CI fails on a new one. Its roughly 50 warnings (mostly unused variables) don't fail CI, and each redesign ticket clears them in the files it touches.
   - Write `&apos;` and `&quot;` for quotes in JSX text, and start component names with a capital letter, or ESLint reports every hook in them.
   - `eslint-config-prettier` stays after `expoConfig` in `eslint.config.js`, so it can turn off the layout rules.
