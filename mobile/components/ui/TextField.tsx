@@ -43,6 +43,9 @@ export default function TextField({
             {/* Input box */}
             <View style={[styles.box, isFocused && styles.boxFocused, !!error && styles.boxError]}>
                 <TextInput
+                    // A visible password is normal text, which iOS would capitalize and correct
+                    autoCapitalize={secureTextEntry ? 'none' : undefined}
+                    autoCorrect={secureTextEntry ? false : undefined}
                     {...inputProps}
                     editable={!disabled}
                     secureTextEntry={secureTextEntry && !isPasswordVisible}

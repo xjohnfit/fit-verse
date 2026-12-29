@@ -38,4 +38,12 @@ describe('TextField', () => {
 
         expect(onChangeText).not.toHaveBeenCalled();
     });
+        it('does not capitalize or correct a visible password', async () => {
+        await render(<TextField label="Password" secureTextEntry />);
+
+        await userEvent.setup().press(screen.getByRole('button', { name: 'Show password' }));
+
+        expect(screen.getByLabelText('Password')).toHaveProp('autoCapitalize', 'none');
+        expect(screen.getByLabelText('Password')).toHaveProp('autoCorrect', false);
+    });
 });
