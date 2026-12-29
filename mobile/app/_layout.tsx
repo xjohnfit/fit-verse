@@ -10,6 +10,7 @@ import { useFonts } from 'expo-font';
 import { fonts } from '../lib/fonts';
 import { registerForPushNotificationsAsync } from '../lib/notifications';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 
 // Local imports
 import store from '../store';
@@ -17,7 +18,6 @@ import { restoreCredentials, setCredentials } from '../slices/authSlice';
 import { useSocket } from '../hooks/useSocket';
 import * as Notifications from 'expo-notifications';
 import { useAppSelector, useAppDispatch } from '../hooks/useRedux';
-import AppSplashScreen from '@/components/onboarding/SplashScreen';
 import AppToast from '@/components/ui/AppToast';
 
 import { useUpdatePushTokenMutation } from '../slices/notificationApiSlice';
@@ -102,12 +102,15 @@ function RootLayoutContent() {
         registerToken();
     }, [userId, updatePushToken]);
 
+    // The native splash still covers the screen here
     if (!isAppReady) {
-        return <AppSplashScreen />;
+        return null;
     }
 
     return (
         <>
+            {/* Dark clock and icons in light mode, light ones in dark mode */}
+            <StatusBar style="auto" />
             <Stack screenOptions={{ headerShown: false }} />
             <AppToast />
         </>
