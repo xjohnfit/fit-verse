@@ -218,6 +218,7 @@ In this order:
 8. Buttons that disable while their request is running.
 9. An accessibility pass: `eslint-plugin-jsx-a11y`, keyboard use, and a test that every text and background pair meets WCAG AA contrast.
 10. Prettier added and every ESLint error fixed, both checked in CI. This comes right after step 1, before the files are rewritten.
+11. The web terms and privacy policy get the same text as the mobile ones, which were rewritten on 2026-12-29. This goes in the redesign of those pages.
 
 **Redux and RTK Query stay.** Moving to React Router framework mode would replace RTK Query on the web, but mobile would still need it, and most of the app is behind login, where server rendering helps little. It gets another look once this phase ships.
 
@@ -248,7 +249,7 @@ This covers the mobile part of the code review (0.9) for those files, so the rev
 - end-to-end tests with Playwright
 - the privacy policy, terms and EULA checked against what the apps really do with data
 - analytics (GA4) on the web, loaded only in production
-- App Store listing and release
+- App Store listing and release, only after account deletion (Phase 5) is finished and live
 - a last security pass before real users are invited
 
 ## Target folder structure
