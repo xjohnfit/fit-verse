@@ -1,7 +1,7 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import authReducer from './slices/authSlice';
 import socketReducer from './slices/socketSlice';
-import apiSlice from './slices/apiSlice';
+import { apiSlice } from './slices/apiSlice';
 
 const rootReducer = combineReducers({
     auth: authReducer,
@@ -22,7 +22,7 @@ export const setupStore = (preloadedState?: Partial<RootState>) =>
 
 const store = setupStore();
 
-export type AppStore = ReturnType<typeof setupStore>;
+type AppStore = ReturnType<typeof setupStore>;
 export type AppDispatch = AppStore['dispatch'];
 
 export default store;

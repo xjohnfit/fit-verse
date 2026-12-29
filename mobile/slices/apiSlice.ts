@@ -61,5 +61,3 @@ export const apiSlice = createApi({
     ],
     endpoints: (_builder) => ({}),
 });
-
-export default apiSlice;

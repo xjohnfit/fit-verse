@@ -1,13 +1,13 @@
 import { apiSlice } from './apiSlice';
 
-export interface TemplateData {
+interface TemplateData {
     _id: string;
     name: string;
     description?: string;
     exercises: any[];
 }
 
-export interface Message {
+interface Message {
     _id: string;
     senderId: string | { _id: string; name: string; username: string; photo?: string };
     receiverId: string;
@@ -19,25 +19,25 @@ export interface Message {
     updatedAt?: string;
 }
 
-export interface SendMessageRequest {
+interface SendMessageRequest {
     senderId: string;
     receiverId: string;
     text: string;
     image?: string;
 }
 
-export interface ShareTemplateRequest {
+interface ShareTemplateRequest {
     senderId: string;
     receiverId: string;
     templateId: string;
 }
 
-export interface GetMessagesResponse {
+interface GetMessagesResponse {
     messages: Message[];
     hasMore: boolean;
 }
 
-export interface User {
+interface User {
     _id: string;
     name: string;
     username: string;
@@ -127,7 +127,6 @@ export const messageApiSlice = apiSlice.injectEndpoints({
 
 export const {
     useGetUsersWithMessagesQuery,
-    useGetMessagesQuery,
     useSendMessageMutation,
     useShareTemplateMutation,
     useLazyGetMessagesQuery,

@@ -44,16 +44,6 @@ interface DeleteTemplateFolderResponse {
     data: WorkoutTemplateFolder;
 }
 
-interface ReorderTemplateFoldersRequest {
-    folderIds: string[];
-}
-
-interface ReorderTemplateFoldersResponse {
-    success: boolean;
-    message: string;
-    data: WorkoutTemplateFolder[];
-}
-
 export const workoutTemplateFolderApiSlice = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
         getTemplateFolders: builder.query<GetTemplateFoldersResponse, void>({
@@ -96,18 +86,6 @@ export const workoutTemplateFolderApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['WorkoutTemplateFolder', 'WorkoutTemplate'],
         }),
-        reorderTemplateFolders: builder.mutation<
-            ReorderTemplateFoldersResponse,
-            ReorderTemplateFoldersRequest
-        >({
-            query: (data) => ({
-                url: `${BASE_URL}/workout-template-folders/reorder`,
-                method: 'PUT',
-                body: data,
-                credentials: 'include',
-            }),
-            invalidatesTags: ['WorkoutTemplateFolder'],
-        }),
     }),
 });
 
@@ -116,5 +94,4 @@ export const {
     useCreateTemplateFolderMutation,
     useUpdateTemplateFolderMutation,
     useDeleteTemplateFolderMutation,
-    useReorderTemplateFoldersMutation,
 } = workoutTemplateFolderApiSlice;

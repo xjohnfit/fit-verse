@@ -19,21 +19,6 @@ export const workoutApiSlice = apiSlice.injectEndpoints({
             }),
             providesTags: ['Workout'],
         }),
-        getWorkoutById: builder.query({
-            query: (id) => ({
-                url: `${BASE_URL}/${id}`,
-                method: 'GET',
-            }),
-            providesTags: (_result, _error, id) => [{ type: 'Workout', id }],
-        }),
-        updateWorkout: builder.mutation({
-            query: ({ id, ...workoutData }) => ({
-                url: `${BASE_URL}/${id}`,
-                method: 'PUT',
-                body: workoutData,
-            }),
-            invalidatesTags: (_result, _error, { id }) => [{ type: 'Workout', id }, 'Workout'],
-        }),
         deleteWorkout: builder.mutation({
             query: (id) => ({
                 url: `${BASE_URL}/${id}`,
@@ -54,8 +39,6 @@ export const workoutApiSlice = apiSlice.injectEndpoints({
 export const {
     useCreateWorkoutMutation,
     useGetWorkoutsQuery,
-    useGetWorkoutByIdQuery,
-    useUpdateWorkoutMutation,
     useDeleteWorkoutMutation,
     useGetWorkoutStatsQuery,
 } = workoutApiSlice;

@@ -1,10 +1,10 @@
 // Workout Types for Mobile
 
-import { WorkoutTemplate, WorkoutTemplateExercise } from '@/slices/workoutTemplateApiSlice';
+import { WorkoutTemplate } from '@/slices/workoutTemplateApiSlice';
 import { WorkoutTemplateFolder } from '@/slices/workoutTemplateFolderApiSlice';
 
 // Exercise types
-export interface Exercise {
+interface Exercise {
     id: string;
     name: string;
     description: string;
@@ -28,46 +28,11 @@ export interface WorkoutExercise extends Exercise {
     sets: WorkoutSet[];
 }
 
-// Template exercise for creating/editing
-export interface TemplateExercise {
-    exerciseId: string;
-    exerciseName: string;
-    sets: {
-        setNumber: number;
-        targetReps: number;
-        targetWeight?: number;
-        notes?: string;
-    }[];
-    notes?: string;
-}
-
 // Color preset
 export interface ColorPreset {
     name: string;
     value: string;
 }
 
-// Component Props
-export interface CreateFolderDialogProps {
-    visible: boolean;
-    onClose: () => void;
-}
-
-export interface EditFolderDialogProps {
-    visible: boolean;
-    onClose: () => void;
-    folder: WorkoutTemplateFolder | null;
-}
-
-export interface FolderCardProps {
-    folder: WorkoutTemplateFolder;
-    templates: WorkoutTemplate[];
-    onEditFolder: (folder: WorkoutTemplateFolder) => void;
-}
-
-export interface TemplateCardProps {
-    template: WorkoutTemplate;
-}
-
 // Export types from slices
-export type { WorkoutTemplate, WorkoutTemplateExercise, WorkoutTemplateFolder };
+export type { WorkoutTemplate, WorkoutTemplateFolder };

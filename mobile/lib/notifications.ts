@@ -73,20 +73,6 @@ export async function showMessageNotification(
 }
 
 /**
- * Clear all notifications
- */
-export async function clearAllNotifications() {
-    await Notifications.dismissAllNotificationsAsync();
-}
-
-/**
- * Get notification badge count
- */
-export async function getBadgeCount(): Promise<number> {
-    return await Notifications.getBadgeCountAsync();
-}
-
-/**
  * Set the notification badge count
  */
 export async function setBadgeCount(count: number) {
@@ -109,22 +95,4 @@ export function addNotificationResponseReceivedListener(
     callback: (response: Notifications.NotificationResponse) => void,
 ) {
     return Notifications.addNotificationResponseReceivedListener(callback);
-}
-
-/**
- * Save push token to backend
- */
-export async function savePushTokenToBackend(token: string, userId: string) {
-    try {
-        // You'll need to implement this endpoint on your backend
-        // TODO: Uncomment when backend endpoint is ready
-        // const response = await fetch(`${API_URL}/users/push-token`, {
-        //     method: 'POST',
-        //     headers: { 'Content-Type': 'application/json' },
-        //     body: JSON.stringify({ pushToken: token, userId }),
-        // });
-        // return await response.json();
-    } catch (error) {
-        console.error('Error saving push token:', error);
-    }
 }

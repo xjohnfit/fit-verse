@@ -21,12 +21,6 @@ interface BlockedUsersResponse {
     blockedUsers: BlockedUser[];
 }
 
-interface BlockStatusResponse {
-    isBlocked: boolean;
-    blockedByThem: boolean;
-    canInteract: boolean;
-}
-
 export const blockApiSlice = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
         blockUser: builder.mutation<BlockUserResponse, string>({
@@ -47,16 +41,8 @@ export const blockApiSlice = apiSlice.injectEndpoints({
             query: () => '/users/blocked',
             providesTags: ['Block'],
         }),
-        checkIfBlocked: builder.query<BlockStatusResponse, string>({
-            query: (userId) => `/users/block-status/${userId}`,
-            providesTags: ['Block'],
-        }),
     }),
 });
 
-export const {
-    useBlockUserMutation,
-    useUnblockUserMutation,
-    useGetBlockedUsersQuery,
-    useCheckIfBlockedQuery,
-} = blockApiSlice;
+export const { useBlockUserMutation, useUnblockUserMutation, useGetBlockedUsersQuery } =
+    blockApiSlice;
