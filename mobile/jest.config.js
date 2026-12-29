@@ -1,7 +1,7 @@
 const expoPreset = require('jest-expo/jest-preset');
 
 // These packages ship modern JavaScript that Jest must convert first
-const reduxPackages = 'react-redux|@reduxjs/toolkit|immer';
+const modernPackages = 'react-redux|@reduxjs/toolkit|immer|lucide-react-native';
 
 module.exports = {
     preset: 'jest-expo',
@@ -13,8 +13,10 @@ module.exports = {
     fakeTimers: { enableGlobally: true },
     // The same @/ alias as tsconfig.json
     moduleNameMapper: { '^@/(.*)$': '<rootDir>/$1' },
-    // Expo's own list of packages to convert, plus the Redux ones
+    // Lucide's icons are .mjs files, which Expo's preset doesn't convert
+    transform: { ...expoPreset.transform, '\\.mjs$': expoPreset.transform['\\.[jt]sx?$'] },
+    // Expo's own list of packages to convert, plus the ones above
     transformIgnorePatterns: expoPreset.transformIgnorePatterns.map((pattern) =>
-        pattern.replace('(?!', `(?!${reduxPackages}|`),
+        pattern.replace('(?!', `(?!${modernPackages}|`),
     ),
 };
