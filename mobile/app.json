@@ -19,7 +19,7 @@
             "bundleIdentifier": "com.xjohnfitcodes.fitverseapp",
             "infoPlist": {
                 "ITSAppUsesNonExemptEncryption": false,
-                "UIBackgroundModes": ["remote-notification", "fetch"]
+                "UIBackgroundModes": ["remote-notification"]
             }
         },
         "android": {
@@ -80,7 +80,8 @@
             ],
             "expo-web-browser",
             "expo-audio",
-            "expo-font"
+            "expo-font",
+            "expo-asset"
         ],
         "experiments": {
             "typedRoutes": true,
