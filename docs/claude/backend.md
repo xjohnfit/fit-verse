@@ -6,7 +6,7 @@ The Express + MongoDB API in `backend/`. Endpoints are listed in the [README](..
 
 - The backend loads `.env.production` when `NODE_ENV=production` and `.env.development` otherwise (the keys are listed in `backend/.env.example`). The web app reads `frontend/.env` (`VITE_MODE`, `VITE_BACKEND_URL`). Mobile needs no env file, but an optional `mobile/.env.local` can point it at another API (see [mobile.md](mobile.md)).
 - **Local dev stack:** `docker-compose.yml` at the repo root runs MongoDB 8 and the API. `docker compose up -d --build` starts both, and `docker compose stop` stops them. There's no restart policy, so they stay stopped after Docker restarts.
-  - `mongodb` is bound to `127.0.0.1:27017` and keeps its data in the `fit-verse_mongodb-data` volume. The exercise library (46 documents) was copied from production on 2026-11-18. Everything else starts empty, and `npm run seed:users` is safe to run against it.
+  - `mongodb` is bound to `127.0.0.1:27017` and keeps its data in the `fit-verse_mongodb-data` volume. The exercise library (46 documents) was copied from production on 2026-11-18. Everything else starts empty until you run `npm run seed`.
   - `backend` is built from `backend/Dockerfile.dev` and runs `npm run dev` (nodemon + ts-node) with `./backend` mounted at `/app`, so saving a file restarts it. An anonymous volume keeps the container's own `node_modules`, so after changing dependencies, run `docker compose up -d --build --renew-anon-volumes`.
   - The container reads `backend/.env.development` through `env_file`, and Compose overrides `MONGO_URI` to `mongodb://mongodb:27017/fit-verse`. `dotenv` never overwrites variables that are already set, so the app keeps Compose's values.
   - To run the API on the host instead, start only the database (`docker compose up -d mongodb`), then run `npm run dev` in `backend/`. That uses `.env.development`'s `mongodb://127.0.0.1:27017/fit-verse`. Use `127.0.0.1`, not `localhost`: Node can resolve `localhost` to IPv6 `::1`, where Docker isn't listening. Don't run both at once, since they share port 5000.
@@ -15,7 +15,12 @@ The Express + MongoDB API in `backend/`. Endpoints are listed in the [README](..
   - The web `.env` points at `localhost:5000`.
   - Mobile development runs use port 5000 too: `localhost` on the iOS Simulator, `10.0.2.2` on the Android emulator.
   - If the backend fails with `EADDRINUSE`, find what's holding the port with `lsof -nP -iTCP:5000 -sTCP:LISTEN`. On macOS, AirPlay Receiver can also take 5000.
-- `npm run seed:users` (backend) inserts 1,000 fake users who share the password `Password123!` into whatever database `MONGO_URI` points at.
+- **Sample data:** `npm run seed` (in `backend/`, on the host, with the `mongodb` container running) fills the local database with people, posts, chats, workouts, templates and meals around one registered account.
+  - `npm run seed -- <username>` moves the sample data to another account instead of adding a second set. Add `--bulk` for 1,000 random users too.
+  - `npm run seed -- --clear` removes the sample data. It leaves the height, weight, goal and nutrition goals that the seed filled in on the account.
+  - It's safe to run again: it replaces its own records (tagged `seed: 'sample-data'`) and leaves the rest alone. Run it again when "today" and "this week" look empty.
+  - The database address is hardcoded to the local one, so it can't reach production. Sample users share the password `Password123!`.
+  - Don't give sample posts a Cloudinary image: deleting a post also deletes its image there.
 
 ## Architecture
 
