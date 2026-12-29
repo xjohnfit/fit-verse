@@ -98,6 +98,7 @@ export default function LoginScreen() {
                 autoComplete="username"
                 returnKeyType="next"
                 submitBehavior="submit"
+                disabled={isLoading}
                 onSubmitEditing={() => passwordRef.current?.focus()}
             />
 
@@ -115,6 +116,7 @@ export default function LoginScreen() {
                 autoComplete="current-password"
                 returnKeyType="go"
                 onSubmitEditing={handleSubmit}
+                disabled={isLoading}
             />
 
             {/* Remember me and forgot password */}
@@ -124,7 +126,11 @@ export default function LoginScreen() {
                 <Text style={styles.forgot}>Forgot password?</Text>
             </View>
 
-            <Button label="Sign in" onPress={handleSubmit} loading={isLoading} />
+            <Button
+                label={isLoading ? 'Signing in…' : 'Sign in'}
+                onPress={handleSubmit}
+                loading={isLoading}
+            />
         </AuthScreen>
     );
 }
