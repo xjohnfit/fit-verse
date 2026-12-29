@@ -7,13 +7,15 @@ import { Provider } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
+import { useFonts } from 'expo-font';
+import { fonts } from '../lib/fonts';
+import { registerForPushNotificationsAsync } from '../lib/notifications';
 import * as SplashScreen from 'expo-splash-screen';
 
 // Local imports
 import store from '../store';
 import { restoreCredentials, setCredentials } from '../slices/authSlice';
 import { useSocket } from '../hooks/useSocket';
-import { registerForPushNotificationsAsync } from '../lib/notifications';
 import * as Notifications from 'expo-notifications';
 import { useAppSelector, useAppDispatch } from '../hooks/useRedux';
 import AppSplashScreen from '@/components/onboarding/SplashScreen';
@@ -31,8 +33,8 @@ Notifications.setNotificationHandler({
     }),
 });
 
-// Keep the native splash on screen until credentials have been restored, so
-// the branded splash below hands off to the app with no blank/white flash.
+// Keep the native splash on screen until the fonts are loaded and the saved
+// user is restored, so the app opens with no blank flash or font change.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootLayoutContent() {
@@ -41,11 +43,15 @@ function RootLayoutContent() {
 
     const dispatch = useAppDispatch();
     const { userInfo } = useAppSelector((state) => state.auth);
-    const [isAppReady, setIsAppReady] = useState(false);
+    const userId = userInfo?._id;
+    // Ready to show: a font that fails to load must not block the app
+    const [isUserRestored, setIsUserRestored] = useState(false);
+    const [fontsLoaded, fontError] = useFonts(fonts);
+    const isAppReady = isUserRestored && (fontsLoaded || fontError !== null);
 
     // Fetch fresh user profile from server when user is authenticated
     const { data: freshUserProfile } = useGetUserProfileQuery(undefined, {
-        skip: !userInfo?._id, // Only fetch if user is logged in
+        skip: !userId, // Only fetch if user is logged in
     });
 
     // Update Redux with fresh data from server
@@ -66,42 +72,35 @@ function RootLayoutContent() {
             } catch (error) {
                 console.error('Failed to restore user credentials:', error);
             } finally {
-                setIsAppReady(true);
-                SplashScreen.hideAsync().catch(() => {});
+                setIsUserRestored(true);
             }
         };
 
         restoreUser();
     }, []);
 
-    // Request notification permissions on app startup
+    // Hide the native splash once everything is ready
     useEffect(() => {
-        const requestPermissions = async () => {
-            const token = await registerForPushNotificationsAsync();
-            if (token) {
-                // Save token to AsyncStorage for later use
-                try {
-                    await AsyncStorage.setItem('pushToken', token);
-                } catch (error) {
-                    console.error('Failed to save push token:', error);
-                }
-            }
-        };
+        if (isAppReady) {
+            SplashScreen.hideAsync().catch(() => {});
+        }
+    }, [isAppReady]);
 
-        requestPermissions();
-    }, []);
-
+    // Save this phone's push token, once per signed-in user
     const [updatePushToken] = useUpdatePushTokenMutation();
 
     useEffect(() => {
+        if (!userId) return;
+
         const registerToken = async () => {
             const token = await registerForPushNotificationsAsync();
-            if (token && userInfo?._id) {
+            if (token) {
                 await updatePushToken(token);
             }
         };
+
         registerToken();
-    }, [userInfo, updatePushToken]);
+    }, [userId, updatePushToken]);
 
     if (!isAppReady) {
         return <AppSplashScreen />;

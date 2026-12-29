@@ -1,0 +1,5 @@
+# Commits that only reformat code, so git blame skips them.
+# Turn it on once per clone: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format the mobile app with Prettier (#80)
+53a0325b5c1a7ff75871dee0464150fed92e51a0
