@@ -146,7 +146,15 @@ export default function EulaScreen() {
                 />
             </LegalSection>
 
-            <LegalSection title="10. Changes to This Agreement">
+            <LegalSection title="10. Governing Law">
+                <Paragraph>
+                    The laws of the State of Connecticut, USA, apply to this Agreement, without
+                    regard to its conflict of law rules. If you live somewhere else, you also keep
+                    any consumer protections that the law where you live says can&apos;t be waived.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="11. Changes to This Agreement">
                 <Paragraph>
                     We may update this Agreement. When we do, we&apos;ll change the date at the top.
                     If a change is significant, we&apos;ll take reasonable steps to tell you before
@@ -154,7 +162,7 @@ export default function EulaScreen() {
                 </Paragraph>
             </LegalSection>
 
-            <LegalSection title="11. Contact Us">
+            <LegalSection title="12. Contact Us">
                 <Paragraph>
                     For questions about this Agreement, or to report objectionable content, email
                     us:

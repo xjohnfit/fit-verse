@@ -24,9 +24,9 @@ beforeEach(() => {
 
 describe('legal screens', () => {
     it.each([
-        ['Terms of Service', TermsOfServiceScreen, 'December 29, 2026', 14],
+        ['Terms of Service', TermsOfServiceScreen, 'December 29, 2026', 15],
         ['Privacy Policy', PrivacyPolicyScreen, 'December 29, 2026', 12],
-        ['End User License Agreement', EulaScreen, 'December 29, 2026', 11],
+        ['End User License Agreement', EulaScreen, 'December 29, 2026', 12],
     ])('shows the %s with its date and every section', async (title, Screen, date, sections) => {
         await render(<Screen />);
 

@@ -176,7 +176,15 @@ export default function TermsOfServiceScreen() {
                 </Paragraph>
             </LegalSection>
 
-            <LegalSection title="13. Changes to These Terms">
+            <LegalSection title="13. Governing Law">
+                <Paragraph>
+                    The laws of the State of Connecticut, USA, apply to these terms, without regard
+                    to its conflict of law rules. If you live somewhere else, you also keep any
+                    consumer protections that the law where you live says can&apos;t be waived.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="14. Changes to These Terms">
                 <Paragraph>
                     We may update these terms. When we do, we&apos;ll change the date at the top. If
                     a change is significant, we&apos;ll take reasonable steps to tell you before it
@@ -184,7 +192,7 @@ export default function TermsOfServiceScreen() {
                 </Paragraph>
             </LegalSection>
 
-            <LegalSection title="14. Contact Us">
+            <LegalSection title="15. Contact Us">
                 <Paragraph>For questions about these terms, email us:</Paragraph>
                 <LegalLink
                     label="contact@codewithxjohn.com"
