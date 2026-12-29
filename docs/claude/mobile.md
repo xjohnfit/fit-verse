@@ -46,6 +46,17 @@ const styles = useMemo(() => createStyles(colors), [colors]);
 - **`folder.*` colors are for icons.** They're checked at 3 to 1, not the 4.5 to 1 that text needs.
 - **A new text and background pair** goes into the list in `__tests__/theme.test.tsx`, which checks WCAG AA contrast in both modes.
 
+## Shared components
+
+`components/ui/` holds the shared components, built on the theme: `Button`, `IconButton`, `TextField`, `Card`, `Avatar`, `ScreenHeader`, `SegmentedControl`, `ListRow`, `EmptyState`, `Sheet` and `AppToast`. Use them in every redesigned screen instead of a new copy.
+
+- **`Button`:** pass `loading` while its request runs. It also blocks presses, so a double tap can't send twice.
+- **`TextField`:** show a validation error with `error`, not in an alert. `secureTextEntry` adds the show and hide button.
+- **`ScreenHeader`** adds no space for the notch, so the screen adds the top inset.
+- **`Avatar`** uses `expo-image`, so keep that package.
+- **Toasts:** call `Toast.show({ type, text1, text2 })` from `react-native-toast-message`, with the type `success`, `error` or `info`. `AppToast` is rendered once, in `app/_layout.tsx`, and only sets how they look.
+- **A toast shows behind an open `Sheet`,** because a `Modal` draws above everything. Show the error inside the sheet, or close it first.
+
 ## Icons
 
 Redesigned screens use `lucide-react-native`, so mobile, web and Figma share one icon set (decided 2026-12-29). Screens not redesigned yet still use Ionicons, and each one switches in its own redesign ticket.
