@@ -5,166 +5,204 @@ export default function PrivacyPolicyScreen() {
     return (
         <LegalScreen
             title="Privacy Policy"
-            lastUpdated="December 28, 2026"
-            noticeTitle="Your Privacy Matters"
-            notice="This Privacy Policy explains how FitVerse collects, uses, and protects your personal information. We are committed to transparency and protecting your data privacy."
+            lastUpdated="December 29, 2026"
+            noticeTitle="The short version"
+            notice="We use your information to run FitVerse. We don't sell it, we don't show ads, and we don't use analytics or advertising trackers. You can delete your account at any time."
         >
-            <LegalSection title="1. Information We Collect">
-                <Paragraph strong>Account Information:</Paragraph>
-                <BulletList
-                    items={[
-                        'Username and display name',
-                        'Email address',
-                        'Password (hashed)',
-                        'Profile information (bio, location, gender, date of birth)',
-                        'Profile photo (stored via Cloudinary)',
-                    ]}
-                />
-                <Paragraph strong>Fitness Data:</Paragraph>
-                <BulletList
-                    items={[
-                        'Workout logs and exercise history',
-                        'Workout templates and custom exercises',
-                        'Nutrition entries and daily intake logs',
-                        'Custom meal categories',
-                        'Nutritional goals and preferences',
-                        'Posts, comments, and social interactions',
-                    ]}
-                />
-                <Paragraph strong>Usage Information:</Paragraph>
-                <BulletList
-                    items={[
-                        'Login activity and session data',
-                        'Feature usage and interaction patterns',
-                        'Device information and app version',
-                    ]}
-                />
-            </LegalSection>
-
-            <LegalSection title="2. How We Use Your Information">
-                <Paragraph>We use your information to:</Paragraph>
-                <BulletList
-                    items={[
-                        "Provide and maintain the Platform's functionality",
-                        'Authenticate your account and manage sessions',
-                        'Display your profile and fitness data',
-                        'Enable social features (following, posts, notifications)',
-                        'Track your nutrition and fitness progress',
-                        'Improve and optimize the Platform',
-                        'Communicate important updates or security notices',
-                        'Prevent fraud and ensure Platform security',
-                    ]}
-                />
-                <Paragraph strong>We do NOT:</Paragraph>
-                <BulletList
-                    items={[
-                        'Sell your personal information to third parties',
-                        'Share your data for advertising purposes',
-                        'Use your fitness data for any purpose other than providing services',
-                    ]}
-                />
-            </LegalSection>
-
-            <LegalSection title="3. Data Storage and Security">
-                <Paragraph strong>Database Storage:</Paragraph>
+            <LegalSection title="1. About This Policy">
                 <Paragraph>
-                    Your data is stored in databases with appropriate security measures:
-                </Paragraph>
-                <BulletList
-                    items={[
-                        'Passwords are hashed, never stored as plain text',
-                        'Secure database connections with authentication',
-                        'Regular security updates and patches',
-                    ]}
-                />
-                <Paragraph strong>Image Storage:</Paragraph>
-                <Paragraph>
-                    Profile photos and post images are stored using Cloudinary&apos;s secure cloud
-                    storage infrastructure with appropriate access controls.
-                </Paragraph>
-                <Paragraph strong>Authentication:</Paragraph>
-                <Paragraph>
-                    We use secure tokens stored in HTTP-only cookies to keep you signed in.
+                    This policy explains what personal information FitVerse (&quot;we&quot; or
+                    &quot;us&quot;) collects through its website and mobile app, why we use it, who
+                    receives it, and the choices you have.
                 </Paragraph>
             </LegalSection>
 
-            <LegalSection title="4. Third-Party Services">
-                <Paragraph>We integrate with the following third-party services:</Paragraph>
-                <Paragraph strong>FatSecret API:</Paragraph>
+            <LegalSection title="2. Information We Collect">
+                <Paragraph strong>Account and profile</Paragraph>
+                <BulletList
+                    items={[
+                        'Your name, username, email address and gender',
+                        'Your password, stored only as a hash, so we never keep the password itself',
+                        'If you add them: your photo, date of birth, height, weight and fitness goal',
+                    ]}
+                />
+                <Paragraph strong>Fitness and nutrition</Paragraph>
+                <BulletList
+                    items={[
+                        'Workouts, with their exercises, sets, weights, times and notes',
+                        'Workout templates and folders',
+                        'Food entries, custom meal categories and nutrition goals',
+                    ]}
+                />
+                <Paragraph strong>Social activity</Paragraph>
+                <BulletList
+                    items={[
+                        'Posts, photos, comments and likes',
+                        'Messages you send and receive, with their photos and shared templates',
+                        'Who you follow, who follows you and who you block',
+                    ]}
+                />
+                <Paragraph strong>Reports and support</Paragraph>
+                <BulletList
+                    items={[
+                        'Reports you make about other users, and reports about you',
+                        'Support requests, with any contact email you give us',
+                    ]}
+                />
+                <Paragraph strong>Technical information</Paragraph>
+                <BulletList
+                    items={[
+                        'A notification token for your phone, if you turn on notifications',
+                        'Basic connection details that every internet request includes, such as your IP address',
+                    ]}
+                />
                 <Paragraph>
-                    Used to provide nutritional information for food items. Your search queries are
-                    sent to FatSecret to retrieve nutritional data.
+                    Some of this, such as your weight and food entries, can say something about your
+                    health. Apart from your gender, which sign-up asks for, you choose whether to
+                    add it.
                 </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="3. How We Use Your Information">
+                <BulletList
+                    items={[
+                        'To create your account and keep you signed in',
+                        'To save and show your workouts, nutrition and progress',
+                        'To run the social features: profiles, posts, follows and messages',
+                        'To send notifications you turned on',
+                        'To answer support requests and review reports',
+                        'To keep FitVerse secure, prevent abuse and fix problems',
+                        'To meet our legal obligations',
+                    ]}
+                />
+                <Paragraph strong>
+                    We don&apos;t sell your personal information, use it for advertising, or share
+                    it with data brokers.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="4. What Other People Can See">
+                <Paragraph>
+                    FitVerse is a social app. Other users can see your profile, which includes your
+                    name, username, photo, gender, age, height, weight, goal, the date you joined,
+                    and your followers and following. They can also see your posts, comments and
+                    likes.
+                </Paragraph>
+                <Paragraph>
+                    If you don&apos;t want others to see an optional detail, such as your weight,
+                    don&apos;t add it to your profile.
+                </Paragraph>
+                <Paragraph>
+                    Messages are meant for you and the person you&apos;re talking to. They
+                    aren&apos;t end-to-end encrypted, so please don&apos;t send passwords or other
+                    highly sensitive information.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="5. Who We Share It With">
+                <Paragraph>
+                    We share information only with the services that help us run FitVerse, and only
+                    what each one needs:
+                </Paragraph>
+                <BulletList
+                    items={[
+                        'Hosting and database providers store and process the information in this policy',
+                        'Cloudinary stores profile, post and message photos',
+                        'FatSecret receives the food searches you make, but not your name or account',
+                        'Expo, Apple and Google deliver notifications, which can include a preview of a message',
+                    ]}
+                />
                 <LegalLink
-                    label="View FatSecret's Privacy Policy"
-                    url="https://www.fatsecret.com/privacy"
-                />
-                <Paragraph strong>Cloudinary:</Paragraph>
-                <Paragraph>
-                    Used for image hosting and optimization. Your uploaded images are stored on
-                    Cloudinary&apos;s servers.
-                </Paragraph>
-                <LegalLink
-                    label="View Cloudinary's Privacy Policy"
+                    label="Cloudinary's privacy policy"
                     url="https://cloudinary.com/privacy"
                 />
+                <LegalLink
+                    label="FatSecret's privacy policy"
+                    url="https://www.fatsecret.com/privacy"
+                />
+                <LegalLink label="Expo's privacy policy" url="https://expo.dev/privacy" />
+                <Paragraph>
+                    We may also share information if the law requires it, or to protect
+                    someone&apos;s safety. If FitVerse changes owner, your information may move to
+                    the new owner, who must follow this policy.
+                </Paragraph>
+                <Paragraph>
+                    These services may process your information in a country other than your own.
+                </Paragraph>
             </LegalSection>
 
-            <LegalSection title="5. Your Data Rights">
-                <Paragraph>You have the right to:</Paragraph>
+            <LegalSection title="6. Cookies and Data on Your Device">
+                <Paragraph>
+                    We use one cookie, which keeps you signed in for up to 30 days. We don&apos;t
+                    use advertising or analytics cookies.
+                </Paragraph>
+                <Paragraph>
+                    We also keep some data on your device so FitVerse works smoothly: your profile,
+                    your settings, a workout in progress and recent messages.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="7. How Long We Keep It">
+                <Paragraph>We keep your information while you have an account.</Paragraph>
+                <Paragraph>
+                    When you delete your account, we remove your personal information within 30
+                    days. We may keep reports, support requests and other records for longer when we
+                    need them to protect people, settle a dispute or follow the law.
+                </Paragraph>
+                <Paragraph>
+                    Workout templates you shared may stay with the people who saved a copy.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="8. Your Choices and Rights">
                 <BulletList
                     items={[
-                        'Access: View your personal data stored on the Platform',
-                        'Update: Modify your profile information and settings',
-                        'Delete: Request deletion of your account and associated data',
-                        'Export: Download your data in a portable format',
-                        'Object: Opt-out of certain data processing activities',
+                        'See and correct your profile in the app',
+                        'Delete your account in Settings',
+                        'Turn notifications and photo access on or off in your phone settings',
+                        'Email us to ask for a copy of your data, a correction or its deletion',
                     ]}
                 />
-            </LegalSection>
-
-            <LegalSection title="6. Data Retention">
                 <Paragraph>
-                    We retain your personal information for as long as your account is active or as
-                    needed to provide Platform services.
-                </Paragraph>
-                <Paragraph>
-                    When you delete your account, we will permanently remove your personal data
-                    within 30 days, except where retention is required for legal compliance or
-                    legitimate business purposes.
+                    Depending on where you live, you may have other rights, such as objecting to how
+                    we use your information or complaining to your data protection authority. We may
+                    ask you to confirm who you are before we act on a request.
                 </Paragraph>
             </LegalSection>
 
-            <LegalSection title="7. Children's Privacy">
+            <LegalSection title="9. Security">
                 <Paragraph>
-                    The Platform is not intended for users under the age of 13. We do not knowingly
-                    collect personal information from children under 13. If you believe we have
-                    inadvertently collected such information, please contact us immediately.
+                    We protect your information with measures such as encrypted connections and
+                    hashed passwords. No online service can promise complete security, so please use
+                    a strong password that you don&apos;t use anywhere else.
                 </Paragraph>
             </LegalSection>
 
-            <LegalSection title="8. Changes to This Policy">
+            <LegalSection title="10. Children's Privacy">
                 <Paragraph>
-                    We may update this Privacy Policy from time to time. We will notify you of any
-                    changes by updating the &quot;Last Updated&quot; date and posting the new
-                    policy.
-                </Paragraph>
-                <Paragraph>
-                    Continued use of the Platform after changes constitutes acceptance of the
-                    updated policy.
+                    FitVerse isn&apos;t for children under 13, and we don&apos;t knowingly collect
+                    their information. If you think a child has given us personal information,
+                    contact us and we&apos;ll delete it.
                 </Paragraph>
             </LegalSection>
 
-            <LegalSection title="9. Contact Us">
+            <LegalSection title="11. Changes to This Policy">
                 <Paragraph>
-                    If you have questions about this Privacy Policy or how we handle your data,
-                    please contact us:
+                    We may update this policy. When we do, we&apos;ll change the date at the top. If
+                    a change is significant, we&apos;ll take reasonable steps to tell you before it
+                    takes effect.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="12. Contact Us">
+                <Paragraph>
+                    For questions about your privacy, or to make a request about your data, email
+                    us:
                 </Paragraph>
                 <LegalLink
-                    label="Report Privacy Concern"
-                    url="https://github.com/xjohnfit/fit-verse/issues"
+                    label="contact@codewithxjohn.com"
+                    url="mailto:contact@codewithxjohn.com"
                 />
-                <LegalLink label="GitHub Repository" url="https://github.com/xjohnfit/fit-verse" />
             </LegalSection>
         </LegalScreen>
     );

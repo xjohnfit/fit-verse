@@ -8,144 +8,188 @@ export default function TermsOfServiceScreen() {
     return (
         <LegalScreen
             title="Terms of Service"
-            lastUpdated="December 28, 2026"
-            noticeTitle="Important Notice"
-            notice='FitVerse is currently in active development. By using this platform, you acknowledge that features may change and the service is provided "as is" for educational and demonstration purposes.'
+            lastUpdated="December 29, 2026"
+            noticeTitle="The short version"
+            notice="Be at least 13, treat people with respect, and only post what you have the right to share. FitVerse helps you track your fitness, but it doesn't give medical advice. The full terms below are what apply."
         >
-            <LegalSection title="1. Acceptance of Terms">
+            <LegalSection title="1. About These Terms">
                 <Paragraph>
-                    By accessing and using FitVerse (&quot;the Platform&quot;), you accept and agree
-                    to be bound by these Terms of Service. If you do not agree to these terms,
-                    please do not use the Platform.
-                </Paragraph>
-                <Paragraph>
-                    This Platform is a demonstration project for educational purposes and portfolio
-                    showcase.
-                </Paragraph>
-            </LegalSection>
-
-            <LegalSection title="2. User Accounts">
-                <Paragraph>
-                    To access certain features of the Platform, you must create an account. You
-                    agree to:
-                </Paragraph>
-                <BulletList
-                    items={[
-                        'Provide accurate and complete registration information',
-                        'Maintain the security of your password and account',
-                        'Accept responsibility for all activities under your account',
-                        'Notify us immediately of any unauthorized access',
-                    ]}
-                />
-            </LegalSection>
-
-            <LegalSection title="3. User Content and Conduct">
-                <Paragraph>
-                    You retain ownership of content you post on the Platform. By posting content,
-                    you grant us a non-exclusive license to use, display, and distribute your
-                    content within the Platform.
-                </Paragraph>
-                <Paragraph strong>You agree NOT to:</Paragraph>
-                <BulletList
-                    items={[
-                        'Post harmful, offensive, or inappropriate content',
-                        'Impersonate others or misrepresent your identity',
-                        'Engage in spam or unauthorized advertising',
-                        'Violate any applicable laws or regulations',
-                        "Attempt to compromise the Platform's security",
-                        'Harvest or collect user data without permission',
-                    ]}
-                />
-            </LegalSection>
-
-            <LegalSection title="4. Fitness and Health Disclaimer">
-                <Paragraph strong>Important Health Notice</Paragraph>
-                <Paragraph>
-                    The Platform provides fitness tracking and nutritional information for
-                    educational purposes only. This information is NOT medical advice and should not
-                    replace professional medical consultation.
+                    These Terms of Service are an agreement between you and FitVerse (&quot;we&quot;
+                    or &quot;us&quot;). They cover your use of the FitVerse website and mobile app
+                    (together, the &quot;Service&quot;).
                 </Paragraph>
                 <Paragraph>
-                    Before starting any fitness program or making dietary changes, consult with
-                    qualified healthcare professionals. We are not responsible for any health issues
-                    that may arise from using the Platform.
-                </Paragraph>
-            </LegalSection>
-
-            <LegalSection title="5. Third-Party Services">
-                <Paragraph>The Platform integrates with third-party services including:</Paragraph>
-                <BulletList
-                    items={[
-                        'FatSecret API for nutritional data',
-                        'Cloudinary for image storage and management',
-                    ]}
-                />
-                <Paragraph>
-                    Your use of these services is subject to their respective terms and conditions.
-                    We are not responsible for third-party service availability or accuracy.
-                </Paragraph>
-            </LegalSection>
-
-            <LegalSection title="6. Intellectual Property">
-                <Paragraph>
-                    This Platform is an open-source project licensed under the ISC License. The
-                    source code is available on GitHub.
+                    By creating an account or using the Service, you agree to these terms. If you
+                    don&apos;t agree, please don&apos;t use the Service.
                 </Paragraph>
                 <Paragraph>
-                    All original content, features, and functionality are owned by the project
-                    maintainers. Third-party libraries and services are subject to their respective
-                    licenses.
+                    The End User License Agreement also applies to the mobile app. Our Privacy
+                    Policy explains how we handle your personal information.
                 </Paragraph>
-                <LegalLink label="View on GitHub" url="https://github.com/xjohnfit/fit-verse" />
-            </LegalSection>
-
-            <LegalSection title="7. Limitation of Liability">
-                <Paragraph strong>
-                    THE PLATFORM IS PROVIDED &quot;AS IS&quot; WITHOUT WARRANTIES OF ANY KIND.
-                </Paragraph>
-                <Paragraph>
-                    To the maximum extent permitted by law, we shall not be liable for any indirect,
-                    incidental, special, consequential, or punitive damages resulting from your use
-                    or inability to use the Platform.
-                </Paragraph>
-                <Paragraph>
-                    This includes, but is not limited to, data loss, service interruptions, or any
-                    health-related issues arising from platform usage.
-                </Paragraph>
-            </LegalSection>
-
-            <LegalSection title="8. Service Modifications and Termination">
-                <Paragraph>We reserve the right to:</Paragraph>
-                <BulletList
-                    items={[
-                        'Modify or discontinue the Platform at any time',
-                        'Suspend or terminate accounts that violate these terms',
-                        'Update features and functionality without notice',
-                        'Change these Terms of Service with reasonable notice',
-                    ]}
-                />
-            </LegalSection>
-
-            <LegalSection title="9. Data and Privacy">
-                <Paragraph>
-                    Your use of the Platform is also governed by our Privacy Policy, which describes
-                    how we collect, use, and protect your information.
-                </Paragraph>
+                <LegalLink label="Read the EULA" onPress={() => router.push('/EULA')} />
                 <LegalLink
-                    label="View Privacy Policy"
+                    label="Read the Privacy Policy"
                     onPress={() => router.push('/privacyPolicy')}
                 />
             </LegalSection>
 
-            <LegalSection title="10. Contact Information">
+            <LegalSection title="2. Who Can Use FitVerse">
                 <Paragraph>
-                    For questions about these Terms of Service, please contact us through:
+                    You must be at least 13 years old, or older if the law where you live sets a
+                    higher age for using online services on your own. If you&apos;re under 18, a
+                    parent or guardian must agree to these terms for you.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="3. Your Account">
+                <Paragraph>You agree to:</Paragraph>
+                <BulletList
+                    items={[
+                        'Give accurate information and keep it up to date',
+                        'Keep your password private and not share your account',
+                        'Tell us promptly if you think someone else has used your account',
+                    ]}
+                />
+                <Paragraph>
+                    You&apos;re responsible for what happens under your account, unless it was used
+                    without your permission and through no fault of your own.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="4. Health and Safety">
+                <Paragraph strong>
+                    FitVerse is not a medical service, and nothing in it is medical advice.
+                </Paragraph>
+                <Paragraph>
+                    Workout and nutrition information is for general use only. Talk to a doctor or
+                    another qualified professional before you start a fitness program or change your
+                    diet, especially if you&apos;re pregnant, injured or have a health condition.
+                </Paragraph>
+                <Paragraph>
+                    Exercise carries a risk of injury. Stop and get medical help if you feel pain,
+                    dizziness or shortness of breath. In an emergency, call your local emergency
+                    number.
+                </Paragraph>
+                <Paragraph>
+                    Nutrition values are estimates and may be wrong or out of date. Always check the
+                    food&apos;s label if you have an allergy or a medical diet.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="5. Your Content">
+                <Paragraph>
+                    You own what you post, upload or send, such as posts, comments, photos, messages
+                    and workout templates.
+                </Paragraph>
+                <Paragraph>
+                    You give us permission to store, copy, resize and show that content, only as
+                    needed to run the Service. This permission is worldwide, non-exclusive and free
+                    of charge. It ends when the content is deleted from the Service, except for
+                    copies that other people already have, such as a template you shared with them.
+                </Paragraph>
+                <Paragraph>Only share content that you made or have permission to use.</Paragraph>
+            </LegalSection>
+
+            <LegalSection title="6. Community Rules">
+                <Paragraph strong>You agree not to:</Paragraph>
+                <BulletList
+                    items={[
+                        'Harass, threaten, bully or impersonate anyone',
+                        'Post hateful, violent, sexually explicit or illegal content',
+                        'Promote self-harm, eating disorders or dangerous training',
+                        "Share someone else's private information without permission",
+                        'Send spam or unauthorized advertising',
+                        "Collect other people's data from the Service",
+                        'Break, overload or get around the security of the Service',
+                    ]}
+                />
+                <Paragraph>
+                    You can report or block another user from their profile. We may remove content
+                    that breaks these rules.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="7. Third-Party Services">
+                <Paragraph>
+                    Parts of the Service depend on other companies, for example for food data, image
+                    storage and notifications. We don&apos;t control them, and we aren&apos;t
+                    responsible for their content or for times when they&apos;re unavailable.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="8. Our Intellectual Property">
+                <Paragraph>
+                    The FitVerse name, logo and design belong to us or our licensors. These terms
+                    don&apos;t give you the right to use them.
+                </Paragraph>
+                <Paragraph>
+                    The source code is published separately under the ISC License. Nothing in these
+                    terms limits the rights that license gives you.
                 </Paragraph>
                 <LegalLink
-                    label="Report an Issue"
-                    url="https://github.com/xjohnfit/fit-verse/issues"
+                    label="View the source code"
+                    url="https://github.com/xjohnfit/fit-verse"
                 />
-                <LegalLink label="GitHub Repository" url="https://github.com/xjohnfit/fit-verse" />
+            </LegalSection>
+
+            <LegalSection title="9. Changes to the Service">
+                <Paragraph>
+                    FitVerse is still in active development. We may add, change or remove features,
+                    and the Service may sometimes be unavailable.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="10. Suspension and Termination">
+                <Paragraph>
+                    You can stop using the Service at any time and delete your account in Settings.
+                </Paragraph>
+                <Paragraph>
+                    We may suspend or close your account if you seriously or repeatedly break these
+                    terms, if the law requires it, or to protect other people or the Service. If you
+                    think we made a mistake, contact us and we&apos;ll look at it again.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="11. Disclaimer of Warranties">
+                <Paragraph strong>
+                    THE SERVICE IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot;, WITHOUT
+                    WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, TO THE EXTENT THE LAW
+                    ALLOWS.
+                </Paragraph>
+                <Paragraph>
+                    We don&apos;t promise that the Service will be error-free or always available,
+                    that its information is accurate, or that you&apos;ll reach a particular fitness
+                    result.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="12. Limitation of Liability">
+                <Paragraph>
+                    To the extent the law allows, we aren&apos;t liable for indirect, incidental,
+                    special, consequential or punitive damages, or for lost data, that result from
+                    using the Service or being unable to use it.
+                </Paragraph>
+                <Paragraph>
+                    Some places don&apos;t allow these limits. Nothing in these terms excludes
+                    liability, or takes away consumer rights, that the law says can&apos;t be
+                    excluded.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="13. Changes to These Terms">
+                <Paragraph>
+                    We may update these terms. When we do, we&apos;ll change the date at the top. If
+                    a change is significant, we&apos;ll take reasonable steps to tell you before it
+                    takes effect. If you keep using the Service after that, the new terms apply.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="14. Contact Us">
+                <Paragraph>For questions about these terms, email us:</Paragraph>
+                <LegalLink
+                    label="contact@codewithxjohn.com"
+                    url="mailto:contact@codewithxjohn.com"
+                />
             </LegalSection>
         </LegalScreen>
     );

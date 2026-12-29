@@ -24,9 +24,9 @@ beforeEach(() => {
 
 describe('legal screens', () => {
     it.each([
-        ['Terms of Service', TermsOfServiceScreen, 'December 28, 2026', 10],
-        ['Privacy Policy', PrivacyPolicyScreen, 'December 28, 2026', 9],
-        ['End User License Agreement', EulaScreen, 'December 15, 2025', 10],
+        ['Terms of Service', TermsOfServiceScreen, 'December 29, 2026', 14],
+        ['Privacy Policy', PrivacyPolicyScreen, 'December 29, 2026', 12],
+        ['End User License Agreement', EulaScreen, 'December 29, 2026', 11],
     ])('shows the %s with its date and every section', async (title, Screen, date, sections) => {
         await render(<Screen />);
 
@@ -38,7 +38,9 @@ describe('legal screens', () => {
     it('opens the privacy policy from the terms', async () => {
         await render(<TermsOfServiceScreen />);
 
-        await userEvent.setup().press(screen.getByRole('link', { name: 'View Privacy Policy' }));
+        await userEvent
+            .setup()
+            .press(screen.getByRole('link', { name: 'Read the Privacy Policy' }));
 
         expect(mockPush).toHaveBeenCalledWith('/privacyPolicy');
     });
