@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type * as ReactNative from 'react-native';
 import { act, render, screen, waitFor } from '@testing-library/react-native';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
@@ -11,7 +12,7 @@ import { testUser } from '@/test-utils/renderWithStore';
 
 // The app's screens: one line of text stands in for them
 jest.mock('expo-router', () => {
-    const { Text } = require('react-native');
+    const { Text } = jest.requireActual<typeof ReactNative>('react-native');
     return { Stack: () => <Text>App screens</Text> };
 });
 
