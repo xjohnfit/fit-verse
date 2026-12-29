@@ -1,434 +1,251 @@
-import React, { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import Toast from 'react-native-toast-message';
+import AuthScreen from '@/components/auth/AuthScreen';
+import Button from '@/components/ui/Button';
+import Checkbox from '@/components/ui/Checkbox';
+import ChoiceField from '@/components/ui/ChoiceField';
+import FieldError from '@/components/ui/FieldError';
+import TextField from '@/components/ui/TextField';
+import { useAppDispatch } from '@/hooks/useRedux';
+import { useTheme } from '@/hooks/useTheme';
+import { getPasswordStrength } from '@/lib/getPasswordStrength';
+import { spacing, textStyles, type ThemeColors } from '@/lib/theme';
 import {
-    View,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    ActivityIndicator,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StatusBar,
-} from 'react-native';
-import { router } from 'expo-router';
-import { useRegisterMutation } from '../slices/usersApiSlice';
-import { setCredentials } from '../slices/authSlice';
-import { useDispatch } from 'react-redux';
-import { apiSlice } from '../slices/apiSlice';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { getPasswordStrength } from '../lib/getPasswordStrength';
-import { Ionicons } from '@expo/vector-icons';
-import RegisterStyles from '@/styles/auth/registerStyles';
+    validateSignUp,
+    type Gender,
+    type SignUpErrors,
+    type SignUpForm,
+} from '@/lib/validateSignUp';
+import { apiSlice } from '@/slices/apiSlice';
+import { setCredentials } from '@/slices/authSlice';
+import { useRegisterMutation } from '@/slices/usersApiSlice';
 
-export default function Register() {
-    const dispatch = useDispatch();
-    const insets = useSafeAreaInsets();
-    const styles = RegisterStyles();
+const EMPTY_FORM: SignUpForm = {
+    name: '',
+    username: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    gender: undefined,
+    agreesToTerms: false,
+};
+
+const GENDERS: { value: Gender; label: string }[] = [
+    { value: 'male', label: 'Male' },
+    { value: 'female', label: 'Female' },
+    { value: 'other', label: 'Other' },
+];
+
+// The API's messages for a value someone else already uses
+const TAKEN_ERRORS: Record<string, SignUpErrors> = {
+    'Username already in use': { username: 'That username is taken' },
+    'User already exists': { email: 'That email already has an account' },
+};
+
+export default function RegisterScreen() {
+    const [form, setForm] = useState(EMPTY_FORM);
+
+    // Errors: hidden until the first try, then they update while typing
+    const [hasTried, setHasTried] = useState(false);
+    const [takenErrors, setTakenErrors] = useState<SignUpErrors>({});
+    const formErrors = validateSignUp(form);
+    const errors: SignUpErrors = hasTried ? { ...takenErrors, ...formErrors } : {};
+
+    const router = useRouter();
+    const dispatch = useAppDispatch();
+    const { colors } = useTheme();
+    const styles = useMemo(() => createStyles(colors), [colors]);
     const [register, { isLoading }] = useRegisterMutation();
 
-    const [formData, setFormData] = useState({
-        name: '',
-        username: '',
-        email: '',
-        password: '',
-        confirmPassword: '',
-        gender: '',
-    });
-
-    const [showPassword, setShowPassword] = useState(false);
-    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-    const [agreeToTerms, setAgreeToTerms] = useState(false);
-    const [errors, setErrors] = useState<{ [key: string]: string }>({});
-
-    const passwordStrength = getPasswordStrength(formData.password);
-
-    const validateField = (field: string, value: string): string => {
-        let error = '';
-
-        switch (field) {
-            case 'name':
-                if (!value.trim()) {
-                    error = 'Name is required';
-                } else if (value.trim().length < 2) {
-                    error = 'Name must be at least 2 characters';
-                }
-                break;
-
-            case 'username':
-                if (!value.trim()) {
-                    error = 'Username is required';
-                } else if (value.length < 3) {
-                    error = 'Username must be at least 3 characters';
-                } else if (value.length > 20) {
-                    error = 'Username must be less than 20 characters';
-                } else if (/\s/.test(value)) {
-                    error = 'Username cannot contain spaces';
-                } else if (!/^[a-zA-Z0-9_.-]+$/.test(value)) {
-                    error =
-                        'Username can only contain letters, numbers, underscores, dashes, and dots';
-                } else if (/^\d+$/.test(value)) {
-                    error = 'Username cannot be only numbers';
-                }
-                break;
-
-            case 'email':
-                if (!value.trim()) {
-                    error = 'Email is required';
-                } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-                    error = 'Please enter a valid email address';
-                }
-                break;
-
-            case 'password':
-                if (!value) {
-                    error = 'Password is required';
-                } else if (value.length < 8) {
-                    error = 'Password must be at least 8 characters';
-                }
-                break;
-
-            case 'confirmPassword':
-                if (!value) {
-                    error = 'Please confirm your password';
-                } else if (value !== formData.password) {
-                    error = 'Passwords do not match';
-                }
-                break;
-        }
-
-        return error;
-    };
-
-    const handleInputChange = (field: string, value: string) => {
-        setFormData((prev) => ({
-            ...prev,
-            [field]: value,
-        }));
-
-        // Real-time validation
-        const error = validateField(field, value);
-        setErrors((prev) => ({
-            ...prev,
-            [field]: error,
-        }));
+    // Changes one field, and forgets that its old value was taken
+    const update = <Field extends keyof SignUpForm>(field: Field, value: SignUpForm[Field]) => {
+        setForm((current) => ({ ...current, [field]: value }));
+        setTakenErrors((current) => ({ ...current, [field]: undefined }));
     };
 
     const handleSubmit = async () => {
-        // Validate all fields
-        const newErrors: { [key: string]: string } = {};
+        setHasTried(true);
 
-        newErrors.name = validateField('name', formData.name);
-        newErrors.username = validateField('username', formData.username);
-        newErrors.email = validateField('email', formData.email);
-        newErrors.password = validateField('password', formData.password);
-        newErrors.confirmPassword = validateField('confirmPassword', formData.confirmPassword);
-
-        // Remove empty errors
-        Object.keys(newErrors).forEach((key) => {
-            if (!newErrors[key]) delete newErrors[key];
-        });
-
-        setErrors(newErrors);
-
-        // Check if there are any errors
-        if (Object.keys(newErrors).length > 0) {
-            return;
-        }
-
-        if (!agreeToTerms) {
-            alert('Please agree to the terms and conditions');
+        // The wrong field may be scrolled out of view, so say it here too
+        if (Object.keys(formErrors).length > 0) {
+            Toast.show({ type: 'error', text1: 'Check the fields marked in red' });
             return;
         }
 
         try {
-            const { confirmPassword, ...registerData } = formData;
-            const res = await register(registerData).unwrap();
+            const user = await register({
+                name: form.name.trim(),
+                username: form.username.trim(),
+                email: form.email.trim(),
+                password: form.password,
+                gender: form.gender,
+            }).unwrap();
+
+            // Forget anything loaded for a previous user
             dispatch(apiSlice.util.resetApiState());
-            dispatch(setCredentials({ ...res }));
-            router.replace('/(tabs)/dashboard' as any);
-        } catch (err: any) {
-            alert(err?.data?.message || 'Registration failed. Please try again.');
+            dispatch(setCredentials(user));
+            router.replace('/(tabs)/dashboard');
+        } catch (error) {
+            const message = (error as { data?: { message?: string } }).data?.message ?? '';
+            const taken = TAKEN_ERRORS[message];
+
+            if (taken) {
+                setTakenErrors(taken);
+                Toast.show({ type: 'error', text1: 'Check the fields marked in red' });
+            } else {
+                Toast.show({
+                    type: 'error',
+                    text1: "Couldn't create your account",
+                    text2: 'Check your connection and try again.',
+                });
+            }
         }
     };
 
     return (
-        <LinearGradient colors={['#1e3a8a', '#3b82f6', '#60a5fa']} style={{ flex: 1 }}>
-            <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
-            <View style={{ height: insets.top }} />
-            <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={{ flex: 1 }}
-            >
-                <ScrollView
-                    contentContainerStyle={{
-                        flexGrow: 1,
-                        paddingBottom: insets.bottom,
-                    }}
-                    showsVerticalScrollIndicator={false}
+        <AuthScreen
+            title="Create account"
+            switchText="Already have an account?"
+            switchLabel="Sign in"
+            // Replace, so going back from there returns to the welcome screen
+            onSwitch={() => router.replace('/login')}
+        >
+            {/* Name and username */}
+            <TextField
+                label="Full name"
+                value={form.name}
+                onChangeText={(value) => update('name', value)}
+                error={errors.name}
+                disabled={isLoading}
+                placeholder="Your name"
+                autoCapitalize="words"
+                autoComplete="name"
+            />
+            <TextField
+                label="Username"
+                value={form.username}
+                onChangeText={(value) => update('username', value)}
+                helper="3 to 20 letters, numbers, dots, dashes or underscores"
+                error={errors.username}
+                disabled={isLoading}
+                placeholder="Choose a username"
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="off"
+            />
+
+            {/* Email: iOS saves it with the password, because it's what people sign in with */}
+            <TextField
+                label="Email"
+                value={form.email}
+                onChangeText={(value) => update('email', value)}
+                error={errors.email}
+                disabled={isLoading}
+                placeholder="you@example.com"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="email"
+                textContentType="username"
+            />
+
+            {/* Password */}
+            <TextField
+                label="Password"
+                value={form.password}
+                onChangeText={(value) => update('password', value)}
+                helper={
+                    form.password
+                        ? `Password strength: ${getPasswordStrength(form.password)}`
+                        : undefined
+                }
+                error={errors.password}
+                disabled={isLoading}
+                placeholder="At least 8 characters"
+                secureTextEntry
+                autoComplete="new-password"
+            />
+            <TextField
+                label="Confirm password"
+                value={form.confirmPassword}
+                onChangeText={(value) => update('confirmPassword', value)}
+                error={errors.confirmPassword}
+                disabled={isLoading}
+                placeholder="Type it again"
+                secureTextEntry
+                autoComplete="new-password"
+            />
+
+            {/* Gender */}
+            <ChoiceField
+                label="Gender"
+                options={GENDERS}
+                value={form.gender}
+                onChange={(value) => update('gender', value)}
+                error={errors.gender}
+                disabled={isLoading}
+            />
+
+            {/* Terms: the links are outside the checkbox, so screen readers can reach them */}
+            <View>
+                <View style={styles.terms}>
+                    <Checkbox
+                        label="I agree to the Terms of Service and EULA"
+                        hideLabel
+                        checked={form.agreesToTerms}
+                        onChange={(value) => update('agreesToTerms', value)}
+                        disabled={isLoading}
+                    />
+                    <Text style={styles.termsText}>
+                        I agree to the{' '}
+                        <Text
+                            accessibilityRole="link"
+                            onPress={() => router.push('/TermsOfService')}
+                            style={styles.link}
+                        >
+                            Terms of Service
+                        </Text>{' '}
+                        and{' '}
+                        <Text
+                            accessibilityRole="link"
+                            onPress={() => router.push('/EULA')}
+                            style={styles.link}
+                        >
+                            EULA
+                        </Text>
+                    </Text>
+                </View>
+                {!!errors.agreesToTerms && <FieldError message={errors.agreesToTerms} />}
+            </View>
+
+            {/* Privacy policy */}
+            <Text style={styles.privacy}>
+                Read how we use your data in our{' '}
+                <Text
+                    accessibilityRole="link"
+                    onPress={() => router.push('/privacyPolicy')}
+                    style={styles.link}
                 >
-                    <View style={styles.container}>
-                        {/* Header */}
-                        <View style={styles.headerContainer}>
-                            <Text style={styles.headerTitle}>Create Account</Text>
-                            <Text style={styles.headerSubtitle}>Join FitVerse today</Text>
-                        </View>
+                    Privacy Policy
+                </Text>
+                .
+            </Text>
 
-                        {/* Form */}
-                        <View style={styles.formContainer}>
-                            {/* Name Field */}
-                            <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>Full Name</Text>
-                                <TextInput
-                                    value={formData.name}
-                                    onChangeText={(value) => handleInputChange('name', value)}
-                                    placeholder="Enter your full name"
-                                    placeholderTextColor="#FFFFFF"
-                                    autoCapitalize="words"
-                                    style={[
-                                        styles.textInput,
-                                        errors.name && { borderColor: '#EF4444', borderWidth: 2 },
-                                    ]}
-                                />
-                                {errors.name && (
-                                    <Text style={{ color: '#FCA5A5', fontSize: 12, marginTop: 4 }}>
-                                        {errors.name}
-                                    </Text>
-                                )}
-                            </View>
-
-                            {/* Username Field */}
-                            <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>Username</Text>
-                                <TextInput
-                                    value={formData.username}
-                                    onChangeText={(value) => handleInputChange('username', value)}
-                                    placeholder="Choose a username"
-                                    placeholderTextColor="#FFFFFF"
-                                    autoCapitalize="none"
-                                    autoComplete="off"
-                                    style={[
-                                        styles.textInput,
-                                        errors.username && {
-                                            borderColor: '#EF4444',
-                                            borderWidth: 2,
-                                        },
-                                    ]}
-                                />
-                                {errors.username && (
-                                    <Text style={{ color: '#FCA5A5', fontSize: 12, marginTop: 4 }}>
-                                        {errors.username}
-                                    </Text>
-                                )}
-                            </View>
-
-                            {/* Email Field */}
-                            <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>Email Address</Text>
-                                <TextInput
-                                    value={formData.email}
-                                    onChangeText={(value) => handleInputChange('email', value)}
-                                    placeholder="Enter your email"
-                                    placeholderTextColor="#FFFFFF"
-                                    keyboardType="email-address"
-                                    autoCapitalize="none"
-                                    autoComplete="off"
-                                    style={[
-                                        styles.textInput,
-                                        errors.email && { borderColor: '#EF4444', borderWidth: 2 },
-                                    ]}
-                                />
-                                {errors.email && (
-                                    <Text style={{ color: '#FCA5A5', fontSize: 12, marginTop: 4 }}>
-                                        {errors.email}
-                                    </Text>
-                                )}
-                            </View>
-
-                            {/* Password Field */}
-                            <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>Password</Text>
-                                <View
-                                    style={[
-                                        styles.passwordContainer,
-                                        (errors.password || errors.confirmPassword) && {
-                                            borderColor: '#EF4444',
-                                            borderWidth: 2,
-                                        },
-                                    ]}
-                                >
-                                    <TextInput
-                                        value={formData.password}
-                                        onChangeText={(value) =>
-                                            handleInputChange('password', value)
-                                        }
-                                        placeholder="Create a password"
-                                        placeholderTextColor="#FFFFFF"
-                                        secureTextEntry={!showPassword}
-                                        autoCapitalize="none"
-                                        textContentType="oneTimeCode"
-                                        style={styles.passwordInput}
-                                    />
-                                    <TouchableOpacity
-                                        onPress={() => setShowPassword(!showPassword)}
-                                        style={styles.passwordToggle}
-                                    >
-                                        {showPassword ? (
-                                            <Ionicons name="eye" size={24} color="white" />
-                                        ) : (
-                                            <Ionicons name="eye-off" size={24} color="white" />
-                                        )}
-                                    </TouchableOpacity>
-                                </View>
-                                {errors.password ? (
-                                    <Text style={{ color: '#FCA5A5', fontSize: 12, marginTop: 4 }}>
-                                        {errors.password}
-                                    </Text>
-                                ) : (
-                                    formData.password && (
-                                        <Text style={styles.passwordStrengthText}>
-                                            Password strength: {passwordStrength.text}
-                                        </Text>
-                                    )
-                                )}
-                            </View>
-
-                            {/* Confirm Password Field */}
-                            <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>Confirm Password</Text>
-                                <View
-                                    style={[
-                                        styles.passwordContainer,
-                                        (errors.password || errors.confirmPassword) && {
-                                            borderColor: '#EF4444',
-                                            borderWidth: 2,
-                                        },
-                                    ]}
-                                >
-                                    <TextInput
-                                        value={formData.confirmPassword}
-                                        onChangeText={(value) =>
-                                            handleInputChange('confirmPassword', value)
-                                        }
-                                        placeholder="Confirm your password"
-                                        placeholderTextColor="#FFFFFF"
-                                        secureTextEntry={!showConfirmPassword}
-                                        autoCapitalize="none"
-                                        textContentType="oneTimeCode"
-                                        style={styles.passwordInput}
-                                    />
-                                    <TouchableOpacity
-                                        onPress={() => setShowConfirmPassword(!showConfirmPassword)}
-                                        style={styles.passwordToggle}
-                                    >
-                                        {showConfirmPassword ? (
-                                            <Ionicons name="eye" size={24} color="white" />
-                                        ) : (
-                                            <Ionicons name="eye-off" size={24} color="white" />
-                                        )}
-                                    </TouchableOpacity>
-                                </View>
-                                {errors.confirmPassword && (
-                                    <Text style={{ color: '#FCA5A5', fontSize: 12, marginTop: 4 }}>
-                                        {errors.confirmPassword}
-                                    </Text>
-                                )}
-                            </View>
-
-                            {/* Gender Field */}
-                            <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>Gender</Text>
-                                <View style={styles.genderRow}>
-                                    {['male', 'female', 'other'].map((gender) => (
-                                        <TouchableOpacity
-                                            key={gender}
-                                            onPress={() => handleInputChange('gender', gender)}
-                                            style={[
-                                                styles.genderButton,
-                                                formData.gender === gender
-                                                    ? styles.genderButtonActive
-                                                    : styles.genderButtonInactive,
-                                            ]}
-                                        >
-                                            <Text
-                                                style={[
-                                                    styles.genderButtonText,
-                                                    formData.gender === gender
-                                                        ? styles.genderButtonTextActive
-                                                        : styles.genderButtonTextInactive,
-                                                ]}
-                                            >
-                                                {gender.charAt(0).toUpperCase() + gender.slice(1)}
-                                            </Text>
-                                        </TouchableOpacity>
-                                    ))}
-                                </View>
-                            </View>
-
-                            {/* Terms and Conditions */}
-                            <TouchableOpacity
-                                onPress={() => setAgreeToTerms(!agreeToTerms)}
-                                style={styles.termsContainer}
-                            >
-                                <View
-                                    style={[
-                                        styles.checkbox,
-                                        agreeToTerms
-                                            ? styles.checkboxChecked
-                                            : styles.checkboxUnchecked,
-                                    ]}
-                                >
-                                    {agreeToTerms && (
-                                        <Ionicons name="checkmark" size={14} color="#3b82f6" />
-                                    )}
-                                </View>
-                                <Text style={styles.termsText}>
-                                    I agree to the{' '}
-                                    <Text
-                                        style={styles.termsLink}
-                                        onPress={() => router.push('/TermsOfService')}
-                                    >
-                                        Terms of Service
-                                    </Text>
-                                    {' & '}
-                                    <Text
-                                        style={styles.termsLink}
-                                        onPress={() => router.push('/EULA')}
-                                    >
-                                        EULA
-                                    </Text>
-                                </Text>
-                            </TouchableOpacity>
-
-                            {/* Submit Button */}
-                            <TouchableOpacity
-                                onPress={handleSubmit}
-                                disabled={isLoading}
-                                style={[
-                                    styles.submitButton,
-                                    isLoading
-                                        ? styles.submitButtonDisabled
-                                        : styles.submitButtonActive,
-                                ]}
-                            >
-                                {isLoading ? (
-                                    <ActivityIndicator color="#2563EB" />
-                                ) : (
-                                    <Text style={styles.submitButtonText}>Create Account</Text>
-                                )}
-                            </TouchableOpacity>
-                        </View>
-
-                        {/* Login Link */}
-                        <View style={styles.loginLinkContainer}>
-                            <Text style={styles.loginText}>Already have an account? </Text>
-                            <TouchableOpacity onPress={() => router.push('/login')}>
-                                <Text style={styles.loginLink}>Sign In</Text>
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-                </ScrollView>
-            </KeyboardAvoidingView>
-        </LinearGradient>
+            <Button
+                label={isLoading ? 'Creating account…' : 'Create account'}
+                onPress={handleSubmit}
+                loading={isLoading}
+            />
+        </AuthScreen>
     );
 }
+
+const createStyles = (colors: ThemeColors) =>
+    StyleSheet.create({
+        terms: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+        termsText: { ...textStyles.small, flex: 1, color: colors.foreground },
+        privacy: { ...textStyles.small, color: colors.mutedForeground },
+        link: { color: colors.link, textDecorationLine: 'underline' },
+    });

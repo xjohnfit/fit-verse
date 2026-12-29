@@ -46,4 +46,10 @@ describe('TextField', () => {
         expect(screen.getByLabelText('Password')).toHaveProp('autoCapitalize', 'none');
         expect(screen.getByLabelText('Password')).toHaveProp('autoCorrect', false);
     });
+    it('can be marked wrong without a message', async () => {
+        await render(<TextField label="Email" helper="We never share it" invalid />);
+
+        expect(screen.getByText('We never share it')).toBeOnTheScreen();
+        expect(screen.getByLabelText('Email').parent).toHaveStyle({ borderWidth: 2 });
+    });
 });

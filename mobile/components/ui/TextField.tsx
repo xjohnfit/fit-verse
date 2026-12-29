@@ -1,6 +1,6 @@
-import { useMemo, useState, type ComponentProps } from 'react';
+import { useMemo, useState, type ComponentProps, type Ref } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import CircleExclamationPoint from 'lucide-react-native/icons/circle-exclamation-point';
+import FieldError from '@/components/ui/FieldError';
 import Eye from 'lucide-react-native/icons/eye';
 import EyeOff from 'lucide-react-native/icons/eye-off';
 import IconButton from '@/components/ui/IconButton';
@@ -12,9 +12,13 @@ type TextFieldProps = Omit<
     ComponentProps<typeof TextInput>,
     'style' | 'editable' | 'accessibilityLabel' | 'accessibilityHint'
 > & {
+    // Lets a screen focus the field
+    ref?: Ref<TextInput>;
     label: string;
     helper?: string;
     error?: string;
+    // Red border with no message, when another field explains the problem
+    invalid?: boolean;
     disabled?: boolean;
 };
 
@@ -22,6 +26,7 @@ export default function TextField({
     label,
     helper,
     error,
+    invalid = false,
     disabled = false,
     secureTextEntry = false,
     onFocus,
@@ -35,13 +40,14 @@ export default function TextField({
 
     // An error replaces the helper text
     const message = error || helper;
+    const isInvalid = invalid || !!error;
 
     return (
         <View style={styles.container}>
             <Text style={styles.label}>{label}</Text>
-
-            {/* Input box */}
-            <View style={[styles.box, isFocused && styles.boxFocused, !!error && styles.boxError]}>
+            <View
+                style={[styles.box, isFocused && styles.boxFocused, isInvalid && styles.boxError]}
+            >
                 <TextInput
                     // A visible password is normal text, which iOS would capitalize and correct
                     autoCapitalize={secureTextEntry ? 'none' : undefined}
@@ -75,13 +81,11 @@ export default function TextField({
                     </View>
                 )}
             </View>
-
             {/* Helper text or error */}
-            {!!message && (
-                <View style={styles.messageRow}>
-                    {!!error && <CircleExclamationPoint size={16} color={colors.destructive} />}
-                    <Text style={[styles.message, !!error && styles.messageError]}>{message}</Text>
-                </View>
+            {error ? (
+                <FieldError message={error} />
+            ) : (
+                !!helper && <Text style={styles.helper}>{helper}</Text>
             )}
         </View>
     );
@@ -127,8 +131,5 @@ const createStyles = (colors: ThemeColors) =>
         // Lines the 24px icon up with the padding, inside its 44px touch target
         eye: { marginRight: -10 },
 
-        // Helper text or error
-        messageRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-        message: { ...textStyles.caption, flex: 1, color: colors.mutedForeground },
-        messageError: { color: colors.destructive },
+        helper: { ...textStyles.caption, color: colors.mutedForeground },
     });

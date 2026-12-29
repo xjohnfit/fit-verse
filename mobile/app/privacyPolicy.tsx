@@ -1,683 +1,209 @@
-import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, useColorScheme, Linking } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import SafeScreen from '@/components/layout/SafeScreen';
-import privacyPolicyStyles from '@/styles/onboarding/privacyPolicyStyles';
+import LegalScreen from '@/components/legal/LegalScreen';
+import { BulletList, LegalLink, LegalSection, Paragraph } from '@/components/legal/LegalText';
 
-const PrivacyPolicy = () => {
-    const router = useRouter();
-    const colorScheme = useColorScheme();
-    const isDark = colorScheme === 'dark';
-
-    const openLink = (url: string) => {
-        Linking.openURL(url);
-    };
-
+export default function PrivacyPolicyScreen() {
     return (
-        <SafeScreen>
-            <View
-                style={[
-                    privacyPolicyStyles.container,
-                    isDark
-                        ? privacyPolicyStyles.darkBackground
-                        : privacyPolicyStyles.lightBackground,
-                ]}
-            >
-                {/* Header */}
-                <View
-                    style={[
-                        privacyPolicyStyles.header,
-                        isDark ? privacyPolicyStyles.headerDark : privacyPolicyStyles.headerLight,
+        <LegalScreen
+            title="Privacy Policy"
+            lastUpdated="December 29, 2026"
+            noticeTitle="The short version"
+            notice="We use your information to run FitVerse. We don't sell it, we don't show ads, and we don't use analytics or advertising trackers. You can delete your account at any time."
+        >
+            <LegalSection title="1. About This Policy">
+                <Paragraph>
+                    This policy explains what personal information FitVerse (&quot;we&quot; or
+                    &quot;us&quot;) collects through its website and mobile app, why we use it, who
+                    receives it, and the choices you have.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="2. Information We Collect">
+                <Paragraph strong>Account and profile</Paragraph>
+                <BulletList
+                    items={[
+                        'Your name, username, email address and gender',
+                        'Your password, stored only as a hash, so we never keep the password itself',
+                        'If you add them: your photo, date of birth, height, weight and fitness goal',
                     ]}
-                >
-                    <View style={privacyPolicyStyles.headerRow}>
-                        <TouchableOpacity
-                            onPress={() => router.back()}
-                            style={privacyPolicyStyles.backButton}
-                        >
-                            <Ionicons
-                                name="arrow-back"
-                                size={24}
-                                color={isDark ? '#FFFFFF' : '#111827'}
-                            />
-                        </TouchableOpacity>
-                        <View style={privacyPolicyStyles.headerTextContainer}>
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.headerTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.headerTitleDark
-                                        : privacyPolicyStyles.headerTitleLight,
-                                ]}
-                            >
-                                Privacy Policy
-                            </Text>
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.headerSubtitle,
-                                    isDark
-                                        ? privacyPolicyStyles.headerSubtitleDark
-                                        : privacyPolicyStyles.headerSubtitleLight,
-                                ]}
-                            >
-                                Last Updated: December 28, 2026
-                            </Text>
-                        </View>
-                    </View>
-                </View>
+                />
+                <Paragraph strong>Fitness and nutrition</Paragraph>
+                <BulletList
+                    items={[
+                        'Workouts, with their exercises, sets, weights, times and notes',
+                        'Workout templates and folders',
+                        'Food entries, custom meal categories and nutrition goals',
+                    ]}
+                />
+                <Paragraph strong>Social activity</Paragraph>
+                <BulletList
+                    items={[
+                        'Posts, photos, comments and likes',
+                        'Messages you send and receive, with their photos and shared templates',
+                        'Who you follow, who follows you and who you block',
+                    ]}
+                />
+                <Paragraph strong>Reports and support</Paragraph>
+                <BulletList
+                    items={[
+                        'Reports you make about other users, and reports about you',
+                        'Support requests, with any contact email you give us',
+                    ]}
+                />
+                <Paragraph strong>Technical information</Paragraph>
+                <BulletList
+                    items={[
+                        'A notification token for your phone, if you turn on notifications',
+                        'Basic connection details that every internet request includes, such as your IP address',
+                    ]}
+                />
+                <Paragraph>
+                    Some of this, such as your weight and food entries, can say something about your
+                    health. Apart from your gender, which sign-up asks for, you choose whether to
+                    add it.
+                </Paragraph>
+            </LegalSection>
 
-                {/* Content */}
-                <ScrollView
-                    style={privacyPolicyStyles.scrollView}
-                    showsVerticalScrollIndicator={false}
-                >
-                    {/* Notice Banner */}
-                    <View
-                        style={[
-                            privacyPolicyStyles.noticeBanner,
-                            isDark
-                                ? privacyPolicyStyles.noticeBannerDark
-                                : privacyPolicyStyles.noticeBannerLight,
-                        ]}
-                    >
-                        <View style={privacyPolicyStyles.noticeBannerRow}>
-                            <View
-                                style={[
-                                    privacyPolicyStyles.noticeIconContainer,
-                                    isDark
-                                        ? privacyPolicyStyles.noticeIconContainerDark
-                                        : privacyPolicyStyles.noticeIconContainerLight,
-                                ]}
-                            >
-                                <Ionicons name="shield-checkmark" size={24} color="#10b981" />
-                            </View>
-                            <View style={privacyPolicyStyles.noticeTextContainer}>
-                                <Text
-                                    style={[
-                                        privacyPolicyStyles.noticeTitle,
-                                        isDark
-                                            ? privacyPolicyStyles.noticeTitleDark
-                                            : privacyPolicyStyles.noticeTitleLight,
-                                    ]}
-                                >
-                                    Your Privacy Matters
-                                </Text>
-                                <Text
-                                    style={[
-                                        privacyPolicyStyles.noticeText,
-                                        isDark
-                                            ? privacyPolicyStyles.noticeTextDark
-                                            : privacyPolicyStyles.noticeTextLight,
-                                    ]}
-                                >
-                                    This Privacy Policy explains how FitVerse collects, uses, and
-                                    protects your personal information. We are committed to
-                                    transparency and protecting your data privacy.
-                                </Text>
-                            </View>
-                        </View>
-                    </View>
+            <LegalSection title="3. How We Use Your Information">
+                <BulletList
+                    items={[
+                        'To create your account and keep you signed in',
+                        'To save and show your workouts, nutrition and progress',
+                        'To run the social features: profiles, posts, follows and messages',
+                        'To send notifications you turned on',
+                        'To answer support requests and review reports',
+                        'To keep FitVerse secure, prevent abuse and fix problems',
+                        'To meet our legal obligations',
+                    ]}
+                />
+                <Paragraph strong>
+                    We don&apos;t sell your personal information, use it for advertising, or share
+                    it with data brokers.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 1: Information We Collect */}
-                    <View style={privacyPolicyStyles.section}>
-                        <View style={privacyPolicyStyles.sectionHeader}>
-                            <Ionicons
-                                name="folder-open-outline"
-                                size={24}
-                                color="#3b82f6"
-                                style={privacyPolicyStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.sectionTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.sectionTitleDark
-                                        : privacyPolicyStyles.sectionTitleLight,
-                                ]}
-                            >
-                                1. Information We Collect
-                            </Text>
-                        </View>
+            <LegalSection title="4. What Other People Can See">
+                <Paragraph>
+                    FitVerse is a social app. Other users can see your profile, which includes your
+                    name, username, photo, gender, age, height, weight, goal, the date you joined,
+                    and your followers and following. They can also see your posts, comments and
+                    likes.
+                </Paragraph>
+                <Paragraph>
+                    If you don&apos;t want others to see an optional detail, such as your weight,
+                    don&apos;t add it to your profile.
+                </Paragraph>
+                <Paragraph>
+                    Messages are meant for you and the person you&apos;re talking to. They
+                    aren&apos;t end-to-end encrypted, so please don&apos;t send passwords or other
+                    highly sensitive information.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                privacyPolicyStyles.subsectionTitle,
-                                isDark
-                                    ? privacyPolicyStyles.subsectionTitleDark
-                                    : privacyPolicyStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            Account Information:
-                        </Text>
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            • Username and display name{'\n'}• Email address{'\n'}• Password
-                            (hashed){'\n'}• Profile information (bio, location, gender, date of
-                            birth){'\n'}• Profile photo (stored via Cloudinary)
-                        </Text>
+            <LegalSection title="5. Who We Share It With">
+                <Paragraph>
+                    We share information only with the services that help us run FitVerse, and only
+                    what each one needs:
+                </Paragraph>
+                <BulletList
+                    items={[
+                        'Hosting and database providers store and process the information in this policy',
+                        'Cloudinary stores profile, post and message photos',
+                        'FatSecret receives the food searches you make, but not your name or account',
+                        'Expo, Apple and Google deliver notifications, which can include a preview of a message',
+                    ]}
+                />
+                <LegalLink
+                    label="Cloudinary's privacy policy"
+                    url="https://cloudinary.com/privacy"
+                />
+                <LegalLink
+                    label="FatSecret's privacy policy"
+                    url="https://www.fatsecret.com/privacy"
+                />
+                <LegalLink label="Expo's privacy policy" url="https://expo.dev/privacy" />
+                <Paragraph>
+                    We may also share information if the law requires it, or to protect
+                    someone&apos;s safety. If FitVerse changes owner, your information may move to
+                    the new owner, who must follow this policy.
+                </Paragraph>
+                <Paragraph>
+                    These services may process your information in a country other than your own.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                privacyPolicyStyles.subsectionTitle,
-                                isDark
-                                    ? privacyPolicyStyles.subsectionTitleDark
-                                    : privacyPolicyStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            Fitness Data:
-                        </Text>
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            • Workout logs and exercise history{'\n'}• Workout templates and custom
-                            exercises{'\n'}• Nutrition entries and daily intake logs{'\n'}• Custom
-                            meal categories{'\n'}• Nutritional goals and preferences{'\n'}• Posts,
-                            comments, and social interactions
-                        </Text>
+            <LegalSection title="6. Cookies and Data on Your Device">
+                <Paragraph>
+                    We use one cookie, which keeps you signed in for up to 30 days. We don&apos;t
+                    use advertising or analytics cookies.
+                </Paragraph>
+                <Paragraph>
+                    We also keep some data on your device so FitVerse works smoothly: your profile,
+                    your settings, a workout in progress and recent messages.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                privacyPolicyStyles.subsectionTitle,
-                                isDark
-                                    ? privacyPolicyStyles.subsectionTitleDark
-                                    : privacyPolicyStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            Usage Information:
-                        </Text>
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            • Login activity and session data{'\n'}• Feature usage and interaction
-                            patterns{'\n'}• Device information and app version
-                        </Text>
-                    </View>
+            <LegalSection title="7. How Long We Keep It">
+                <Paragraph>We keep your information while you have an account.</Paragraph>
+                <Paragraph>
+                    When you delete your account, we remove your personal information within 30
+                    days. We may keep reports, support requests and other records for longer when we
+                    need them to protect people, settle a dispute or follow the law.
+                </Paragraph>
+                <Paragraph>
+                    Workout templates you shared may stay with the people who saved a copy.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 2: How We Use Your Information */}
-                    <View style={privacyPolicyStyles.section}>
-                        <View style={privacyPolicyStyles.sectionHeader}>
-                            <Ionicons
-                                name="eye-outline"
-                                size={24}
-                                color="#8b5cf6"
-                                style={privacyPolicyStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.sectionTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.sectionTitleDark
-                                        : privacyPolicyStyles.sectionTitleLight,
-                                ]}
-                            >
-                                2. How We Use Your Information
-                            </Text>
-                        </View>
+            <LegalSection title="8. Your Choices and Rights">
+                <BulletList
+                    items={[
+                        'See and correct your profile in the app',
+                        'Delete your account in Settings',
+                        'Turn notifications and photo access on or off in your phone settings',
+                        'Email us to ask for a copy of your data, a correction or its deletion',
+                    ]}
+                />
+                <Paragraph>
+                    Depending on where you live, you may have other rights, such as objecting to how
+                    we use your information or complaining to your data protection authority. We may
+                    ask you to confirm who you are before we act on a request.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            We use your information to:{'\n\n'}• Provide and maintain the
-                            Platform&apos;s functionality{'\n'}• Authenticate your account and
-                            manage sessions{'\n'}• Display your profile and fitness data{'\n'}•
-                            Enable social features (following, posts, notifications){'\n'}• Track
-                            your nutrition and fitness progress{'\n'}• Improve and optimize the
-                            Platform{'\n'}• Communicate important updates or security notices{'\n'}•
-                            Prevent fraud and ensure Platform security
-                        </Text>
+            <LegalSection title="9. Security">
+                <Paragraph>
+                    We protect your information with measures such as encrypted connections and
+                    hashed passwords. No online service can promise complete security, so please use
+                    a strong password that you don&apos;t use anywhere else.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                privacyPolicyStyles.subsectionTitle,
-                                isDark
-                                    ? privacyPolicyStyles.subsectionTitleDark
-                                    : privacyPolicyStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            We do NOT:
-                        </Text>
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            • Sell your personal information to third parties{'\n'}• Share your data
-                            for advertising purposes{'\n'}• Use your fitness data for any purpose
-                            other than providing services
-                        </Text>
-                    </View>
+            <LegalSection title="10. Children's Privacy">
+                <Paragraph>
+                    FitVerse isn&apos;t for children under 13, and we don&apos;t knowingly collect
+                    their information. If you think a child has given us personal information,
+                    contact us and we&apos;ll delete it.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 3: Data Storage and Security */}
-                    <View style={privacyPolicyStyles.section}>
-                        <View style={privacyPolicyStyles.sectionHeader}>
-                            <Ionicons
-                                name="lock-closed-outline"
-                                size={24}
-                                color="#ef4444"
-                                style={privacyPolicyStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.sectionTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.sectionTitleDark
-                                        : privacyPolicyStyles.sectionTitleLight,
-                                ]}
-                            >
-                                3. Data Storage and Security
-                            </Text>
-                        </View>
+            <LegalSection title="11. Changes to This Policy">
+                <Paragraph>
+                    We may update this policy. When we do, we&apos;ll change the date at the top. If
+                    a change is significant, we&apos;ll take reasonable steps to tell you before it
+                    takes effect.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                privacyPolicyStyles.subsectionTitle,
-                                isDark
-                                    ? privacyPolicyStyles.subsectionTitleDark
-                                    : privacyPolicyStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            Database Storage:
-                        </Text>
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            Your data is stored in databases with appropriate security measures:
-                            {'\n\n'}• Passwords are hashed, never stored as plain text{'\n'}• Secure
-                            database connections with authentication{'\n'}• Regular security updates
-                            and patches
-                        </Text>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.subsectionTitle,
-                                isDark
-                                    ? privacyPolicyStyles.subsectionTitleDark
-                                    : privacyPolicyStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            Image Storage:
-                        </Text>
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            Profile photos and post images are stored using Cloudinary&apos;s secure
-                            cloud storage infrastructure with appropriate access controls.
-                        </Text>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.subsectionTitle,
-                                isDark
-                                    ? privacyPolicyStyles.subsectionTitleDark
-                                    : privacyPolicyStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            Authentication:
-                        </Text>
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            We use secure tokens stored in HTTP-only cookies to keep you signed in.
-                        </Text>
-                    </View>
-
-                    {/* Section 4: Third-Party Services */}
-                    <View style={privacyPolicyStyles.section}>
-                        <View style={privacyPolicyStyles.sectionHeader}>
-                            <Ionicons
-                                name="cloud-outline"
-                                size={24}
-                                color="#6366f1"
-                                style={privacyPolicyStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.sectionTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.sectionTitleDark
-                                        : privacyPolicyStyles.sectionTitleLight,
-                                ]}
-                            >
-                                4. Third-Party Services
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            We integrate with the following third-party services:{'\n'}
-                        </Text>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.subsectionTitle,
-                                isDark
-                                    ? privacyPolicyStyles.subsectionTitleDark
-                                    : privacyPolicyStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            FatSecret API:
-                        </Text>
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            Used to provide nutritional information for food items. Your search
-                            queries are sent to FatSecret to retrieve nutritional data.
-                        </Text>
-                        <TouchableOpacity
-                            onPress={() => openLink('https://www.fatsecret.com/privacy')}
-                        >
-                            <Text style={privacyPolicyStyles.linkText}>
-                                View FatSecret&apos;s Privacy Policy →
-                            </Text>
-                        </TouchableOpacity>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.subsectionTitle,
-                                isDark
-                                    ? privacyPolicyStyles.subsectionTitleDark
-                                    : privacyPolicyStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            Cloudinary:
-                        </Text>
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            Used for image hosting and optimization. Your uploaded images are stored
-                            on Cloudinary&apos;s servers.
-                        </Text>
-                        <TouchableOpacity
-                            onPress={() => openLink('https://cloudinary.com/privacy')}
-                        >
-                            <Text style={privacyPolicyStyles.linkText}>
-                                View Cloudinary&apos;s Privacy Policy →
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
-
-                    {/* Section 5: Your Data Rights */}
-                    <View style={privacyPolicyStyles.section}>
-                        <View style={privacyPolicyStyles.sectionHeader}>
-                            <Ionicons
-                                name="shield-outline"
-                                size={24}
-                                color="#10b981"
-                                style={privacyPolicyStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.sectionTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.sectionTitleDark
-                                        : privacyPolicyStyles.sectionTitleLight,
-                                ]}
-                            >
-                                5. Your Data Rights
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            You have the right to:{'\n\n'}• Access: View your personal data stored
-                            on the Platform{'\n'}• Update: Modify your profile information and
-                            settings{'\n'}• Delete: Request deletion of your account and associated
-                            data{'\n'}• Export: Download your data in a portable format{'\n'}•
-                            Object: Opt-out of certain data processing activities
-                        </Text>
-                    </View>
-
-                    {/* Section 6: Data Retention */}
-                    <View style={privacyPolicyStyles.section}>
-                        <View style={privacyPolicyStyles.sectionHeader}>
-                            <Ionicons
-                                name="time-outline"
-                                size={24}
-                                color="#f59e0b"
-                                style={privacyPolicyStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.sectionTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.sectionTitleDark
-                                        : privacyPolicyStyles.sectionTitleLight,
-                                ]}
-                            >
-                                6. Data Retention
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            We retain your personal information for as long as your account is
-                            active or as needed to provide Platform services.{'\n\n'}
-                            When you delete your account, we will permanently remove your personal
-                            data within 30 days, except where retention is required for legal
-                            compliance or legitimate business purposes.
-                        </Text>
-                    </View>
-
-                    {/* Section 7: Children's Privacy */}
-                    <View style={privacyPolicyStyles.section}>
-                        <View style={privacyPolicyStyles.sectionHeader}>
-                            <Ionicons
-                                name="people-outline"
-                                size={24}
-                                color="#ec4899"
-                                style={privacyPolicyStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.sectionTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.sectionTitleDark
-                                        : privacyPolicyStyles.sectionTitleLight,
-                                ]}
-                            >
-                                7. Children&apos;s Privacy
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            The Platform is not intended for users under the age of 13. We do not
-                            knowingly collect personal information from children under 13. If you
-                            believe we have inadvertently collected such information, please contact
-                            us immediately.
-                        </Text>
-                    </View>
-
-                    {/* Section 8: Changes to This Policy */}
-                    <View style={privacyPolicyStyles.section}>
-                        <View style={privacyPolicyStyles.sectionHeader}>
-                            <Ionicons
-                                name="refresh-outline"
-                                size={24}
-                                color="#8b5cf6"
-                                style={privacyPolicyStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.sectionTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.sectionTitleDark
-                                        : privacyPolicyStyles.sectionTitleLight,
-                                ]}
-                            >
-                                8. Changes to This Policy
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            We may update this Privacy Policy from time to time. We will notify you
-                            of any changes by updating the &quot;Last Updated&quot; date and posting
-                            the new policy.{'\n\n'}
-                            Continued use of the Platform after changes constitutes acceptance of
-                            the updated policy.
-                        </Text>
-                    </View>
-
-                    {/* Section 9: Contact Us */}
-                    <View style={[privacyPolicyStyles.section, { marginBottom: 32 }]}>
-                        <View style={privacyPolicyStyles.sectionHeader}>
-                            <Ionicons
-                                name="mail-outline"
-                                size={24}
-                                color="#3b82f6"
-                                style={privacyPolicyStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.sectionTitle,
-                                    isDark
-                                        ? privacyPolicyStyles.sectionTitleDark
-                                        : privacyPolicyStyles.sectionTitleLight,
-                                ]}
-                            >
-                                9. Contact Us
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                privacyPolicyStyles.bodyText,
-                                isDark
-                                    ? privacyPolicyStyles.bodyTextDark
-                                    : privacyPolicyStyles.bodyTextLight,
-                            ]}
-                        >
-                            If you have questions about this Privacy Policy or how we handle your
-                            data, please contact us:
-                        </Text>
-
-                        <TouchableOpacity
-                            onPress={() => openLink('https://github.com/xjohnfit/fit-verse/issues')}
-                            style={privacyPolicyStyles.contactButton}
-                        >
-                            <Ionicons
-                                name="logo-github"
-                                size={20}
-                                color={isDark ? '#fff' : '#111827'}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.contactButtonText,
-                                    isDark
-                                        ? privacyPolicyStyles.contactButtonTextDark
-                                        : privacyPolicyStyles.contactButtonTextLight,
-                                ]}
-                            >
-                                Report Privacy Concern
-                            </Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity
-                            onPress={() => openLink('https://github.com/xjohnfit/fit-verse')}
-                            style={privacyPolicyStyles.contactButton}
-                        >
-                            <Ionicons
-                                name="logo-github"
-                                size={20}
-                                color={isDark ? '#fff' : '#111827'}
-                            />
-                            <Text
-                                style={[
-                                    privacyPolicyStyles.contactButtonText,
-                                    isDark
-                                        ? privacyPolicyStyles.contactButtonTextDark
-                                        : privacyPolicyStyles.contactButtonTextLight,
-                                ]}
-                            >
-                                GitHub Repository
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
-                </ScrollView>
-            </View>
-        </SafeScreen>
+            <LegalSection title="12. Contact Us">
+                <Paragraph>
+                    For questions about your privacy, or to make a request about your data, email
+                    us:
+                </Paragraph>
+                <LegalLink
+                    label="contact@codewithxjohn.com"
+                    url="mailto:contact@codewithxjohn.com"
+                />
+            </LegalSection>
+        </LegalScreen>
     );
-};
-
-export default PrivacyPolicy;
+}

@@ -1,609 +1,204 @@
-import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, useColorScheme, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import SafeScreen from '@/components/layout/SafeScreen';
-import termsOfServiceStyles from '@/styles/onboarding/termsOfServiceStyles';
+import LegalScreen from '@/components/legal/LegalScreen';
+import { BulletList, LegalLink, LegalSection, Paragraph } from '@/components/legal/LegalText';
 
-const TermsOfService = () => {
+export default function TermsOfServiceScreen() {
     const router = useRouter();
-    const colorScheme = useColorScheme();
-    const isDark = colorScheme === 'dark';
-
-    const openLink = (url: string) => {
-        Linking.openURL(url);
-    };
 
     return (
-        <SafeScreen>
-            <View
-                style={[
-                    termsOfServiceStyles.container,
-                    isDark
-                        ? termsOfServiceStyles.darkBackground
-                        : termsOfServiceStyles.lightBackground,
-                ]}
-            >
-                {/* Header */}
-                <View
-                    style={[
-                        termsOfServiceStyles.header,
-                        isDark ? termsOfServiceStyles.headerDark : termsOfServiceStyles.headerLight,
+        <LegalScreen
+            title="Terms of Service"
+            lastUpdated="December 29, 2026"
+            noticeTitle="The short version"
+            notice="Be at least 13, treat people with respect, and only post what you have the right to share. FitVerse helps you track your fitness, but it doesn't give medical advice. The full terms below are what apply."
+        >
+            <LegalSection title="1. About These Terms">
+                <Paragraph>
+                    These Terms of Service are an agreement between you and FitVerse (&quot;we&quot;
+                    or &quot;us&quot;). They cover your use of the FitVerse website and mobile app
+                    (together, the &quot;Service&quot;).
+                </Paragraph>
+                <Paragraph>
+                    By creating an account or using the Service, you agree to these terms. If you
+                    don&apos;t agree, please don&apos;t use the Service.
+                </Paragraph>
+                <Paragraph>
+                    The End User License Agreement also applies to the mobile app. Our Privacy
+                    Policy explains how we handle your personal information.
+                </Paragraph>
+                <LegalLink label="Read the EULA" onPress={() => router.push('/EULA')} />
+                <LegalLink
+                    label="Read the Privacy Policy"
+                    onPress={() => router.push('/privacyPolicy')}
+                />
+            </LegalSection>
+
+            <LegalSection title="2. Who Can Use FitVerse">
+                <Paragraph>
+                    You must be at least 13 years old, or older if the law where you live sets a
+                    higher age for using online services on your own. If you&apos;re under 18, a
+                    parent or guardian must agree to these terms for you.
+                </Paragraph>
+            </LegalSection>
+
+            <LegalSection title="3. Your Account">
+                <Paragraph>You agree to:</Paragraph>
+                <BulletList
+                    items={[
+                        'Give accurate information and keep it up to date',
+                        'Keep your password private and not share your account',
+                        'Tell us promptly if you think someone else has used your account',
                     ]}
-                >
-                    <View style={termsOfServiceStyles.headerRow}>
-                        <TouchableOpacity
-                            onPress={() => router.back()}
-                            style={termsOfServiceStyles.backButton}
-                        >
-                            <Ionicons
-                                name="arrow-back"
-                                size={24}
-                                color={isDark ? '#FFFFFF' : '#111827'}
-                            />
-                        </TouchableOpacity>
-                        <View style={termsOfServiceStyles.headerTextContainer}>
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.headerTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.headerTitleDark
-                                        : termsOfServiceStyles.headerTitleLight,
-                                ]}
-                            >
-                                Terms of Service
-                            </Text>
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.headerSubtitle,
-                                    isDark
-                                        ? termsOfServiceStyles.headerSubtitleDark
-                                        : termsOfServiceStyles.headerSubtitleLight,
-                                ]}
-                            >
-                                Last Updated: December 28, 2026
-                            </Text>
-                        </View>
-                    </View>
-                </View>
+                />
+                <Paragraph>
+                    You&apos;re responsible for what happens under your account, unless it was used
+                    without your permission and through no fault of your own.
+                </Paragraph>
+            </LegalSection>
 
-                {/* Content */}
-                <ScrollView
-                    style={termsOfServiceStyles.scrollView}
-                    showsVerticalScrollIndicator={false}
-                >
-                    {/* Notice Banner */}
-                    <View
-                        style={[
-                            termsOfServiceStyles.noticeBanner,
-                            isDark
-                                ? termsOfServiceStyles.noticeBannerDark
-                                : termsOfServiceStyles.noticeBannerLight,
-                        ]}
-                    >
-                        <View style={termsOfServiceStyles.noticeBannerRow}>
-                            <View
-                                style={[
-                                    termsOfServiceStyles.noticeIconContainer,
-                                    isDark
-                                        ? termsOfServiceStyles.noticeIconContainerDark
-                                        : termsOfServiceStyles.noticeIconContainerLight,
-                                ]}
-                            >
-                                <Ionicons name="alert-circle" size={24} color="#3b82f6" />
-                            </View>
-                            <View style={termsOfServiceStyles.noticeTextContainer}>
-                                <Text
-                                    style={[
-                                        termsOfServiceStyles.noticeTitle,
-                                        isDark
-                                            ? termsOfServiceStyles.noticeTitleDark
-                                            : termsOfServiceStyles.noticeTitleLight,
-                                    ]}
-                                >
-                                    Important Notice
-                                </Text>
-                                <Text
-                                    style={[
-                                        termsOfServiceStyles.noticeText,
-                                        isDark
-                                            ? termsOfServiceStyles.noticeTextDark
-                                            : termsOfServiceStyles.noticeTextLight,
-                                    ]}
-                                >
-                                    FitVerse is currently in active development. By using this
-                                    platform, you acknowledge that features may change and the
-                                    service is provided &quot;as is&quot; for educational and
-                                    demonstration purposes.
-                                </Text>
-                            </View>
-                        </View>
-                    </View>
+            <LegalSection title="4. Health and Safety">
+                <Paragraph strong>
+                    FitVerse is not a medical service, and nothing in it is medical advice.
+                </Paragraph>
+                <Paragraph>
+                    Workout and nutrition information is for general use only. Talk to a doctor or
+                    another qualified professional before you start a fitness program or change your
+                    diet, especially if you&apos;re pregnant, injured or have a health condition.
+                </Paragraph>
+                <Paragraph>
+                    Exercise carries a risk of injury. Stop and get medical help if you feel pain,
+                    dizziness or shortness of breath. In an emergency, call your local emergency
+                    number.
+                </Paragraph>
+                <Paragraph>
+                    Nutrition values are estimates and may be wrong or out of date. Always check the
+                    food&apos;s label if you have an allergy or a medical diet.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 1: Acceptance of Terms */}
-                    <View style={termsOfServiceStyles.section}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="checkmark-circle-outline"
-                                size={24}
-                                color="#10b981"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                1. Acceptance of Terms
-                            </Text>
-                        </View>
+            <LegalSection title="5. Your Content">
+                <Paragraph>
+                    You own what you post, upload or send, such as posts, comments, photos, messages
+                    and workout templates.
+                </Paragraph>
+                <Paragraph>
+                    You give us permission to store, copy, resize and show that content, only as
+                    needed to run the Service. This permission is worldwide, non-exclusive and free
+                    of charge. It ends when the content is deleted from the Service, except for
+                    copies that other people already have, such as a template you shared with them.
+                </Paragraph>
+                <Paragraph>Only share content that you made or have permission to use.</Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            By accessing and using FitVerse (&quot;the Platform&quot;), you accept
-                            and agree to be bound by these Terms of Service. If you do not agree to
-                            these terms, please do not use the Platform.{'\n\n'}
-                            This Platform is a demonstration project for educational purposes and
-                            portfolio showcase.
-                        </Text>
-                    </View>
+            <LegalSection title="6. Community Rules">
+                <Paragraph strong>You agree not to:</Paragraph>
+                <BulletList
+                    items={[
+                        'Harass, threaten, bully or impersonate anyone',
+                        'Post hateful, violent, sexually explicit or illegal content',
+                        'Promote self-harm, eating disorders or dangerous training',
+                        "Share someone else's private information without permission",
+                        'Send spam or unauthorized advertising',
+                        "Collect other people's data from the Service",
+                        'Break, overload or get around the security of the Service',
+                    ]}
+                />
+                <Paragraph>
+                    You can report or block another user from their profile. We may remove content
+                    that breaks these rules.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 2: User Accounts */}
-                    <View style={termsOfServiceStyles.section}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="person-circle-outline"
-                                size={24}
-                                color="#3b82f6"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                2. User Accounts
-                            </Text>
-                        </View>
+            <LegalSection title="7. Third-Party Services">
+                <Paragraph>
+                    Parts of the Service depend on other companies, for example for food data, image
+                    storage and notifications. We don&apos;t control them, and we aren&apos;t
+                    responsible for their content or for times when they&apos;re unavailable.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            To access certain features of the Platform, you must create an account.
-                            You agree to:{'\n\n'}✓ Provide accurate and complete registration
-                            information{'\n'}✓ Maintain the security of your password and account
-                            {'\n'}✓ Accept responsibility for all activities under your account
-                            {'\n'}✓ Notify us immediately of any unauthorized access
-                        </Text>
-                    </View>
+            <LegalSection title="8. Our Intellectual Property">
+                <Paragraph>
+                    The FitVerse name, logo and design belong to us or our licensors. These terms
+                    don&apos;t give you the right to use them.
+                </Paragraph>
+                <Paragraph>
+                    The source code is published separately under the ISC License. Nothing in these
+                    terms limits the rights that license gives you.
+                </Paragraph>
+                <LegalLink
+                    label="View the source code"
+                    url="https://github.com/xjohnfit/fit-verse"
+                />
+            </LegalSection>
 
-                    {/* Section 3: User Content and Conduct */}
-                    <View style={termsOfServiceStyles.section}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="document-text-outline"
-                                size={24}
-                                color="#8b5cf6"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                3. User Content and Conduct
-                            </Text>
-                        </View>
+            <LegalSection title="9. Changes to the Service">
+                <Paragraph>
+                    FitVerse is still in active development. We may add, change or remove features,
+                    and the Service may sometimes be unavailable.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            You retain ownership of content you post on the Platform. By posting
-                            content, you grant us a non-exclusive license to use, display, and
-                            distribute your content within the Platform.
-                        </Text>
+            <LegalSection title="10. Suspension and Termination">
+                <Paragraph>
+                    You can stop using the Service at any time and delete your account in Settings.
+                </Paragraph>
+                <Paragraph>
+                    We may suspend or close your account if you seriously or repeatedly break these
+                    terms, if the law requires it, or to protect other people or the Service. If you
+                    think we made a mistake, contact us and we&apos;ll look at it again.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                termsOfServiceStyles.subsectionTitle,
-                                isDark
-                                    ? termsOfServiceStyles.subsectionTitleDark
-                                    : termsOfServiceStyles.subsectionTitleLight,
-                            ]}
-                        >
-                            You agree NOT to:
-                        </Text>
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            • Post harmful, offensive, or inappropriate content{'\n'}• Impersonate
-                            others or misrepresent your identity{'\n'}• Engage in spam or
-                            unauthorized advertising{'\n'}• Violate any applicable laws or
-                            regulations{'\n'}• Attempt to compromise the Platform&apos;s security
-                            {'\n'}• Harvest or collect user data without permission
-                        </Text>
-                    </View>
+            <LegalSection title="11. Disclaimer of Warranties">
+                <Paragraph strong>
+                    THE SERVICE IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot;, WITHOUT
+                    WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, TO THE EXTENT THE LAW
+                    ALLOWS.
+                </Paragraph>
+                <Paragraph>
+                    We don&apos;t promise that the Service will be error-free or always available,
+                    that its information is accurate, or that you&apos;ll reach a particular fitness
+                    result.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 4: Fitness and Health Disclaimer */}
-                    <View style={termsOfServiceStyles.section}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="fitness-outline"
-                                size={24}
-                                color="#f59e0b"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                4. Fitness and Health Disclaimer
-                            </Text>
-                        </View>
+            <LegalSection title="12. Limitation of Liability">
+                <Paragraph>
+                    To the extent the law allows, we aren&apos;t liable for indirect, incidental,
+                    special, consequential or punitive damages, or for lost data, that result from
+                    using the Service or being unable to use it.
+                </Paragraph>
+                <Paragraph>
+                    Some places don&apos;t allow these limits. Nothing in these terms excludes
+                    liability, or takes away consumer rights, that the law says can&apos;t be
+                    excluded.
+                </Paragraph>
+            </LegalSection>
 
-                        <View
-                            style={[
-                                termsOfServiceStyles.warningBox,
-                                isDark
-                                    ? termsOfServiceStyles.warningBoxDark
-                                    : termsOfServiceStyles.warningBoxLight,
-                            ]}
-                        >
-                            <Ionicons name="warning" size={20} color="#f59e0b" />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.warningText,
-                                    isDark
-                                        ? termsOfServiceStyles.warningTextDark
-                                        : termsOfServiceStyles.warningTextLight,
-                                ]}
-                            >
-                                Important Health Notice
-                            </Text>
-                        </View>
+            <LegalSection title="13. Governing Law">
+                <Paragraph>
+                    The laws of the State of Connecticut, USA, apply to these terms, without regard
+                    to its conflict of law rules. If you live somewhere else, you also keep any
+                    consumer protections that the law where you live says can&apos;t be waived.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            The Platform provides fitness tracking and nutritional information for
-                            educational purposes only. This information is NOT medical advice and
-                            should not replace professional medical consultation.{'\n\n'}
-                            Before starting any fitness program or making dietary changes, consult
-                            with qualified healthcare professionals. We are not responsible for any
-                            health issues that may arise from using the Platform.
-                        </Text>
-                    </View>
+            <LegalSection title="14. Changes to These Terms">
+                <Paragraph>
+                    We may update these terms. When we do, we&apos;ll change the date at the top. If
+                    a change is significant, we&apos;ll take reasonable steps to tell you before it
+                    takes effect. If you keep using the Service after that, the new terms apply.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 5: Third-Party Services */}
-                    <View style={termsOfServiceStyles.section}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="link-outline"
-                                size={24}
-                                color="#6366f1"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                5. Third-Party Services
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            The Platform integrates with third-party services including:{'\n\n'}•
-                            FatSecret API for nutritional data{'\n'}• Cloudinary for image storage
-                            and management{'\n\n'}
-                            Your use of these services is subject to their respective terms and
-                            conditions. We are not responsible for third-party service availability
-                            or accuracy.
-                        </Text>
-                    </View>
-
-                    {/* Section 6: Intellectual Property */}
-                    <View style={termsOfServiceStyles.section}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="shield-checkmark-outline"
-                                size={24}
-                                color="#ec4899"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                6. Intellectual Property
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            This Platform is an open-source project licensed under the ISC License.
-                            The source code is available on GitHub.{'\n\n'}
-                            All original content, features, and functionality are owned by the
-                            project maintainers. Third-party libraries and services are subject to
-                            their respective licenses.
-                        </Text>
-
-                        <TouchableOpacity
-                            onPress={() => openLink('https://github.com/xjohnfit/fit-verse')}
-                        >
-                            <Text style={termsOfServiceStyles.linkText}>View on GitHub →</Text>
-                        </TouchableOpacity>
-                    </View>
-
-                    {/* Section 7: Limitation of Liability */}
-                    <View style={termsOfServiceStyles.section}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="alert-circle-outline"
-                                size={24}
-                                color="#ef4444"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                7. Limitation of Liability
-                            </Text>
-                        </View>
-
-                        <View
-                            style={[
-                                termsOfServiceStyles.warningBox,
-                                isDark
-                                    ? termsOfServiceStyles.warningBoxDark
-                                    : termsOfServiceStyles.warningBoxLight,
-                            ]}
-                        >
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.warningTextBold,
-                                    isDark
-                                        ? termsOfServiceStyles.warningTextDark
-                                        : termsOfServiceStyles.warningTextLight,
-                                ]}
-                            >
-                                THE PLATFORM IS PROVIDED &quot;AS IS&quot; WITHOUT WARRANTIES OF ANY
-                                KIND.
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            To the maximum extent permitted by law, we shall not be liable for any
-                            indirect, incidental, special, consequential, or punitive damages
-                            resulting from your use or inability to use the Platform.{'\n\n'}
-                            This includes, but is not limited to, data loss, service interruptions,
-                            or any health-related issues arising from platform usage.
-                        </Text>
-                    </View>
-
-                    {/* Section 8: Service Modifications */}
-                    <View style={termsOfServiceStyles.section}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="construct-outline"
-                                size={24}
-                                color="#14b8a6"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                8. Service Modifications and Termination
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            We reserve the right to:{'\n\n'}• Modify or discontinue the Platform at
-                            any time{'\n'}• Suspend or terminate accounts that violate these terms
-                            {'\n'}• Update features and functionality without notice{'\n'}• Change
-                            these Terms of Service with reasonable notice
-                        </Text>
-                    </View>
-
-                    {/* Section 9: Data and Privacy */}
-                    <View style={termsOfServiceStyles.section}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="lock-closed-outline"
-                                size={24}
-                                color="#8b5cf6"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                9. Data and Privacy
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            Your use of the Platform is also governed by our Privacy Policy, which
-                            describes how we collect, use, and protect your information.
-                        </Text>
-
-                        <TouchableOpacity onPress={() => router.push('/privacyPolicy')}>
-                            <Text style={termsOfServiceStyles.linkText}>View Privacy Policy →</Text>
-                        </TouchableOpacity>
-                    </View>
-
-                    {/* Section 10: Contact Information */}
-                    <View style={[termsOfServiceStyles.section, { marginBottom: 32 }]}>
-                        <View style={termsOfServiceStyles.sectionHeader}>
-                            <Ionicons
-                                name="mail-outline"
-                                size={24}
-                                color="#3b82f6"
-                                style={termsOfServiceStyles.sectionIcon}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.sectionTitle,
-                                    isDark
-                                        ? termsOfServiceStyles.sectionTitleDark
-                                        : termsOfServiceStyles.sectionTitleLight,
-                                ]}
-                            >
-                                10. Contact Information
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                termsOfServiceStyles.bodyText,
-                                isDark
-                                    ? termsOfServiceStyles.bodyTextDark
-                                    : termsOfServiceStyles.bodyTextLight,
-                            ]}
-                        >
-                            For questions about these Terms of Service, please contact us through:
-                        </Text>
-
-                        <TouchableOpacity
-                            onPress={() => openLink('https://github.com/xjohnfit/fit-verse/issues')}
-                            style={termsOfServiceStyles.contactButton}
-                        >
-                            <Ionicons
-                                name="logo-github"
-                                size={20}
-                                color={isDark ? '#fff' : '#111827'}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.contactButtonText,
-                                    isDark
-                                        ? termsOfServiceStyles.contactButtonTextDark
-                                        : termsOfServiceStyles.contactButtonTextLight,
-                                ]}
-                            >
-                                Report an Issue
-                            </Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity
-                            onPress={() => openLink('https://github.com/xjohnfit/fit-verse')}
-                            style={termsOfServiceStyles.contactButton}
-                        >
-                            <Ionicons
-                                name="logo-github"
-                                size={20}
-                                color={isDark ? '#fff' : '#111827'}
-                            />
-                            <Text
-                                style={[
-                                    termsOfServiceStyles.contactButtonText,
-                                    isDark
-                                        ? termsOfServiceStyles.contactButtonTextDark
-                                        : termsOfServiceStyles.contactButtonTextLight,
-                                ]}
-                            >
-                                GitHub Repository
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
-                </ScrollView>
-            </View>
-        </SafeScreen>
+            <LegalSection title="15. Contact Us">
+                <Paragraph>For questions about these terms, email us:</Paragraph>
+                <LegalLink
+                    label="contact@codewithxjohn.com"
+                    url="mailto:contact@codewithxjohn.com"
+                />
+            </LegalSection>
+        </LegalScreen>
     );
-};
-
-export default TermsOfService;
+}

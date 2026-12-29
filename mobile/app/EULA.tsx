@@ -1,603 +1,177 @@
-import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, useColorScheme, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import SafeScreen from '@/components/layout/SafeScreen';
-import EULAStyles from '@/styles/onboarding/EULAStyles';
+import LegalScreen from '@/components/legal/LegalScreen';
+import { BulletList, LegalLink, LegalSection, Paragraph } from '@/components/legal/LegalText';
 
-const EULA = () => {
+export default function EulaScreen() {
     const router = useRouter();
-    const colorScheme = useColorScheme();
-    const isDark = colorScheme === 'dark';
-    const styles = EULAStyles;
-
-    const openEmail = () => {
-        Linking.openURL('mailto:contact@codewithxjohn.com');
-    };
 
     return (
-        <SafeScreen>
-            <View
-                style={[styles.container, isDark ? styles.darkBackground : styles.lightBackground]}
-            >
-                {/* Header */}
-                <View style={[styles.header, isDark ? styles.headerDark : styles.headerLight]}>
-                    <View style={styles.headerRow}>
-                        <TouchableOpacity
-                            onPress={() => router.back()}
-                            style={[
-                                styles.backButton,
-                                isDark ? styles.backButtonDark : styles.backButtonLight,
-                            ]}
-                        >
-                            <Ionicons
-                                name="arrow-back"
-                                size={22}
-                                color={isDark ? '#FFFFFF' : '#1A1A1A'}
-                            />
-                        </TouchableOpacity>
-                        <View style={styles.headerTextContainer}>
-                            <Text
-                                style={[
-                                    styles.headerTitle,
-                                    isDark ? styles.headerTitleDark : styles.headerTitleLight,
-                                ]}
-                            >
-                                End User License Agreement
-                            </Text>
-                            <Text
-                                style={[
-                                    styles.headerSubtitle,
-                                    isDark ? styles.headerSubtitleDark : styles.headerSubtitleLight,
-                                ]}
-                            >
-                                Last Updated: December 15, 2025
-                            </Text>
-                        </View>
-                    </View>
-                </View>
+        <LegalScreen
+            title="End User License Agreement"
+            lastUpdated="December 29, 2026"
+            noticeTitle="The short version"
+            notice="This agreement lets you use the FitVerse app on your own devices. We have zero tolerance for abusive content or behavior, and you can report or block anyone."
+        >
+            <LegalSection title="1. About This Agreement">
+                <Paragraph>
+                    This End User License Agreement (&quot;Agreement&quot;) is between you and
+                    FitVerse (&quot;we&quot; or &quot;us&quot;). It covers the FitVerse mobile app
+                    (the &quot;App&quot;). By installing or using the App, you agree to it. If you
+                    don&apos;t agree, please don&apos;t use the App.
+                </Paragraph>
+                <Paragraph>
+                    Our Terms of Service also apply to your account and everything you do on
+                    FitVerse.
+                </Paragraph>
+                <LegalLink
+                    label="Read the Terms of Service"
+                    onPress={() => router.push('/TermsOfService')}
+                />
+            </LegalSection>
 
-                {/* Content */}
-                <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-                    {/* Notice Banner */}
-                    <View
-                        style={[
-                            styles.noticeBanner,
-                            isDark ? styles.noticeBannerDark : styles.noticeBannerLight,
-                        ]}
-                    >
-                        <View style={styles.noticeBannerRow}>
-                            <View
-                                style={[
-                                    styles.noticeIconContainer,
-                                    isDark
-                                        ? styles.noticeIconContainerDark
-                                        : styles.noticeIconContainerLight,
-                                ]}
-                            >
-                                <Ionicons
-                                    name="shield-checkmark"
-                                    size={28}
-                                    color={isDark ? '#FFB74D' : '#E65100'}
-                                />
-                            </View>
-                            <View style={styles.noticeTextContainer}>
-                                <Text
-                                    style={[
-                                        styles.noticeTitle,
-                                        isDark ? styles.noticeTitleDark : styles.noticeTitleLight,
-                                    ]}
-                                >
-                                    Agreement Notice
-                                </Text>
-                                <Text
-                                    style={[
-                                        styles.noticeText,
-                                        isDark ? styles.noticeTextDark : styles.noticeTextLight,
-                                    ]}
-                                >
-                                    By downloading, accessing, or using FitVerse, you agree to be
-                                    bound by this End User License Agreement. If you do not agree,
-                                    you may not use the App.
-                                </Text>
-                            </View>
-                        </View>
-                    </View>
+            <LegalSection title="2. Your License">
+                <Paragraph>
+                    We give you a personal, non-exclusive, non-transferable license to use the App
+                    on devices you own or control, for non-commercial use. You can end it at any
+                    time by deleting the App.
+                </Paragraph>
+                <Paragraph>You may not:</Paragraph>
+                <BulletList
+                    items={[
+                        'Sell, rent or sublicense the App',
+                        'Use the App to break the law or harm others',
+                        'Interfere with the App or get around its security',
+                    ]}
+                />
+                <Paragraph>
+                    The source code is published separately under the ISC License. Nothing in this
+                    Agreement limits the rights that license gives you.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 1: User-Generated Content */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.greenIconBgDark : styles.greenIconBg,
-                                ]}
-                            >
-                                <Ionicons name="create-outline" size={20} color="#4CAF50" />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                1. User-Generated Content
-                            </Text>
-                        </View>
+            <LegalSection title="3. User Content">
+                <Paragraph>
+                    The App lets you share posts, photos, comments, messages and workout templates
+                    (&quot;User Content&quot;).
+                </Paragraph>
+                <Paragraph strong>
+                    You are responsible for the User Content you share and for how you treat other
+                    users.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            FitVerse allows users to create, post, upload, share, or otherwise make
-                            available content, including but not limited to text, images, comments,
-                            workout logs, nutrition entries, or other materials (&quot;User
-                            Content&quot;).{'\n\n'}
-                            <Text
-                                style={[
-                                    styles.emphasizedText,
-                                    isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                                ]}
-                            >
-                                You are solely responsible for any User Content you submit and for
-                                your interactions with other users.
-                            </Text>
-                        </Text>
-                    </View>
+            <LegalSection title="4. Zero Tolerance for Abuse">
+                <Paragraph strong>
+                    We have zero tolerance for objectionable content and abusive users.
+                </Paragraph>
+                <Paragraph>You may not share content that:</Paragraph>
+                <BulletList
+                    items={[
+                        'Is abusive, harassing, threatening or defamatory',
+                        'Contains hate speech, or encourages discrimination or violence',
+                        'Is sexually explicit, or exploits or endangers minors',
+                        'Promotes illegal activity, self-harm or eating disorders',
+                        'Is spam, misleading, or impersonates someone else',
+                        "Breaks the law or someone else's rights",
+                    ]}
+                />
+                <Paragraph>
+                    If you break these rules, we may remove the content and suspend or permanently
+                    close your account.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 2: Prohibited Content and Conduct */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.redIconBgDark : styles.redIconBg,
-                                ]}
-                            >
-                                <Ionicons name="close-circle-outline" size={20} color="#F44336" />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                2. Prohibited Content and Conduct (Zero Tolerance Policy)
-                            </Text>
-                        </View>
+            <LegalSection title="5. Reporting and Blocking">
+                <Paragraph>
+                    You can report a user for abusive behavior or objectionable content from inside
+                    the App. We review reports within 24 hours, remove content that breaks this
+                    Agreement, and remove the users responsible.
+                </Paragraph>
+                <Paragraph>
+                    You can also block another user. Blocking hides your posts from each other and
+                    stops new messages between you.
+                </Paragraph>
+                <Paragraph>
+                    We may review User Content at any time, but we don&apos;t check everything
+                    before it appears, so you may see something objectionable before we remove it.
+                    Please report it. Reports that are knowingly false also break this Agreement.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            <Text
-                                style={[
-                                    styles.emphasizedText,
-                                    isDark ? styles.dangerTextDark : styles.dangerText,
-                                ]}
-                            >
-                                FitVerse has zero tolerance for objectionable or abusive content or
-                                behavior.
-                            </Text>
-                            {'\n\n'}
-                            You agree not to create, post, upload, transmit, or share any content
-                            that:{'\n\n'}✗ Is abusive, harassing, threatening, or defamatory{'\n'}✗
-                            Contains hate speech, discrimination, or violence toward individuals or
-                            groups{'\n'}✗ Is sexually explicit, pornographic, or exploits minors
-                            {'\n'}✗ Promotes illegal activity or self-harm{'\n'}✗ Is misleading,
-                            spam, or impersonates another person or entity{'\n'}✗ Violates any
-                            applicable law or regulation{'\n\n'}
-                            <Text style={styles.emphasizedText}>
-                                Any violation of this policy may result in immediate removal of
-                                content and suspension or permanent termination of your account.
-                            </Text>
-                        </Text>
-                    </View>
+            <LegalSection title="6. Health Information">
+                <Paragraph>
+                    The App provides general fitness and nutrition information, not medical advice.
+                    Talk to a qualified professional before you start a fitness program or change
+                    your diet.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 3: Content Moderation and Enforcement */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.orangeIconBgDark : styles.orangeIconBg,
-                                ]}
-                            >
-                                <Ionicons name="eye-outline" size={20} color="#FF9800" />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                3. Content Moderation and Enforcement
-                            </Text>
-                        </View>
+            <LegalSection title="7. Termination">
+                <Paragraph>
+                    This license ends if you seriously or repeatedly break this Agreement. If that
+                    happens, you must stop using the App and delete it from your devices.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            We reserve the right, but are not obligated, to:{'\n\n'}✓ Review,
-                            monitor, and moderate User Content{'\n'}✓ Remove any content that
-                            violates this Agreement or is deemed objectionable{'\n'}✓ Suspend or
-                            permanently ban users who engage in abusive behavior{'\n\n'}
-                            <Text style={styles.emphasizedText}>
-                                We commit to acting on valid reports of objectionable content within
-                                24 hours, including removing offending content and ejecting users
-                                who violate this Agreement.
-                            </Text>
-                        </Text>
-                    </View>
+            <LegalSection title="8. Disclaimer and Liability">
+                <Paragraph strong>
+                    THE APP IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot;, WITHOUT
+                    WARRANTIES OF ANY KIND, TO THE EXTENT THE LAW ALLOWS.
+                </Paragraph>
+                <Paragraph>
+                    To the extent the law allows, we aren&apos;t liable for indirect, incidental,
+                    special, consequential or punitive damages that result from using the App.
+                    Nothing in this Agreement takes away rights that the law says can&apos;t be
+                    excluded.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 4: Reporting Objectionable Content */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.purpleIconBgDark : styles.purpleIconBg,
-                                ]}
-                            >
-                                <Ionicons name="flag-outline" size={20} color="#9C27B0" />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                4. Reporting Objectionable Content
-                            </Text>
-                        </View>
+            <LegalSection title="9. If You Got the App from Apple">
+                <Paragraph>
+                    These points apply when you use the App on an Apple device. In this section,
+                    &quot;Apple&quot; means Apple Inc. and its subsidiaries.
+                </Paragraph>
+                <BulletList
+                    items={[
+                        'This Agreement is between you and us, not Apple. We, not Apple, are responsible for the App and its content.',
+                        'You may use the App only on Apple devices you own or control, and as the App Store usage rules allow. Family Sharing and similar features may let others use it too.',
+                        'Apple has no duty to provide maintenance or support for the App.',
+                        'If the App fails to meet a warranty that applies, you may tell Apple, and Apple will refund the price you paid for it, if any. Apple has no other warranty duty for the App, as far as the law allows.',
+                        'We, not Apple, handle claims about the App, including product liability, legal compliance, consumer protection and privacy claims.',
+                        "We, not Apple, handle any claim that the App infringes someone's intellectual property.",
+                        'You confirm that you are not in a country under a U.S. government embargo, or on a U.S. government list of prohibited or restricted parties.',
+                        'You must follow the terms of other services you use with the App, such as your mobile data plan.',
+                        'Apple is a third-party beneficiary of this Agreement. Once you accept it, Apple has the right to enforce it against you.',
+                    ]}
+                />
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            FitVerse provides a mechanism for users to flag or report objectionable
-                            content or abusive behavior.{'\n\n'}
-                            By submitting a report, you acknowledge that:{'\n\n'}✓ Reports will be
-                            reviewed promptly{'\n'}✓ Appropriate action will be taken if a violation
-                            is confirmed{'\n'}✓ Abuse of the reporting system may itself result in
-                            account action
-                        </Text>
-                    </View>
+            <LegalSection title="10. Governing Law">
+                <Paragraph>
+                    The laws of the State of Connecticut, USA, apply to this Agreement, without
+                    regard to its conflict of law rules. If you live somewhere else, you also keep
+                    any consumer protections that the law where you live says can&apos;t be waived.
+                </Paragraph>
+            </LegalSection>
 
-                    {/* Section 5: Blocking Users */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.pinkIconBgDark : styles.pinkIconBg,
-                                ]}
-                            >
-                                <Ionicons name="ban-outline" size={20} color="#E91E63" />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                5. Blocking Users
-                            </Text>
-                        </View>
+            <LegalSection title="11. Changes to This Agreement">
+                <Paragraph>
+                    We may update this Agreement. When we do, we&apos;ll change the date at the top.
+                    If a change is significant, we&apos;ll take reasonable steps to tell you before
+                    it takes effect. If you keep using the App after that, the new version applies.
+                </Paragraph>
+            </LegalSection>
 
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            FitVerse provides a mechanism for users to block other users. Blocking
-                            prevents further interaction or communication with the blocked user
-                            within the App.
-                        </Text>
-                    </View>
-
-                    {/* Section 6: Filtering of Content */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.cyanIconBgDark : styles.cyanIconBg,
-                                ]}
-                            >
-                                <Ionicons name="funnel-outline" size={20} color="#00BCD4" />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                6. Filtering of Content
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            FitVerse includes measures to filter or limit objectionable content,
-                            which may include automated systems, manual review, or user controls.
-                            {'\n\n'}
-                            While no system is perfect, we actively work to reduce exposure to
-                            harmful content.
-                        </Text>
-                    </View>
-
-                    {/* Section 7: Termination */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.redIconBgDark : styles.redIconBg,
-                                ]}
-                            >
-                                <Ionicons name="power-outline" size={20} color="#DC2626" />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                7. Termination
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            We may suspend or terminate your access to FitVerse at any time, without
-                            notice, if you violate this Agreement or engage in behavior that is
-                            harmful to other users or the platform.
-                        </Text>
-                    </View>
-
-                    {/* Section 8: Disclaimer */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.blueIconBgDark : styles.blueIconBg,
-                                ]}
-                            >
-                                <Ionicons
-                                    name="information-circle-outline"
-                                    size={20}
-                                    color="#2196F3"
-                                />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                8. Disclaimer
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            We are not responsible for User Content posted by users. However, we
-                            take reports seriously and enforce this Agreement to maintain a safe
-                            environment.
-                        </Text>
-                    </View>
-
-                    {/* Section 9: Changes to This Agreement */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.tealIconBgDark : styles.tealIconBg,
-                                ]}
-                            >
-                                <Ionicons name="refresh-outline" size={20} color="#009688" />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                9. Changes to This Agreement
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            We may update this Agreement from time to time. Continued use of
-                            FitVerse constitutes acceptance of any changes.
-                        </Text>
-                    </View>
-
-                    {/* Section 10: Contact Information */}
-                    <View
-                        style={[styles.section, isDark ? styles.sectionDark : styles.sectionLight]}
-                    >
-                        <View
-                            style={[
-                                styles.sectionHeader,
-                                isDark
-                                    ? styles.sectionHeaderBorderDark
-                                    : styles.sectionHeaderBorderLight,
-                            ]}
-                        >
-                            <View
-                                style={[
-                                    styles.sectionIconContainer,
-                                    isDark ? styles.blueIconBgDark : styles.blueIconBg,
-                                ]}
-                            >
-                                <Ionicons name="mail-outline" size={20} color="#2196F3" />
-                            </View>
-                            <Text
-                                style={[
-                                    styles.sectionTitle,
-                                    isDark ? styles.sectionTitleDark : styles.sectionTitleLight,
-                                ]}
-                            >
-                                10. Contact Information
-                            </Text>
-                        </View>
-
-                        <Text
-                            style={[
-                                styles.bodyText,
-                                isDark ? styles.bodyTextDark : styles.bodyTextLight,
-                            ]}
-                        >
-                            If you have questions or concerns about this Agreement or wish to report
-                            objectionable content, contact us at:{'\n\n'}
-                            <Text
-                                style={[
-                                    styles.linkText,
-                                    isDark ? styles.linkTextDark : styles.linkText,
-                                ]}
-                                onPress={openEmail}
-                            >
-                                contact@codewithxjohn.com
-                            </Text>
-                        </Text>
-                    </View>
-
-                    {/* Footer */}
-                    <View style={[styles.footer, isDark ? styles.footerDark : styles.footerLight]}>
-                        <Text style={styles.footerEmoji}>🛡️</Text>
-                        <Text
-                            style={[
-                                styles.footerText,
-                                isDark ? styles.footerTextDark : styles.footerTextLight,
-                            ]}
-                        >
-                            © 2025 FitVerse. All rights reserved.
-                        </Text>
-                        <Text
-                            style={[
-                                styles.footerText,
-                                isDark ? styles.footerTextDark : styles.footerTextLight,
-                            ]}
-                        >
-                            This Agreement is effective as of December 15, 2025
-                        </Text>
-                    </View>
-                </ScrollView>
-            </View>
-        </SafeScreen>
+            <LegalSection title="12. Contact Us">
+                <Paragraph>
+                    For questions about this Agreement, or to report objectionable content, email
+                    us:
+                </Paragraph>
+                <LegalLink
+                    label="contact@codewithxjohn.com"
+                    url="mailto:contact@codewithxjohn.com"
+                />
+            </LegalSection>
+        </LegalScreen>
     );
-};
-
-export default EULA;
+}
