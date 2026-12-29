@@ -1,212 +1,143 @@
-import { useState } from 'react';
-import {
-    View,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    ActivityIndicator,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StatusBar,
-} from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import { StyleSheet, Text, View, type TextInput } from 'react-native';
 import { useRouter } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useLoginMutation } from '../slices/usersApiSlice';
-import { setCredentials } from '../slices/authSlice';
-import { apiSlice } from '../slices/apiSlice';
-import { useAppDispatch } from '../hooks/useRedux';
-import { Ionicons } from '@expo/vector-icons';
-import LoginStyles from '@/styles/auth/loginStyles';
+import Toast from 'react-native-toast-message';
+import AuthScreen from '@/components/auth/AuthScreen';
+import Button from '@/components/ui/Button';
+import Checkbox from '@/components/ui/Checkbox';
+import TextField from '@/components/ui/TextField';
+import { useAppDispatch } from '@/hooks/useRedux';
+import { useTheme } from '@/hooks/useTheme';
+import { spacing, textStyles, type ThemeColors } from '@/lib/theme';
+import { apiSlice } from '@/slices/apiSlice';
+import { setCredentials } from '@/slices/authSlice';
+import { useLoginMutation } from '@/slices/usersApiSlice';
 
 export default function LoginScreen() {
+    // Form
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [showPassword, setShowPassword] = useState(false);
-    const [rememberMe, setRememberMe] = useState(false);
+    const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+    const [isRejected, setIsRejected] = useState(false);
+    const passwordRef = useRef<TextInput>(null);
+
+    // Does nothing yet: it comes with password reset (Phase 11)
+    const [rememberMe, setRememberMe] = useState(true);
 
     const router = useRouter();
     const dispatch = useAppDispatch();
-    const insets = useSafeAreaInsets();
-    const styles = LoginStyles();
-
+    const { colors } = useTheme();
+    const styles = useMemo(() => createStyles(colors), [colors]);
     const [login, { isLoading }] = useLoginMutation();
 
+    // Typing in either field clears the old errors
+    const clearErrors = () => {
+        setErrors({});
+        setIsRejected(false);
+    };
+
     const handleSubmit = async () => {
-        if (!email || !password) {
-            alert('Please fill in all fields');
-            return;
-        }
+        // The keyboard's "go" key also gets here, and it can't be disabled
+        if (isLoading) return;
+
+        // Both fields are required
+        const newErrors = {
+            email: email.trim() ? undefined : 'Enter your email',
+            password: password ? undefined : 'Enter your password',
+        };
+        setErrors(newErrors);
+        setIsRejected(false);
+        if (newErrors.email || newErrors.password) return;
 
         try {
-            const res = await login({ email, password }).unwrap();
-            // Reset API cache to ensure fresh data for the new user
+            // Autofill often adds a space after the email
+            const user = await login({ email: email.trim(), password }).unwrap();
+
+            // Forget anything loaded for a previous user
             dispatch(apiSlice.util.resetApiState());
-            dispatch(setCredentials({ ...res }));
-            // Navigate to main app
-            router.replace('/(tabs)/dashboard' as any);
-        } catch (err: any) {
-            const errorMessage =
-                err?.data?.message || err?.message || 'Login failed. Please try again.';
-            alert(errorMessage);
+            dispatch(setCredentials(user));
+            router.replace('/(tabs)/dashboard');
+        } catch (error) {
+            // 400 is a wrong email or password, anything else isn't the user's fault
+            if ((error as { status?: unknown }).status === 400) {
+                setIsRejected(true);
+            } else {
+                Toast.show({
+                    type: 'error',
+                    text1: "Couldn't sign in",
+                    text2: 'Check your connection and try again.',
+                });
+            }
         }
     };
 
     return (
-        <LinearGradient colors={['#1e3a8a', '#3b82f6', '#60a5fa']} style={{ flex: 1 }}>
-            <StatusBar barStyle="light-content" backgroundColor="#1e3a8a" />
-            <View style={{ height: insets.top }} />
-            <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={{ flex: 1 }}
-            >
-                <ScrollView
-                    contentContainerStyle={{
-                        flexGrow: 1,
-                        paddingBottom: insets.bottom,
-                    }}
-                    keyboardShouldPersistTaps="handled"
-                    showsVerticalScrollIndicator={false}
-                >
-                    <View style={styles.container}>
-                        {/* Header */}
-                        <View style={styles.headerContainer}>
-                            <Text style={styles.headerTitle}>Welcome Back</Text>
-                            <Text style={styles.headerSubtitle}>
-                                Sign in to continue your fitness journey
-                            </Text>
-                        </View>
+        <AuthScreen
+            title="Sign in"
+            switchText="New to FitVerse?"
+            switchLabel="Create account"
+            // Replace, so going back from there returns to the welcome screen
+            onSwitch={() => router.replace('/register')}
+        >
+            <Text style={styles.intro}>Sign in to continue your fitness journey.</Text>
 
-                        {/* Form */}
-                        <View style={styles.formContainer}>
-                            {/* Email Field */}
-                            <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>Email Address</Text>
-                                <TextInput
-                                    value={email}
-                                    onChangeText={setEmail}
-                                    placeholder="Enter your email address"
-                                    placeholderTextColor="#FFFFFF"
-                                    keyboardType="email-address"
-                                    autoCapitalize="none"
-                                    autoComplete="email"
-                                    textContentType="emailAddress"
-                                    autoCorrect={false}
-                                    multiline={false}
-                                    textAlignVertical="center"
-                                    style={styles.textInput}
-                                />
-                            </View>
+            {/* Email */}
+            <TextField
+                label="Email"
+                value={email}
+                onChangeText={(value) => {
+                    setEmail(value);
+                    clearErrors();
+                }}
+                error={errors.email}
+                invalid={isRejected}
+                placeholder="you@example.com"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="username"
+                returnKeyType="next"
+                submitBehavior="submit"
+                onSubmitEditing={() => passwordRef.current?.focus()}
+            />
 
-                            {/* Password Field */}
-                            <View style={styles.fieldContainer}>
-                                <Text style={styles.fieldLabel}>Password</Text>
-                                <View style={styles.passwordContainer}>
-                                    <TextInput
-                                        value={password}
-                                        onChangeText={setPassword}
-                                        placeholder="Enter your password"
-                                        placeholderTextColor="#FFFFFF"
-                                        secureTextEntry={!showPassword}
-                                        autoCapitalize="none"
-                                        autoComplete="off"
-                                        textContentType="oneTimeCode"
-                                        multiline={false}
-                                        textAlignVertical="center"
-                                        style={styles.passwordInput}
-                                    />
-                                    <TouchableOpacity
-                                        onPress={() => setShowPassword(!showPassword)}
-                                        style={styles.passwordToggle}
-                                    >
-                                        {showPassword ? (
-                                            <Ionicons name="eye" size={24} color="white" />
-                                        ) : (
-                                            <Ionicons name="eye-off" size={24} color="white" />
-                                        )}
-                                    </TouchableOpacity>
-                                </View>
-                            </View>
+            {/* Password */}
+            <TextField
+                ref={passwordRef}
+                label="Password"
+                value={password}
+                onChangeText={(value) => {
+                    setPassword(value);
+                    clearErrors();
+                }}
+                error={isRejected ? 'Wrong email or password. Try again.' : errors.password}
+                secureTextEntry
+                autoComplete="current-password"
+                returnKeyType="go"
+                onSubmitEditing={handleSubmit}
+            />
 
-                            {/* Remember Me & Forgot Password */}
-                            <View style={styles.rememberForgotRow}>
-                                <TouchableOpacity
-                                    onPress={() => setRememberMe(!rememberMe)}
-                                    style={styles.rememberMeContainer}
-                                >
-                                    <View
-                                        style={[
-                                            styles.checkbox,
-                                            rememberMe
-                                                ? styles.checkboxChecked
-                                                : styles.checkboxUnchecked,
-                                        ]}
-                                    >
-                                        {rememberMe && (
-                                            <Ionicons name="checkmark" size={14} color="#3b82f6" />
-                                        )}
-                                    </View>
-                                    <Text style={styles.rememberText}>Remember me</Text>
-                                </TouchableOpacity>
+            {/* Remember me and forgot password */}
+            <View style={styles.options}>
+                <Checkbox label="Remember me" checked={rememberMe} onChange={setRememberMe} />
+                {/* Plain text until password reset exists (Phase 11) */}
+                <Text style={styles.forgot}>Forgot password?</Text>
+            </View>
 
-                                <TouchableOpacity style={styles.forgotButton}>
-                                    <Text style={styles.forgotText}>Forgot password?</Text>
-                                </TouchableOpacity>
-                            </View>
-
-                            {/* Submit Button */}
-                            <TouchableOpacity
-                                onPress={handleSubmit}
-                                disabled={isLoading}
-                                style={[
-                                    styles.submitButton,
-                                    isLoading
-                                        ? styles.submitButtonDisabled
-                                        : styles.submitButtonActive,
-                                ]}
-                            >
-                                {isLoading ? (
-                                    <ActivityIndicator color="#2563eb" />
-                                ) : (
-                                    <Text style={styles.submitButtonText}>Sign In</Text>
-                                )}
-                            </TouchableOpacity>
-                        </View>
-
-                        {/* Divider */}
-                        {/* <View style={styles.dividerContainer}>
-                            <View style={styles.dividerLine} />
-                            <Text style={styles.dividerText}>
-                                Or continue with
-                            </Text>
-                            <View style={styles.dividerLine} />
-                        </View> */}
-
-                        {/* Social Login Buttons */}
-                        {/* <View style={styles.socialButtonsRow}>
-                            <TouchableOpacity style={[styles.socialButton, styles.socialButtonLeft]}>
-                                <Text style={styles.socialButtonText}>
-                                    Google
-                                </Text>
-                            </TouchableOpacity>
-                            <TouchableOpacity style={[styles.socialButton, styles.socialButtonRight]}>
-                                <Text style={styles.socialButtonText}>
-                                    Facebook
-                                </Text>
-                            </TouchableOpacity>
-                        </View> */}
-
-                        {/* Register Link */}
-                        <View style={styles.registerLinkContainer}>
-                            <Text style={styles.registerText}>Don&apos;t have an account? </Text>
-                            <TouchableOpacity onPress={() => router.push('/register')}>
-                                <Text style={styles.registerLink}>Sign Up</Text>
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-                </ScrollView>
-            </KeyboardAvoidingView>
-        </LinearGradient>
+            <Button label="Sign in" onPress={handleSubmit} loading={isLoading} />
+        </AuthScreen>
     );
 }
+
+const createStyles = (colors: ThemeColors) =>
+    StyleSheet.create({
+        intro: { ...textStyles.body, color: colors.mutedForeground },
+        options: {
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            columnGap: spacing.lg,
+        },
+        forgot: { ...textStyles.smallStrong, color: colors.link },
+    });
