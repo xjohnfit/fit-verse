@@ -19,7 +19,7 @@ The Expo / React Native app in `mobile/`.
 - The Redux setup matches the web app. Use `hooks/useRedux.ts` (`useAppSelector`, `useAppDispatch`). `authSlice` writes to AsyncStorage inside its reducers, and `slices/apiSlice.ts` logs the user out on any 401.
 - **Backend URL:** `lib/apiConfig.ts` is the only place that chooses it. `slices/apiSlice.ts` (REST, re-exported as `baseUrl` for a few slices) and `hooks/useSocket.ts` (Socket.IO) both import from it.
 - **Styling, redesigned screens:** use the Volt theme, described in [Theme](#theme).
-- **Styling, screens not redesigned yet:** each component has a StyleSheet module at `styles/<area>/<Name>Styles.ts` that default-exports `createStyles(isDark)`, with hard-coded hex values. Components call it with `useColorScheme()` inside `useMemo`. Each screen moves to the theme in its own redesign ticket. NativeWind isn't set up, although `tsconfig.json` still lists `nativewind-env.d.ts`.
+- **Styling, screens not redesigned yet:** each component has a StyleSheet module at `styles/<area>/<Name>Styles.ts` that default-exports `createStyles(isDark)`, with hard-coded hex values. Components call it with `useColorScheme()` inside `useMemo`. Each screen moves to the theme in its own redesign ticket.
 - **AsyncStorage keys:** `userInfo`, the in-progress workout (`workout_start_time`, `workout_exercises`, `workout_active_rest_timer`, …), and 24-hour chat caches named `messages_cache_<idA>_<idB>` (`lib/messageCache.ts`).
 - **Notifications:** call `Notifications.setNotificationHandler` only in `app/_layout.tsx`. The handler is global, and a second call replaces it. On iOS, a notification without `content.sound` plays no sound.
 
@@ -73,3 +73,11 @@ Redesigned screens use `lucide-react-native`, so mobile, web and Figma share one
 - **Import each icon from its own file:** `import Eye from 'lucide-react-native/icons/eye'`. `import { Eye } from 'lucide-react-native'` loads every icon and adds about 2.3 MB to the app's JavaScript. `import type { LucideIcon } from 'lucide-react-native'` is fine, because types are removed at build time.
 - **An icon-only button is an `IconButton`** (`components/ui/IconButton.tsx`), which has a 44 by 44 touch target and requires a label for screen readers.
 - **Jest** needs the `.mjs` line in `jest.config.js` to read these files.
+
+## Packages and unused code
+
+- **`npm run unused`** runs `knip`, which lists files, exports and packages that nothing uses. Search for a name before deleting it. The script can't be called `knip`, because `expo-doctor` rejects a script named after an installed command.
+- **The exported `...ApiSlice` objects show up in that list on purpose.** Every slice exports its object, although most screens import only the hooks.
+- **`babel-preset-expo` is listed in `package.json`** because `babel.config.js` uses it. Without the entry, a reinstall can move it out of reach, and then every test and the app bundle fail.
+- **`@react-navigation/*` isn't listed,** because `expo-router` installs its own copy.
+- **npm rewrites `package.json` with 2 spaces.** Run `npm run format` after adding or removing a package.

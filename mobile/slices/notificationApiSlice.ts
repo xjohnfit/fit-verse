@@ -2,7 +2,7 @@ import { apiSlice } from './apiSlice';
 
 const NOTIFICATIONS_URL = '/notifications';
 
-export interface Notification {
+interface Notification {
     _id: string;
     from: {
         _id: string;

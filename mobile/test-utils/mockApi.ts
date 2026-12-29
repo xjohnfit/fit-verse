@@ -1,6 +1,6 @@
 type Reply = { status?: number; body: unknown };
 
-export type ApiCall = { route: string; body: any };
+type ApiCall = { route: string; body: any };
 
 // Requests no test planned for. setupTests.ts fails the test if there are any.
 export const unexpectedCalls: string[] = [];

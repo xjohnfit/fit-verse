@@ -72,17 +72,6 @@ interface DeleteTemplateResponse {
     data: WorkoutTemplate;
 }
 
-interface MoveTemplateRequest {
-    id: string;
-    folderId?: string | null;
-}
-
-interface MoveTemplateResponse {
-    success: boolean;
-    message: string;
-    data: WorkoutTemplate;
-}
-
 export const workoutTemplateApiSlice = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
         getTemplates: builder.query<GetTemplatesResponse, void>({
@@ -127,15 +116,6 @@ export const workoutTemplateApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['WorkoutTemplate'],
         }),
-        moveTemplate: builder.mutation<MoveTemplateResponse, MoveTemplateRequest>({
-            query: ({ id, folderId }) => ({
-                url: `${BASE_URL}/workout-templates/${id}/move`,
-                method: 'PUT',
-                body: { folderId },
-                credentials: 'include',
-            }),
-            invalidatesTags: ['WorkoutTemplate'],
-        }),
         importTemplate: builder.mutation<CreateTemplateResponse, string>({
             query: (id) => ({
                 url: `${BASE_URL}/workout-templates/import/${id}`,
@@ -153,6 +133,5 @@ export const {
     useCreateTemplateMutation,
     useUpdateTemplateMutation,
     useDeleteTemplateMutation,
-    useMoveTemplateMutation,
     useImportTemplateMutation,
 } = workoutTemplateApiSlice;

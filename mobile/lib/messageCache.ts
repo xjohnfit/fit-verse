@@ -139,18 +139,3 @@ export const clearAllMessageCaches = async (): Promise<void> => {
         console.error('Error clearing message caches:', error);
     }
 };
-
-/**
- * Clear cache for a specific conversation
- */
-export const clearConversationCache = async (
-    currentUserId: string,
-    otherUserId: string,
-): Promise<void> => {
-    try {
-        const cacheKey = getCacheKey(currentUserId, otherUserId);
-        await AsyncStorage.removeItem(cacheKey);
-    } catch (error) {
-        console.error('Error clearing conversation cache:', error);
-    }
-};

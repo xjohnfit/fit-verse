@@ -45,38 +45,6 @@ export const exerciseApiSlice = apiSlice.injectEndpoints({
             transformResponse: (response: ExerciseResponse[]) => response.map(transformExercise),
         }),
 
-        // Get exercise by ID
-        getExerciseById: builder.query<Exercise, string>({
-            query: (id) => `${EXERCISES_URL}/${id}`,
-            transformResponse: (response: ExerciseResponse) => transformExercise(response),
-        }),
-
-        // Create a new exercise
-        createExercise: builder.mutation<Exercise, Partial<Exercise>>({
-            query: (exercise) => ({
-                url: `${EXERCISES_URL}`,
-                method: 'POST',
-                body: exercise,
-            }),
-        }),
-
-        // Update an existing exercise
-        updateExercise: builder.mutation<Exercise, { id: string; data: Partial<Exercise> }>({
-            query: ({ id, data }) => ({
-                url: `${EXERCISES_URL}/${id}`,
-                method: 'PUT',
-                body: data,
-            }),
-        }),
-
-        // Delete an exercise
-        deleteExercise: builder.mutation<{ message: string }, string>({
-            query: (id) => ({
-                url: `${EXERCISES_URL}/${id}`,
-                method: 'DELETE',
-            }),
-        }),
-
         // Get exercises grouped by category
         getExercisesByCategory: builder.query<Record<string, Exercise[]>, void>({
             query: () => `${EXERCISES_URL}/by-category`,
@@ -91,11 +59,4 @@ export const exerciseApiSlice = apiSlice.injectEndpoints({
     }),
 });
 
-export const {
-    useGetExercisesQuery,
-    useGetExerciseByIdQuery,
-    useCreateExerciseMutation,
-    useUpdateExerciseMutation,
-    useDeleteExerciseMutation,
-    useGetExercisesByCategoryQuery,
-} = exerciseApiSlice;
+export const { useGetExercisesQuery, useGetExercisesByCategoryQuery } = exerciseApiSlice;

@@ -1,6 +1,6 @@
 import { apiSlice, baseUrl as BASE_URL } from './apiSlice';
 
-export interface CustomCategory {
+interface CustomCategory {
     _id: string;
     user: string;
     name: string;

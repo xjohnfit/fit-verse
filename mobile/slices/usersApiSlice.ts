@@ -73,22 +73,6 @@ export const usersApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ['User'],
         }),
-        // Admin endpoints
-        getAllUsers: builder.query({
-            query: () => ({
-                url: '/users/admin/users',
-                method: 'GET',
-            }),
-            providesTags: ['User'],
-        }),
-        updateUserRole: builder.mutation({
-            query: ({ userId, admin }) => ({
-                url: `/users/admin/users/${userId}/role`,
-                method: 'PUT',
-                body: { admin },
-            }),
-            invalidatesTags: ['User'],
-        }),
         updatePassword: builder.mutation({
             query: (data) => ({
                 url: '/auth/update-password',
@@ -117,8 +101,6 @@ export const {
     useFollowUnfollowUserMutation,
     useGetSuggestedUsersQuery,
     useUpdateNutritionGoalsMutation,
-    useGetAllUsersQuery,
-    useUpdateUserRoleMutation,
     useUpdatePasswordMutation,
     useGetFollowingQuery,
 } = usersApiSlice;

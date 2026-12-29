@@ -3,23 +3,23 @@ import { apiSlice } from './apiSlice';
 const BASE_URL = '/fatsecret';
 
 // Types for API responses
-export interface FoodSuggestion {
+interface FoodSuggestion {
     suggestion: string;
 }
 
-export interface AutocompleteResponse {
+interface AutocompleteResponse {
     suggestions: {
         suggestion: FoodSuggestion[] | string[];
     };
 }
 
-export interface AutocompleteParams {
+interface AutocompleteParams {
     expression: string;
     max_results?: number; // Optional: default is 4, max is 10
     region?: string; // Optional: default is "US" (e.g., "FR" for France)
 }
 
-export interface ApiResponse<T> {
+interface ApiResponse<T> {
     success: boolean;
     data: T;
     message?: string;
@@ -72,26 +72,8 @@ export const fatSecretApiSlice = apiSlice.injectEndpoints({
             }),
             providesTags: ['FoodSuggestions'],
         }),
-
-        // Health check for FatSecret integration
-        checkNutritionHealth: builder.query<
-            ApiResponse<{ message: string; timestamp: string }>,
-            void
-        >({
-            query: () => ({
-                url: `${BASE_URL}/health`,
-                method: 'GET',
-            }),
-        }),
     }),
 });
 
-export const {
-    useSearchFoodsQuery,
-    useGetFoodByIdQuery,
-    useGetFoodAutocompleteQuery,
-    useCheckNutritionHealthQuery,
-    useLazySearchFoodsQuery,
-    useLazyGetFoodByIdQuery,
-    useLazyGetFoodAutocompleteQuery,
-} = fatSecretApiSlice;
+export const { useGetFoodAutocompleteQuery, useLazySearchFoodsQuery, useLazyGetFoodByIdQuery } =
+    fatSecretApiSlice;
