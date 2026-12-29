@@ -38,7 +38,7 @@ describe('TextField', () => {
 
         expect(onChangeText).not.toHaveBeenCalled();
     });
-        it('does not capitalize or correct a visible password', async () => {
+    it('does not capitalize or correct a visible password', async () => {
         await render(<TextField label="Password" secureTextEntry />);
 
         await userEvent.setup().press(screen.getByRole('button', { name: 'Show password' }));
