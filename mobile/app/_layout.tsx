@@ -8,8 +8,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 import { useFonts } from 'expo-font';
-import { fonts } from '../lib/fonts';
-import { registerForPushNotificationsAsync } from '../lib/notifications';
 import * as SplashScreen from 'expo-splash-screen';
 
 // Local imports
@@ -19,6 +17,8 @@ import { useSocket } from '../hooks/useSocket';
 import * as Notifications from 'expo-notifications';
 import { useAppSelector, useAppDispatch } from '../hooks/useRedux';
 import AppSplashScreen from '@/components/onboarding/SplashScreen';
+import { fonts } from '../lib/fonts';
+import { registerForPushNotificationsAsync } from '../lib/notifications';
 
 import { useUpdatePushTokenMutation } from '../slices/notificationApiSlice';
 import { useGetUserProfileQuery } from '../slices/usersApiSlice';
