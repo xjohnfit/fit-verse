@@ -45,3 +45,11 @@ const styles = useMemo(() => createStyles(colors), [colors]);
 - **Text on `primary` is always `primaryForeground`** (dark). For lime-looking text and icons on a normal surface, use `link`, which turns olive in light mode. `primary` as text can't be read on white.
 - **`folder.*` colors are for icons.** They're checked at 3 to 1, not the 4.5 to 1 that text needs.
 - **A new text and background pair** goes into the list in `__tests__/theme.test.tsx`, which checks WCAG AA contrast in both modes.
+
+## Icons
+
+Redesigned screens use `lucide-react-native`, so mobile, web and Figma share one icon set (decided 2026-12-29). Screens not redesigned yet still use Ionicons, and each one switches in its own redesign ticket.
+
+- **Import each icon from its own file:** `import Eye from 'lucide-react-native/icons/eye'`. `import { Eye } from 'lucide-react-native'` loads every icon and adds about 2.3 MB to the app's JavaScript. `import type { LucideIcon } from 'lucide-react-native'` is fine, because types are removed at build time.
+- **An icon-only button is an `IconButton`** (`components/ui/IconButton.tsx`), which has a 44 by 44 touch target and requires a label for screen readers.
+- **Jest** needs the `.mjs` line in `jest.config.js` to read these files.
