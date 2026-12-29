@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, render, screen, waitFor } from '@testing-library/react-native';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 import RootLayout from '@/app/_layout';
 import { registerForPushNotificationsAsync } from '@/lib/notifications';
 import { clearCredentials } from '@/slices/authSlice';
@@ -14,6 +16,7 @@ jest.mock('expo-router', () => {
 });
 
 // Phone features the test can't use
+jest.mock('expo-font', () => ({ useFonts: jest.fn() }));
 jest.mock('expo-splash-screen', () => ({
     preventAutoHideAsync: jest.fn(async () => true),
     hideAsync: jest.fn(async () => {}),
@@ -24,14 +27,38 @@ jest.mock('@/lib/notifications', () => ({
 }));
 jest.mock('@/hooks/useSocket', () => ({ useSocket: jest.fn() }));
 
+const mockUseFonts = jest.mocked(useFonts);
+
 beforeEach(() => {
     jest.clearAllMocks();
+    mockUseFonts.mockReturnValue([true, null]);
 });
 
 // The layout uses the app's own store, so sign out after each test
 afterEach(async () => {
     await act(async () => {
         store.dispatch(clearCredentials());
+    });
+});
+
+describe('fonts', () => {
+    it('keeps the splash screen until the fonts are ready', async () => {
+        mockUseFonts.mockReturnValue([false, null]);
+        await render(<RootLayout />);
+        await act(async () => {});
+        expect(SplashScreen.hideAsync).not.toHaveBeenCalled();
+        expect(screen.queryByText('App screens')).toBeNull();
+
+        mockUseFonts.mockReturnValue([true, null]);
+        await screen.rerender(<RootLayout />);
+        await waitFor(() => expect(SplashScreen.hideAsync).toHaveBeenCalled());
+        expect(screen.getByText('App screens')).toBeTruthy();
+    });
+
+    it('still opens the app when a font fails to load', async () => {
+        mockUseFonts.mockReturnValue([false, new Error('font failed')]);
+        await render(<RootLayout />);
+        expect(await screen.findByText('App screens')).toBeTruthy();
     });
 });
 

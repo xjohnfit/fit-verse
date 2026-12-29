@@ -21,6 +21,9 @@ import AppSplashScreen from '@/components/onboarding/SplashScreen';
 import { useUpdatePushTokenMutation } from '../slices/notificationApiSlice';
 import { useGetUserProfileQuery } from '../slices/usersApiSlice';
 
+import { useFonts } from 'expo-font'; // above the expo-splash-screen import
+import { fonts } from '../lib/fonts'; // above the ../lib/notifications import
+
 // Configure notification handler at app level for background notifications
 Notifications.setNotificationHandler({
     handleNotification: async () => ({
@@ -31,8 +34,8 @@ Notifications.setNotificationHandler({
     }),
 });
 
-// Keep the native splash on screen until credentials have been restored, so
-// the branded splash below hands off to the app with no blank/white flash.
+// Keep the native splash on screen until the fonts are loaded and the saved
+// user is restored, so the app opens with no blank flash or font change.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootLayoutContent() {
@@ -42,7 +45,10 @@ function RootLayoutContent() {
     const dispatch = useAppDispatch();
     const { userInfo } = useAppSelector((state) => state.auth);
     const userId = userInfo?._id;
-    const [isAppReady, setIsAppReady] = useState(false);
+    // Ready to show: a font that fails to load must not block the app
+    const [isUserRestored, setIsUserRestored] = useState(false);
+    const [fontsLoaded, fontError] = useFonts(fonts);
+    const isAppReady = isUserRestored && (fontsLoaded || fontError !== null);
 
     // Fetch fresh user profile from server when user is authenticated
     const { data: freshUserProfile } = useGetUserProfileQuery(undefined, {
@@ -67,15 +73,21 @@ function RootLayoutContent() {
             } catch (error) {
                 console.error('Failed to restore user credentials:', error);
             } finally {
-                setIsAppReady(true);
-                SplashScreen.hideAsync().catch(() => {});
+                setIsUserRestored(true);
             }
         };
 
         restoreUser();
     }, []);
 
-        // Save this phone's push token, once per signed-in user
+    // Hide the native splash once everything is ready
+    useEffect(() => {
+        if (isAppReady) {
+            SplashScreen.hideAsync().catch(() => {});
+        }
+    }, [isAppReady]);
+
+    // Save this phone's push token, once per signed-in user
     const [updatePushToken] = useUpdatePushTokenMutation();
 
     useEffect(() => {
