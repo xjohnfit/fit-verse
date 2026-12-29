@@ -13,7 +13,7 @@
         "lint": "eslint . --ext .ts",
         "lint:fix": "eslint . --ext .ts --fix",
         "clean": "rimraf dist coverage",
-        "seed:users": "ts-node ./scripts/seedUsers.ts",
+        "seed": "ts-node ./scripts/seed.ts",
         "prestart:prod": "npm run build",
         "health-check": "curl -f http://localhost:5000/api/health || exit 1"
     },
