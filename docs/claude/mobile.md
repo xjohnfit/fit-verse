@@ -15,9 +15,33 @@ The Expo / React Native app in `mobile/`.
 ## Architecture
 
 - Expo SDK 54 and React Native 0.81 (New Architecture), with Expo Router 6, typed routes and the React Compiler (both switched on in `app.json` under `experiments`). The native `ios/` and `android/` folders are gitignored, and EAS generates them at build time.
-- `app/_layout.tsx` is the root Stack. It restores `userInfo` from AsyncStorage, refreshes the profile from the API, registers the Expo push token, and sets the app's only notification handler. The tabs live in `app/(tabs)/` (dashboard, profile, chat, nutrition, workout), and `settings` is hidden from the tab bar with `href: null`.
+- `app/_layout.tsx` is the root Stack. It loads the fonts and restores `userInfo` from AsyncStorage before the splash screen hides, refreshes the profile from the API, saves the Expo push token once per signed-in user, and sets the app's only notification handler. The tabs live in `app/(tabs)/` (dashboard, profile, chat, nutrition, workout), and `settings` is hidden from the tab bar with `href: null`.
 - The Redux setup matches the web app. Use `hooks/useRedux.ts` (`useAppSelector`, `useAppDispatch`). `authSlice` writes to AsyncStorage inside its reducers, and `slices/apiSlice.ts` logs the user out on any 401.
 - **Backend URL:** `lib/apiConfig.ts` is the only place that chooses it. `slices/apiSlice.ts` (REST, re-exported as `baseUrl` for a few slices) and `hooks/useSocket.ts` (Socket.IO) both import from it.
-- **Styling:** each component has a StyleSheet module at `styles/<area>/<Name>Styles.ts` that default-exports `createStyles(isDark)`. Components call it with `useColorScheme()` inside `useMemo`. Colors are hard-coded hex values with no theme tokens. NativeWind isn't set up, although `tsconfig.json` still lists `nativewind-env.d.ts`.
+- **Styling, redesigned screens:** use the Volt theme, described in [Theme](#theme).
+- **Styling, screens not redesigned yet:** each component has a StyleSheet module at `styles/<area>/<Name>Styles.ts` that default-exports `createStyles(isDark)`, with hard-coded hex values. Components call it with `useColorScheme()` inside `useMemo`. Each screen moves to the theme in its own redesign ticket. NativeWind isn't set up, although `tsconfig.json` still lists `nativewind-env.d.ts`.
 - **AsyncStorage keys:** `userInfo`, the in-progress workout (`workout_start_time`, `workout_exercises`, `workout_active_rest_timer`, …), and 24-hour chat caches named `messages_cache_<idA>_<idB>` (`lib/messageCache.ts`).
 - **Notifications:** call `Notifications.setNotificationHandler` only in `app/_layout.tsx`. The handler is global, and a second call replaces it. On iOS, a notification without `content.sound` plays no sound.
+
+## Theme
+
+The [FitVerse Volt](https://www.figma.com/design/1mTOImnb0yS79T6RlSqHXb) Figma file is the source of truth. Change a value there first, then in `lib/theme.ts`.
+
+- **`lib/theme.ts`** holds `colors` (dark and light), `spacing`, `radius` and `textStyles`. **`lib/fonts.ts`** lists the font files the app loads.
+- **`useTheme()`** (`hooks/useTheme.ts`) returns `{ colors, isDark }` for the phone's current setting. Import `spacing`, `radius` and `textStyles` directly, because they're the same in both modes.
+
+```tsx
+const createStyles = (colors: ThemeColors) =>
+    StyleSheet.create({
+        card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: spacing.lg },
+        title: { ...textStyles.h2, color: colors.foreground },
+    });
+
+const { colors } = useTheme();
+const styles = useMemo(() => createStyles(colors), [colors]);
+```
+
+- **Never add `fontWeight` to a text style.** Each weight is its own font file, so the weight is part of the `fontFamily` name. For a new weight, add its file to `lib/fonts.ts`.
+- **Text on `primary` is always `primaryForeground`** (dark). For lime-looking text and icons on a normal surface, use `link`, which turns olive in light mode. `primary` as text can't be read on white.
+- **`folder.*` colors are for icons.** They're checked at 3 to 1, not the 4.5 to 1 that text needs.
+- **A new text and background pair** goes into the list in `__tests__/theme.test.tsx`, which checks WCAG AA contrast in both modes.
