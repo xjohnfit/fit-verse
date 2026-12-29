@@ -7,22 +7,21 @@ import { Provider } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
+import { useFonts } from 'expo-font';
+import { fonts } from '../lib/fonts';
+import { registerForPushNotificationsAsync } from '../lib/notifications';
 import * as SplashScreen from 'expo-splash-screen';
 
 // Local imports
 import store from '../store';
 import { restoreCredentials, setCredentials } from '../slices/authSlice';
 import { useSocket } from '../hooks/useSocket';
-import { registerForPushNotificationsAsync } from '../lib/notifications';
 import * as Notifications from 'expo-notifications';
 import { useAppSelector, useAppDispatch } from '../hooks/useRedux';
 import AppSplashScreen from '@/components/onboarding/SplashScreen';
 
 import { useUpdatePushTokenMutation } from '../slices/notificationApiSlice';
 import { useGetUserProfileQuery } from '../slices/usersApiSlice';
-
-import { useFonts } from 'expo-font'; // above the expo-splash-screen import
-import { fonts } from '../lib/fonts'; // above the ../lib/notifications import
 
 // Configure notification handler at app level for background notifications
 Notifications.setNotificationHandler({
