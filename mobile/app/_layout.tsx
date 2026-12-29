@@ -41,11 +41,12 @@ function RootLayoutContent() {
 
     const dispatch = useAppDispatch();
     const { userInfo } = useAppSelector((state) => state.auth);
+    const userId = userInfo?._id;
     const [isAppReady, setIsAppReady] = useState(false);
 
     // Fetch fresh user profile from server when user is authenticated
     const { data: freshUserProfile } = useGetUserProfileQuery(undefined, {
-        skip: !userInfo?._id, // Only fetch if user is logged in
+        skip: !userId, // Only fetch if user is logged in
     });
 
     // Update Redux with fresh data from server
@@ -74,34 +75,21 @@ function RootLayoutContent() {
         restoreUser();
     }, []);
 
-    // Request notification permissions on app startup
-    useEffect(() => {
-        const requestPermissions = async () => {
-            const token = await registerForPushNotificationsAsync();
-            if (token) {
-                // Save token to AsyncStorage for later use
-                try {
-                    await AsyncStorage.setItem('pushToken', token);
-                } catch (error) {
-                    console.error('Failed to save push token:', error);
-                }
-            }
-        };
-
-        requestPermissions();
-    }, []);
-
+        // Save this phone's push token, once per signed-in user
     const [updatePushToken] = useUpdatePushTokenMutation();
 
     useEffect(() => {
+        if (!userId) return;
+
         const registerToken = async () => {
             const token = await registerForPushNotificationsAsync();
-            if (token && userInfo?._id) {
+            if (token) {
                 await updatePushToken(token);
             }
         };
+
         registerToken();
-    }, [userInfo, updatePushToken]);
+    }, [userId, updatePushToken]);
 
     if (!isAppReady) {
         return <AppSplashScreen />;
