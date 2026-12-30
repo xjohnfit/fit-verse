@@ -21,6 +21,7 @@ The Expo / React Native app in `mobile/`.
 - **Styling, redesigned screens:** use the Volt theme, described in [Theme](#theme).
 - **Styling, screens not redesigned yet:** each component has a StyleSheet module at `styles/<area>/<Name>Styles.ts` that default-exports `createStyles(isDark)`, with hard-coded hex values. Components call it with `useColorScheme()` inside `useMemo`. Each screen moves to the theme in its own redesign ticket.
 - **AsyncStorage keys:** `userInfo`, the in-progress workout (`workout_start_time`, `workout_exercises`, `workout_active_rest_timer`, …), and 24-hour chat caches named `messages_cache_<idA>_<idB>` (`lib/messageCache.ts`).
+- **The workout in progress** is cleared only by `endWorkout` in `startWorkoutScreen.tsx`, after the save succeeded, or by Cancel. A failed save stops and clears nothing. When a workout started from a template is reopened, its saved sets are kept and the template isn't loaded over them.
 - **Notifications:** call `Notifications.setNotificationHandler` only in `app/_layout.tsx`. The handler is global, and a second call replaces it. On iOS, a notification without `content.sound` plays no sound.
 
 ## Theme

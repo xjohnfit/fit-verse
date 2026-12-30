@@ -10,6 +10,7 @@
   - Tests go in `mobile/__tests__/`, never in `app/`, where Expo Router turns every file into a screen. Helpers go in `mobile/test-utils/`.
   - `renderWithStore(<Screen />, signedIn)` renders a screen with its own Redux store. Leave out `signedIn` for a signed-out user. It returns the store, and it must be awaited, like `userEvent`.
   - `mockApi({ 'POST /auth/login': { body } })` answers `fetch` and returns the list of requests sent. A route that isn't listed fails, and without `mockApi` every `fetch` throws, so no test reaches a real API. Copy the status and message from the backend controller instead of guessing them.
+  - The reply `'offline'` instead of `{ body }` makes `fetch` throw, like a phone without signal.
   - Each test file mocks `expo-router`, plus any native module its screen uses (`expo-notifications`).
   - Find elements by their text, or by role and label (`getByRole('button', { name: 'Send message' })`), so a restyle doesn't break the test. An icon-only button needs `accessibilityRole` and `accessibilityLabel`, which screen readers need too.
   - Timers are fake in every test (`jest.config.js`). With real ones, button animations keep running after the test ends.

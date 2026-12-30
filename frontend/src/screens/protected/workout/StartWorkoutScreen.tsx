@@ -24,29 +24,34 @@ import AlertModal from "@/components/modals/AlertModal";
 // Types
 import type { Exercise, WorkoutSet, WorkoutExercise } from "@/screens/protected/workout/workout.types";
 
+// Everything the workout in progress keeps in sessionStorage
+const WORKOUT_KEYS = [
+    "workout_timer_running",
+    "workout_exercises",
+    "workout_start_time",
+    "workout_paused_time",
+    "workout_pause_start",
+    "workout_template_id",
+    "workout_template_name",
+];
+
 const StartWorkoutScreen = () => {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const templateIdFromUrl = searchParams.get('templateId');
 
-    // Initialize and persist templateId
-    const [templateId] = useState<string | null>(() => {
-        const savedTemplateId = sessionStorage.getItem("workout_template_id");
-        if (templateIdFromUrl) {
-            sessionStorage.setItem("workout_template_id", templateIdFromUrl);
-            return templateIdFromUrl;
-        }
-        return savedTemplateId;
-    });
+    // The template in the address, or the one the saved workout was started from
+    const [templateId] = useState<string | null>(
+        () => templateIdFromUrl ?? sessionStorage.getItem("workout_template_id")
+    );
 
     const { data: exercises, isLoading } = useGetExercisesQuery();
     const { data: template } = useGetTemplateByIdQuery(templateId!, {
         skip: !templateId,
     });
-    const [createWorkout] = useCreateWorkoutMutation();
+    const [createWorkout, { isLoading: isSaving }] = useCreateWorkoutMutation();
     const toastShownRef = useRef<Set<string>>(new Set());
     const isFinishingRef = useRef(false);
-    const templateLoadedRef = useRef(false);
     const { userInfo } = useSelector((state: any) => state.auth);
     const weightUnit = userInfo?.weightUnit || 'lbs';
     const defaultRestTimer = userInfo?.restTimer || 120; // Default 120 seconds = 2 minutes
@@ -72,6 +77,13 @@ const StartWorkoutScreen = () => {
             return [];
         }
     });
+    // Saved sets from this same template are newer than the template, so don't load it over them
+    const [isResumingTemplate] = useState(
+        () =>
+            selectedExercises.length > 0 &&
+            sessionStorage.getItem("workout_template_id") === templateId
+    );
+    const templateLoadedRef = useRef(isResumingTemplate);
     const [showExerciseSearch, setShowExerciseSearch] = useState(false);
     const [showCancelModal, setShowCancelModal] = useState(false);
     const [activeRestTimer, setActiveRestTimer] = useState<{ exerciseId: string; setId: string; startTime: number; } | null>(null);
@@ -209,7 +221,8 @@ const StartWorkoutScreen = () => {
 
             if (templateExercises.length > 0) {
                 setSelectedExercises(templateExercises);
-                // Save template name to sessionStorage
+                // Save the template together with its exercises, so the two always match
+                sessionStorage.setItem("workout_template_id", templateData._id);
                 sessionStorage.setItem("workout_template_name", templateData.name);
                 toast.success(`Loaded template: ${templateData.name}`);
             }
@@ -457,71 +470,65 @@ const StartWorkoutScreen = () => {
         }));
     };
 
-    const handleFinishWorkout = async () => {
-        // Set flag to prevent useEffects from saving to sessionStorage
+    // Removes the workout from sessionStorage and leaves the screen
+    const endWorkout = () => {
+        // Stops the useEffects from saving it again
         isFinishingRef.current = true;
-        setIsTimerRunning(false);
+        WORKOUT_KEYS.forEach(key => sessionStorage.removeItem(key));
+        navigate("/workout");
+    };
 
+    const handleFinishWorkout = async () => {
         // Check if at least one set is completed
         const hasCompletedSet = selectedExercises.some(exercise =>
             exercise.sets.some(set => set.completed)
         );
 
-        if (selectedExercises.length === 0 || !hasCompletedSet) {
+        // Nothing to save
+        if (!hasCompletedSet) {
             const message = selectedExercises.length === 0
                 ? "Workout Canceled."
                 : "Workout Canceled. No sets were completed.";
             toast.info(message);
-            // Clear session storage immediately and synchronously
-            ["workout_timer_running", "workout_exercises", "workout_start_time", "workout_paused_time", "workout_pause_start", "workout_template_id", "workout_template_name"].forEach(key => {
-                sessionStorage.removeItem(key);
-            });
-            navigate("/workout");
+            endWorkout();
             return;
         }
 
-        try {
-            // Get template data from sessionStorage as fallback
-            const savedTemplateName = sessionStorage.getItem("workout_template_name");
-            const finalTemplateName = template?.data?.name || savedTemplateName || "Template Workout";
+        // Get template data from sessionStorage as fallback
+        const savedTemplateName = sessionStorage.getItem("workout_template_name");
+        const finalTemplateName = template?.data?.name || savedTemplateName || "Template Workout";
 
-            // Prepare workout data for backend
-            const workoutData = {
-                workoutType: templateId ? "template" : "freestyle",
-                templateId: templateId || undefined,
-                templateName: templateId ? finalTemplateName : undefined,
-                duration: workoutTime,
-                exercises: selectedExercises.map((exercise) => ({
-                    exerciseId: exercise.id,
-                    exerciseName: exercise.name,
-                    sets: exercise.sets.map((set) => ({
-                        setNumber: set.setNumber,
-                        weight: set.weight,
-                        reps: set.reps,
-                        completed: set.completed,
-                    })),
+        // Prepare workout data for backend
+        const workoutData = {
+            workoutType: templateId ? "template" : "freestyle",
+            templateId: templateId || undefined,
+            templateName: templateId ? finalTemplateName : undefined,
+            duration: workoutTime,
+            exercises: selectedExercises.map((exercise) => ({
+                exerciseId: exercise.id,
+                exerciseName: exercise.name,
+                sets: exercise.sets.map((set) => ({
+                    setNumber: set.setNumber,
+                    weight: set.weight,
+                    reps: set.reps,
+                    completed: set.completed,
                 })),
-                completedAt: new Date().toISOString(),
-            };
+            })),
+            completedAt: new Date().toISOString(),
+        };
 
+        // Save first. If it fails, nothing was stopped or cleared, so the workout continues
+        try {
             await createWorkout(workoutData).unwrap();
-            toast.success(`Workout saved! Duration: ${formatTime(workoutTime)}`);
-
-            // Clear session storage immediately before navigation
-            ["workout_timer_running", "workout_exercises", "workout_start_time", "workout_paused_time", "workout_pause_start", "workout_template_id", "workout_template_name"].forEach(key => {
-                sessionStorage.removeItem(key);
-            });
-            navigate("/workout");
-        } catch (error: any) {
+        } catch (error) {
             console.error("Failed to save workout:", error);
-            toast.error("Failed to save workout. Please try again.");
-
-            // Clear session storage even on error before navigation
-            ["workout_timer_running", "workout_exercises", "workout_start_time", "workout_paused_time", "workout_pause_start", "workout_template_id", "workout_template_name"].forEach(key => {
-                sessionStorage.removeItem(key);
-            });
-            navigate("/workout");
+            toast.error("Workout not saved. It's still here, so click Finish to try again.");
+            return;
         }
+
+        // Saved, so it's safe to clear it
+        toast.success(`Workout saved! Duration: ${formatTime(workoutTime)}`);
+        endWorkout();
     };
 
     const handleBackToWorkout = () => {
@@ -535,17 +542,8 @@ const StartWorkoutScreen = () => {
     };
 
     const confirmCancelWorkout = () => {
-        // Set flag to prevent useEffects from saving to sessionStorage
-        isFinishingRef.current = true;
-        setIsTimerRunning(false);
-
-        // Clear session storage immediately and synchronously
-        ["workout_timer_running", "workout_exercises", "workout_start_time", "workout_paused_time", "workout_pause_start", "workout_template_id", "workout_template_name"].forEach(key => {
-            sessionStorage.removeItem(key);
-        });
-
         toast.info("Workout cancelled");
-        navigate("/workout");
+        endWorkout();
     };
 
     return (
@@ -611,6 +609,7 @@ const StartWorkoutScreen = () => {
                                 size="lg"
                                 variant="outline"
                                 onClick={handleCancelWorkout}
+                                disabled={isSaving}
                                 className="border-red-500 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
                             >
                                 <X className="w-5 h-5 mr-2" />
@@ -619,6 +618,7 @@ const StartWorkoutScreen = () => {
                             <Button
                                 size="lg"
                                 onClick={handleFinishWorkout}
+                                disabled={isSaving}
                                 className="bg-green-600 hover:bg-green-700 text-white"
                             >
                                 <Dumbbell className="w-5 h-5 mr-2" />

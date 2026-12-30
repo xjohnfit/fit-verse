@@ -16,4 +16,6 @@ The React app in `frontend/`.
   - The path alias `@/` points at `src/`.
 - Screens are grouped by feature in `src/screens/protected/<feature>/`, each with a `components/` folder and usually a `<feature>.types.ts`.
 - Disable a button while the mutation it fires is running (`const [createPost, { isLoading: isCreatingPost }] = useCreatePostMutation()`, then `disabled={isCreatingPost}`), or a fast double click sends it twice. Many older web and mobile buttons don't do this yet; `CreatePostSection` and the mobile `CreatePostModal` do.
-- The in-progress workout timer lives in sessionStorage (`workout_*` keys).
+- The workout in progress lives in sessionStorage (`workout_*` keys, listed in `WORKOUT_KEYS` in `StartWorkoutScreen.tsx`).
+  - Clear it only after the save succeeded, or a failed request loses the workout.
+  - `workout_template_id` is written together with the template's exercises. If it matches when the screen opens, the saved sets are kept and the template isn't loaded over them.
