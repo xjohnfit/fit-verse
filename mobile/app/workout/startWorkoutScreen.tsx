@@ -161,6 +161,8 @@ const StartWorkoutScreen = () => {
                     try {
                         const parsed = JSON.parse(savedExercises);
                         setSelectedExercises(parsed);
+                        // These sets are newer than the template, so don't load it over them
+                        templateLoadedRef.current = savedTemplateId;
                         setIsLoading(false);
                     } catch (e) {
                         console.error('Failed to parse saved exercises', e);
@@ -803,84 +805,83 @@ const StartWorkoutScreen = () => {
     };
 
     const confirmFinishWorkout = async () => {
-        isFinishingRef.current = true;
-        setIsTimerRunning(false);
-
-        // Clear all timers and notifications
-        if (workoutTimerIntervalRef.current) {
-            clearInterval(workoutTimerIntervalRef.current);
-            workoutTimerIntervalRef.current = null;
-        }
-        if (restTimerIntervalRef.current) {
-            clearInterval(restTimerIntervalRef.current);
-            restTimerIntervalRef.current = null;
-        }
-        if (restTimerNotificationId.current) {
-            await Notifications.cancelScheduledNotificationAsync(restTimerNotificationId.current);
-            restTimerNotificationId.current = null;
-        }
-
-        // Cancel all pending notifications for this workout
-        await Notifications.cancelAllScheduledNotificationsAsync();
-
         const hasCompletedSet = selectedExercises.some((exercise) =>
             exercise.sets.some((set) => set.completed),
         );
 
-        if (selectedExercises.length === 0 || !hasCompletedSet) {
-            await clearWorkoutData();
+        // Nothing to save
+        if (!hasCompletedSet) {
+            await endWorkout();
             router.replace('/workout');
             return;
         }
 
-        try {
-            const savedTemplateName = await AsyncStorage.getItem('workout_template_name');
-            const finalTemplateName =
-                templateData?.data?.name || savedTemplateName || 'Template Workout';
+        // Workout data for the API
+        const savedTemplateName = await AsyncStorage.getItem('workout_template_name');
+        const finalTemplateName =
+            templateData?.data?.name || savedTemplateName || 'Template Workout';
 
-            const workoutData = {
-                workoutType: templateId ? 'template' : 'freestyle',
-                templateId: templateId || undefined,
-                templateName: templateId ? finalTemplateName : undefined,
-                duration: workoutTime,
-                exercises: selectedExercises.map((exercise) => ({
-                    exerciseId: exercise.id,
-                    exerciseName: exercise.name,
-                    sets: exercise.sets.map((set) => ({
-                        setNumber: set.setNumber,
-                        weight: set.weight || 0,
-                        reps: set.reps || 0,
-                        completed: set.completed,
-                    })),
+        const workoutData = {
+            workoutType: templateId ? 'template' : 'freestyle',
+            templateId: templateId || undefined,
+            templateName: templateId ? finalTemplateName : undefined,
+            duration: workoutTime,
+            exercises: selectedExercises.map((exercise) => ({
+                exerciseId: exercise.id,
+                exerciseName: exercise.name,
+                sets: exercise.sets.map((set) => ({
+                    setNumber: set.setNumber,
+                    weight: set.weight || 0,
+                    reps: set.reps || 0,
+                    completed: set.completed,
                 })),
-                completedAt: new Date().toISOString(),
-            };
+            })),
+            completedAt: new Date().toISOString(),
+        };
 
+        // Save first. If it fails, nothing was stopped or cleared, so the workout continues
+        try {
             await createWorkout(workoutData).unwrap();
-
-            // Always clear workout data after successful save
-            await clearWorkoutData();
-
-            // Navigate to workout summary with data
-            router.replace({
-                pathname: '/workout/workoutSummary',
-                params: {
-                    workoutData: JSON.stringify(workoutData),
-                    duration: workoutTime.toString(),
-                    templateName: finalTemplateName,
-                    workoutType: workoutData.workoutType,
-                },
-            });
-        } catch (error: any) {
+        } catch (error) {
             console.error('Failed to save workout:', error);
             Toast.show({
                 type: 'error',
-                text1: 'Failed to save workout',
+                text1: 'Workout not saved',
+                text2: 'Your workout is still here. Tap Finish to try again.',
             });
-
-            await clearWorkoutData();
-            router.replace('/workout');
+            return;
         }
+
+        // Saved, so it's safe to clear it
+        await endWorkout();
+        router.replace({
+            pathname: '/workout/workoutSummary',
+            params: {
+                workoutData: JSON.stringify(workoutData),
+                duration: workoutTime.toString(),
+                templateName: finalTemplateName,
+                workoutType: workoutData.workoutType,
+            },
+        });
+    };
+
+    // Stops the timers and removes the workout from the phone
+    const endWorkout = async () => {
+        isFinishingRef.current = true;
+        setIsTimerRunning(false);
+
+        // Rest timer
+        if (restTimerIntervalRef.current) {
+            clearInterval(restTimerIntervalRef.current);
+            restTimerIntervalRef.current = null;
+        }
+
+        // Saved workout
+        await clearWorkoutData();
+
+        // Notifications: a failure here must not block leaving the screen
+        await Notifications.cancelAllScheduledNotificationsAsync().catch(console.error);
+        restTimerNotificationId.current = null;
     };
 
     const clearWorkoutData = async () => {
@@ -1015,6 +1016,9 @@ const StartWorkoutScreen = () => {
 
     // Save exercises to AsyncStorage whenever they change
     useEffect(() => {
+        // Once the workout has ended, a late update must not save it again
+        if (isFinishingRef.current) return;
+
         if (selectedExercises.length > 0 && !isLoading) {
             AsyncStorage.setItem('workout_exercises', JSON.stringify(selectedExercises)).catch(
                 console.error,
@@ -1088,6 +1092,7 @@ const StartWorkoutScreen = () => {
                             style={styles.cancelButton}
                             onPress={handleCancelWorkout}
                             activeOpacity={0.7}
+                            disabled={isSaving}
                         >
                             <Ionicons name="close" size={20} color="#ef4444" />
                             <Text style={styles.cancelButtonText}>Cancel</Text>

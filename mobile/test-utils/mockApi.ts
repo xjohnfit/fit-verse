@@ -1,4 +1,5 @@
-type Reply = { status?: number; body: unknown };
+// 'offline' is a request that never reaches the server
+type Reply = { status?: number; body: unknown } | 'offline';
 
 type ApiCall = { route: string; body: any };
 
@@ -24,6 +25,9 @@ export function mockApi(routes: Record<string, Reply>) {
             unexpectedCalls.push(route);
             throw new Error(`No mock reply for ${route}`);
         }
+
+        // What React Native's fetch does without a connection
+        if (reply === 'offline') throw new TypeError('Network request failed');
 
         return new Response(JSON.stringify(reply.body), {
             status: reply.status ?? 200,
